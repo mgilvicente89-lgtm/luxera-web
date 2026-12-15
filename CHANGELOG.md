@@ -5,6 +5,11 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-15 · Confirmación de María sobre reseñas (sin cambios en la web)
+
+- `PENDIENTES.md` n.º 5: María confirma que la autora de la reseña «IA en la empresa» es clienta.
+  La reseña se mantiene tal cual. Las otras 6 siguen [POR CONFIRMAR].
+
 ## 2026-12-15 · Revisión de mantenimiento (sin cambios en la web)
 
 - **Creados** `CHANGELOG.md`, `DECISIONS.md` y `PENDIENTES.md`. No existían en el repositorio.
