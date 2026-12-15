@@ -8,7 +8,9 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 ## 2026-12-15 · Confirmación de María sobre reseñas (sin cambios en la web)
 
 - `PENDIENTES.md` n.º 5: María confirma que la autora de la reseña «IA en la empresa» es clienta.
-  La reseña se mantiene tal cual. Las otras 6 siguen [POR CONFIRMAR].
+  Después aclara que también tiene una relación con LuXera que supone conflicto de interés.
+  La reseña sigue publicada, sin cambios, hasta que María decida si se retira o se indica la relación.
+  Las otras 6 siguen [POR CONFIRMAR].
 
 ## 2026-12-15 · Revisión de mantenimiento (sin cambios en la web)
 
