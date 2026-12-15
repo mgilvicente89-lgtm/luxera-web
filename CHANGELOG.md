@@ -5,6 +5,19 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-15 · Retirada de una reseña de la portada (5 idiomas)
+
+- **Qué:** se elimina la reseña «IA en la empresa» del carrusel de reseñas de `index.html`,
+  `en/index.html`, `de/index.html`, `fr/index.html` y `nl/index.html`. Quedan 6 reseñas.
+- **Por qué:** la autora es clienta, pero también tiene una relación con LuXera que supone
+  conflicto de interés. Google prohíbe ese tipo de reseñas y mostrarla sin indicarlo podía
+  considerarse publicidad engañosa. Además publicaba sin aprobación el nombre de una persona vinculada a LuXera.
+- **No cambia:** la nota «5,0 de media en Google» (es la de la ficha de Google), ni el diseño.
+- **Comprobado:** carrusel con 6 reseñas, botón «siguiente» funcionando, sin errores de consola
+  ni scroll horizontal, en móvil y escritorio, en los 5 idiomas.
+- **Fuera de la web:** la reseña sigue en Google; solo puede retirarla su autora desde su cuenta.
+- **Aprobado por:** María, 15-12-2026.
+
 ## 2026-12-15 · Confirmación de María sobre reseñas (sin cambios en la web)
 
 - `PENDIENTES.md` n.º 5: María confirma que la autora de la reseña «IA en la empresa» es clienta.
