@@ -5,6 +5,11 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-15 · Reseñas confirmadas (sin cambios en la web)
+
+- María confirma que las 5 reseñas que quedan en la portada son de clientes sin relación con LuXera.
+- Pendiente fuera de la web: borrar en Google las 2 reseñas retiradas (`PENDIENTES.md` n.º 5b).
+
 ## 2026-12-15 · Retirada de la reseña «Marketing digital» de la portada (5 idiomas)
 
 - **Qué:** se elimina la reseña «Marketing digital» del carrusel de las 5 portadas. Quedan 5 reseñas.
