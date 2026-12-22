@@ -66,13 +66,17 @@ D.addEventListener('click',function(e){
 /* ---------- cabecera ---------- */
 /* lo que se desliza de lado sin enlaces dentro también se puede mover con el teclado */
 function desliza(){$$('.gal').forEach(function(x){if(x.scrollWidth>x.clientWidth+4)x.tabIndex=0;else x.removeAttribute('tabindex')})}desliza();W.addEventListener('resize',desliza);
-var bar=$('.bar'),mov=$('.mov'),orb=$('.ori-b'),ham=$('.ham'),caj=$('.cajon');
-function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb){orb.classList.toggle('ve',v);if(v&&!orb.LX){orb.LX=1;orb.classList.add('di');setTimeout(function(){orb.classList.remove('di')},5000)}}}
+var bar=$('.bar'),mov=$('.mov'),orb=$('.ori-b'),ham=$('.ham'),caj=$('.cajon'),cie=$('.fi');
+function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb){var o=v&&!(cie&&cie.getBoundingClientRect().top<W.innerHeight*.5);orb.classList.toggle('ve',o);if(o&&!orb.LX){orb.LX=1;orb.classList.add('di');setTimeout(function(){orb.classList.remove('di')},5000)}}}
 alBajar();W.addEventListener('scroll',alBajar,{passive:true});
 function cierra(menos){$$('[data-panel][aria-expanded=true]').forEach(function(b){if(b===menos)return;b.setAttribute('aria-expanded','false');var p=D.getElementById(b.getAttribute('aria-controls'));if(p)(p.closest('.idi')||p).classList.remove('ab')})}
 $$('[data-panel]').forEach(function(b){var p=D.getElementById(b.getAttribute('aria-controls'));if(!p)return;var caja=p.closest('.idi')||p,t;
   function pon(v){cierra(b);b.setAttribute('aria-expanded',v?'true':'false');caja.classList.toggle('ab',v)}
   b.addEventListener('click',function(){pon(b.getAttribute('aria-expanded')!=='true')});
+  /* con teclado, el foco entra en el panel abierto y al salir sigue por donde iba el menú */
+  if(p.classList.contains('mega')){
+    b.addEventListener('keydown',function(e){if(e.key==='Tab'&&!e.shiftKey&&b.getAttribute('aria-expanded')==='true'){var a=$('a',p);if(a){e.preventDefault();a.focus()}}});
+    p.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var a=$$('a',p);if(e.shiftKey&&D.activeElement===a[0]){e.preventDefault();b.focus()}else if(!e.shiftKey&&D.activeElement===a[a.length-1]){pon(false);b.focus()}})}
   if(W.matchMedia('(hover:hover)').matches&&p.classList.contains('mega')){
     [b,p].forEach(function(x){x.addEventListener('mouseenter',function(){clearTimeout(t);t=setTimeout(function(){pon(true)},x===b?90:0)});x.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){pon(false)},220)})})}
 });

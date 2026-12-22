@@ -95,7 +95,8 @@ function prepara(){try{gl=cv.getContext('webgl2',{alpha:false,antialias:false,de
   gl.useProgram(pF);['A','B','M','G'].forEach(function(n,i){gl.uniform1i(uF[n],i)});
   TF=textura();gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,1,1,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array([128]));
   fetch('/assets/v3/cine/mov.avif').then(function(r){return r.blob()}).then(mapaBits).then(function(b){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,TF);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,b);atlas=1;mueve()}).catch(function(){});
-  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();cv.classList.remove('on');U.modo='fija';cancelAnimationFrame(raf);raf=1});
+  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();if(gl){rinde(1);mueve()}})   // si el equipo le quita la tarjeta gráfica, sigue con la sencilla
+;
   return true}
 function fotos(){Object.keys(T).forEach(function(k){gl.deleteTexture(T[k])});libres.forEach(function(t){gl.deleteTexture(t)});T={};libres=[];haciendo={};pend=[];fw=movil?720:1600;fh=movil?1280:900;for(var i=0;i<(movil?7:9);i++)libres.push(textura(fw,fh));if(fija.t)gl.deleteTexture(fija.t);fija={k:-1,m:0,t:null,pide:-1}}
 function talla(){var cw=cine.clientWidth,ch=cine.clientHeight,mx=movil?2.6e6:8.3e6;R=Math.min(W.devicePixelRatio||1,movil?1.75:2)*esc;R=Math.min(R,Math.sqrt(mx/(cw*ch)));w=Math.round(cw*R);h=Math.round(ch*R);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
@@ -128,7 +129,7 @@ function mira(){if(!W.IntersectionObserver)return;var io=new IntersectionObserve
 var lst=[];
 function mideLentes(){lentes=[];for(var i=0;i<lst.length;i++)if(lst[i].LXv){var r=lst[i].getBoundingClientRect(),e=+(lst[i].dataset.lente||.7);if(r.width)lentes.push([r.left+r.width/2,r.top+r.height/2,r.width*e/2,+getComputedStyle(lst[i]).opacity,1])}}
 /* si el equipo va justo, baja la resolución; si aun así va justo, o se atasca cinco fotogramas seguidos, pasa a la versión sencilla */
-function rinde(){if(W.LXdebug)return;U.modo='sencilla';gl=null;entrada=1;H.classList.remove('uni');quieta0();abre()}
+function rinde(si){if(W.LXdebug&&!si)return;U.modo='sencilla';gl=null;entrada=1;H.classList.remove('uni');quieta0();abre()}
 function ritmo(d,seguido){malos=d>.11?malos+(d>.5?3:1):0;if(malos>4)return rinde();if(!seguido||n0++<20||entrada<1)return;med.push(d);if(med.length<45)return;med.sort(function(a,b){return a-b});var m=med[22];med=[];if(m>.030&&esc>.5){esc*=.72;talla()}else if(m>.050)rinde()}
 var n0=0,malos=0,activo=0;
 function bucle(n){raf=0;if(D.hidden)return;var act=n-ultimo<900||p!==meta||vel||entrada<1||fija.m>0&&fija.m<.99||X.m>0&&X.m<.99;

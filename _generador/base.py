@@ -121,7 +121,7 @@ def cabecera(es,l):
     mr=''.join(col(t[i],[m1(u(k,l),r(REC_URL[k],l)) for k in ks2]) for _,t,ks2 in RECUR)
     pn=lambda k,idp:f'<button type="button" data-panel aria-expanded="false" aria-controls="{idp}">{u(k,l)}{CH}</button>'
     mega=lambda idp,c,pie='':f'<div class="mega" id="{idp}"><div class="c4">{c}</div>{pie}</div>'
-    pie=f'<p class="pie"><span>{u("mega-serv",l)}</span>{enl(u("cta",l),r("/analizar/",l))}</p>'
+    pie=f'<p class="mp"><span>{u("mega-serv",l)}</span>{enl(u("cta",l),r("/analizar/",l))}</p>'
     dr=lambda k,ls:f'<li><details><summary>{u(k,l)}</summary><ul>{"".join("<li>"+x+"</li>" for x in ls)}</ul></details></li>'
     al=lambda k,p:f'<li><a href="{r(p,l)}">{u(k,l)}</a></li>'
     caj=(dr('servicios',[m1(ns(k,l),rs(k,l)) for f in FAM for k in f[2]])+dr('sectores',[m1(nc(k,l),rc(k,l)) for k in ks]+[m1(u('todos-sect',l),r('/sectores/',l))])
