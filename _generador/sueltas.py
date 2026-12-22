@@ -31,7 +31,7 @@ def pie_ru():
     return (f'<footer class="pie" data-z="pie"><div class="w"><div class="g"><div><a class="lg" href="/ru/"><img src="/assets/v3/logo.webp" width="480" height="137" alt="LuXera Digital" loading="lazy"></a><p style="margin-top:1.1rem">{RU["pie"]}</p><p><a href="tel:+34711297128">+34 711 29 71 28</a><br><a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a><br><a href="{IG}" rel="noopener" target="_blank">@luxera.digital.marketing</a></p></div>'
       f'<div class="cols"><div><h2>{RU["idi"]}</h2><ul>'+''.join(f'<li><a href="{r("/",l)}" lang="{l}" hreflang="{l}">{NOMBRE_IDI[l]}</a></li>' for l in IDI)+'</ul></div></div></div>'
       f'<div class="baj"><span>© {HOY.year} LuXera Digital</span>'+''.join(f'<a href="{h}" hreflang="es">{t}</a>' for t,h in RU['leg'])+f'<button type="button" data-ck-open>{RU["cfg"]}</button></div></div></footer>'
-      f'<div class="mov" data-z="movil"><a class="b" href="{w}" target="_blank" rel="noopener">{RU["wa"]}</a><a class="ic" href="tel:+34711297128" aria-label="{RU["tel"]}">{I_TEL}</a></div>')
+      f'<nav class="mov" data-z="movil" aria-label="Быстрая связь"><a class="b" href="{w}" target="_blank" rel="noopener">{RU["wa"]}</a><a class="ic" href="tel:+34711297128" aria-label="{RU["tel"]}">{I_TEL}</a></nav>')
 def ruso():
     R=RU; w=wa(R['wam']); en=lambda k:rs(R['url'][k],'en') if not R['url'][k].startswith('/') else r(R['url'][k],'en')
     c=(f'<section class="ph con lar" data-z="cabeza"><div class="w"><div class="ph-g"><div class="ph-t"><h1>{R["h1"]}</h1><p class="en1">{R["lead"]}</p><div class="acc">{b(R["wa"],w,ext=True)}{b(R["an"],r("/analizar/","en"),"g")}</div></div><div class="ph-e" data-lente=".7">{esf("equis","(max-width:899px) 72vw, 38vw",True)}</div></div></div></section>')

@@ -64,6 +64,8 @@ D.addEventListener('click',function(e){
 });
 
 /* ---------- cabecera ---------- */
+/* lo que se desliza de lado sin enlaces dentro también se puede mover con el teclado */
+function desliza(){$$('.gal').forEach(function(x){if(x.scrollWidth>x.clientWidth+4)x.tabIndex=0;else x.removeAttribute('tabindex')})}desliza();W.addEventListener('resize',desliza);
 var bar=$('.bar'),mov=$('.mov'),orb=$('.ori-b'),ham=$('.ham'),caj=$('.cajon');
 function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb){orb.classList.toggle('ve',v);if(v&&!orb.LX){orb.LX=1;orb.classList.add('di');setTimeout(function(){orb.classList.remove('di')},5000)}}}
 alBajar();W.addEventListener('scroll',alBajar,{passive:true});

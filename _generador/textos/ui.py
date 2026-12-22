@@ -24,6 +24,7 @@ U={
 'ia-lux':('Cómo usamos la IA','How we use AI','Wie wir KI einsetzen','Hoe wij AI inzetten','Comment nous utilisons l’IA'),
 'menu':('Abrir o cerrar el menú','Open or close the menu','Menü öffnen oder schließen','Menu openen of sluiten','Ouvrir ou fermer le menu'),
 'vid':('Parar el vídeo|Seguir con el vídeo','Stop the video|Resume the video','Video anhalten|Video fortsetzen','Video stoppen|Video hervatten','Arrêter la vidéo|Reprendre la vidéo'),
+'rapido':('Contacto rápido','Quick contact','Schnellkontakt','Snel contact','Contact rapide'),
 'principal':('Principal','Main','Hauptnavigation','Hoofdmenu','Navigation principale'),
 'idioma':('Cambiar idioma','Change language','Sprache wechseln','Taal wijzigen','Changer de langue'),
 'todos-serv':('Ver los doce servicios','See all twelve services','Alle zwölf Leistungen','Alle twaalf diensten','Voir les douze services'),

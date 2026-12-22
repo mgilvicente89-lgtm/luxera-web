@@ -150,7 +150,7 @@ def pie(l,es):
       f'<p><a href="tel:+34711297128">+34 711 29 71 28</a><br><a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a><br><a href="{IG}" rel="noopener" target="_blank">@luxera.digital.marketing</a></p>{nl}</div>'
       f'<div class="cols"><div><h2>{u("servicios",l)}</h2><ul>{c1}</ul></div><div><h2>{u("sectores",l)}</h2><ul>{c2}</ul></div><div><h2>{u("zonas",l)}</h2><ul>{c3}</ul></div><div><h2>{u("agencia",l)}</h2><ul>{c4}</ul></div></div></div>'
       f'<div class="baj"><span>© {HOY.year} LuXera Digital</span>{leg}<button type="button" data-ck-open>{u("cfg-ck",l)}</button></div></div></footer>'
-      f'<div class="mov" data-z="movil">{accion(es,l,"b")}<a class="ic" href="{e(wa(u("wa-diag",l)))}" target="_blank" rel="noopener" aria-label="WhatsApp">{I_WA}</a><a class="ic" href="tel:+34711297128" aria-label="{u("llamar",l)}">{I_TEL}</a></div>'
+      f'<nav class="mov" data-z="movil" aria-label="{u("rapido",l)}">{accion(es,l,"b")}<a class="ic" href="{e(wa(u("wa-diag",l)))}" target="_blank" rel="noopener" aria-label="WhatsApp">{I_WA}</a><a class="ic" href="tel:+34711297128" aria-label="{u("llamar",l)}">{I_TEL}</a></nav>'
       f'<button type="button" class="ori-b" data-ori data-z="orientador">{esfp("equis")}<span>{u("ori",l)}</span></button>')
 # ---------- datos estructurados ----------
 def negocio(l='es'):
@@ -204,7 +204,17 @@ def encaja(h):
         a=m.group(2); a=a.replace('style="',f'style="{st};') if 'style="' in a else a+f' style="{st}"'
         return f'<{m.group(1)}{a}>{m.group(3)}</{m.group(1)}>'
     return re.sub(r'<(h1|h2)((?:\s[^>]*)?)>(.*?)</\1>',f,h,flags=re.S)
+def frances(h):
+    'espacio fijo antes de : ; ? ! » y tras «, y palabras con guion que no se parten en los titulares'
+    def t(x): return re.sub(r'« ','«\u00a0',re.sub(r' ([:;?!»])','\u00a0\\1',x))
+    def tit(m): return m.group(1)+re.sub(r"(>|^)([^<]+)",lambda n:n.group(1)+re.sub(r"[\w’']+(?:-[\w’']+)+[.,]?",lambda y:f'<span class="nb">{y.group(0)}</span>' if len(y.group(0))<15 else y.group(0),n.group(2)),m.group(2))+m.group(3)
+    tr=re.split(r'(<(?:script|style)\b[\s\S]*?</(?:script|style)>)',h)
+    for i,x in enumerate(tr):
+        if i%2: tr[i]=t(x) if re.match(r'<script[^>]*type="application/(?:ld\+)?json"',x) else x
+        else: tr[i]=re.sub(r'(<h[123][^>]*>)([\s\S]*?)(</h[123]>)',tit,re.sub(r'(>)([^<]+)',lambda m:m.group(1)+t(m.group(2)),x))
+    return ''.join(tr)
 def escribe(url,h):
+    if url.startswith('/fr/'): h=frances(h)
     h=encaja(h)
     p=RAIZ+(url+'index.html' if url.endswith('/') else url); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(h)
 # ---------- piezas de contenido ----------
