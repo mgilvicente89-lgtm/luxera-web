@@ -1,0 +1,1997 @@
+{
+ "es": {
+  "ahorro": {
+   "h1": "¿Cuánto te ahorra un asistente de IA?",
+   "l": "Mete los datos de tu negocio y mira cuántas horas y cuánto dinero al mes te ahorra un asistente que responde por ti en WhatsApp, Instagram y email.",
+   "in": [
+    "Consultas que recibes al día",
+    "Minutos que dedicas a cada una",
+    "Coste por hora de quien las contesta (€)",
+    "Consultas que resolvería el asistente (%)"
+   ],
+   "out": [
+    "Horas que ahorras al mes",
+    "Ahorro al mes",
+    "Ahorro al año",
+    "Jornadas de trabajo libres al mes"
+   ],
+   "d": "días",
+   "n": [
+    "Estimación orientativa con 30 días al mes y jornadas de 8 horas. El porcentaje que resuelve el asistente depende de tu negocio: las preguntas repetidas (horarios, precios, reservas, disponibilidad) son las que más se automatizan.",
+    "¿Y los clientes que pierdes por no contestar a tiempo? <a href=\"/herramientas/clientes-perdidos/\">Calcúlalo aquí →</a>",
+    "<a href=\"/demo-asistente-ia/\">Demo de asistente IA →</a>"
+   ]
+  },
+  "perdidos": {
+   "h1": "¿Cuántos clientes pierdes por no responder a tiempo?",
+   "l": "Calcula cuántos clientes y cuánto dinero pierdes al mes por consultas que llegan fuera de horario o se responden tarde.",
+   "in": [
+    "Consultas que recibes al mes",
+    "Consultas que llegan fuera de horario (%)",
+    "De esas, cuántas se pierden por no contestar a tiempo (%)",
+    "De cada 10 consultas, cuántas acaban en venta",
+    "Valor medio de una venta (€)"
+   ],
+   "out": [
+    "Consultas perdidas al mes",
+    "Clientes perdidos al mes",
+    "Dinero que se escapa al mes",
+    "Al año"
+   ],
+   "n": [
+    "Estimación orientativa. Un asistente de IA que responde al momento, a cualquier hora y en el idioma del cliente ayuda a recuperar buena parte de esas consultas."
+   ]
+  },
+  "config": {
+   "h1": "¿Qué necesita tu negocio? Descúbrelo en 1 minuto",
+   "l": "Responde cuatro preguntas rápidas y te decimos por dónde empezar. Sin compromiso: un plan claro para tu caso.",
+   "q": [
+    [
+     "¿A qué se dedica tu negocio?",
+     [
+      "Restaurante o bar",
+      "Inmobiliaria",
+      "Clínica, estética o salud",
+      "Villa, alquiler vacacional u hotel",
+      "Tienda o marca de productos",
+      "Servicios profesionales",
+      "Otro"
+     ]
+    ],
+    [
+     "¿Qué quieres conseguir?",
+     [
+      "Más clientes o reservas",
+      "Una imagen más profesional",
+      "Aparecer en Google y en ChatGPT",
+      "Vender por internet",
+      "Ahorrar tiempo con IA",
+      "Aprender a usar la IA"
+     ]
+    ],
+    [
+     "¿Qué tienes ya?",
+     [
+      "Web",
+      "Redes sociales activas",
+      "Perfil de Google",
+      "WhatsApp Business",
+      "Tienda online",
+      "Nada todavía"
+     ]
+    ],
+    [
+     "¿En qué idiomas hablan tus clientes?",
+     [
+      "Español",
+      "Inglés",
+      "Alemán",
+      "Neerlandés",
+      "Francés",
+      "Otros"
+     ]
+    ]
+   ],
+   "r": {
+    "web": "Es tu escaparate: donde los clientes deciden si confían en ti.",
+    "seo": "Para que te encuentren en Google, en Maps y en los asistentes de IA.",
+    "redes": "Para que tu marca se vea, se recuerde y genere confianza.",
+    "ads": "Para conseguir clientes de forma rápida y medible.",
+    "asis": "Para responder al momento, a cualquier hora y en cualquier idioma.",
+    "shop": "Para vender por internet en España y fuera.",
+    "form": "Para que tu equipo use la IA con criterio y ahorre tiempo."
+   },
+   "h": "Tu plan recomendado",
+   "p": "Por aquí empezaríamos en tu caso:",
+   "env": "Enviarme el plan por WhatsApp",
+   "wa": "Hola LuXera Digital, este es mi plan recomendado:"
+  },
+  "intl": {
+   "h1": "¿Está tu negocio listo para clientes internacionales?",
+   "l": "Responde 8 preguntas en 2 minutos y descubre qué te falta para captar clientes de otros países, con prioridades concretas.",
+   "pais": [
+    "¿De qué países quieres captar clientes?",
+    [
+     "Reino Unido",
+     "Alemania",
+     "Países Bajos",
+     "Bélgica",
+     "Francia",
+     "Escandinavia",
+     "Estados Unidos",
+     "Oriente Medio"
+    ]
+   ],
+   "q": [
+    [
+     "¿En cuántos idiomas está tu web?",
+     [
+      "Solo en español",
+      "Español e inglés",
+      "Tres idiomas o más"
+     ]
+    ],
+    [
+     "¿Los textos están adaptados a cada país o solo traducidos?",
+     [
+      "Traducción automática o ninguna",
+      "Traducidos, sin adaptar",
+      "Adaptados y revisados por nativos"
+     ]
+    ],
+    [
+     "¿Tu perfil de Google tiene reseñas y descripción en varios idiomas?",
+     [
+      "No tengo perfil o casi sin reseñas",
+      "Tengo reseñas, casi todas en español",
+      "Reseñas y textos en varios idiomas"
+     ]
+    ],
+    [
+     "¿Por dónde te puede contactar un cliente extranjero?",
+     [
+      "Solo teléfono o email",
+      "WhatsApp o formulario",
+      "WhatsApp, formulario y reserva online en su idioma"
+     ]
+    ],
+    [
+     "¿Qué pasa si escriben a las 23:00 o un domingo?",
+     [
+      "Se responde al día siguiente o más tarde",
+      "A veces respondemos",
+      "Respuesta inmediata, por ejemplo con un asistente de IA"
+     ]
+    ],
+    [
+     "¿Haces publicidad segmentada por país e idioma?",
+     [
+      "No hago publicidad",
+      "Sí, pero igual para todos",
+      "Campañas separadas por país e idioma"
+     ]
+    ],
+    [
+     "¿Tu web aparece en Google en otros idiomas?",
+     [
+      "No lo sé o no",
+      "Algo, en inglés",
+      "Sí, en cada idioma que trabajo"
+     ]
+    ],
+    [
+     "¿Puedes medir de qué país llega cada consulta?",
+     [
+      "No",
+      "Solo las visitas",
+      "Sí, visitas y consultas por país"
+     ]
+    ]
+   ],
+   "rec": [
+    "Publica la web, como mínimo, en inglés y en el idioma de tu mercado principal.",
+    "Adapta los textos a cada país con revisión nativa: cambia cómo se convence a un alemán, a un británico o a un francés.",
+    "Trabaja reseñas y la descripción de tu perfil de Google en varios idiomas: es lo primero que comparan.",
+    "Ofrece WhatsApp y reserva o contacto online en el idioma del cliente.",
+    "Responde al momento: un asistente de IA multilingüe atiende de noche y los fines de semana.",
+    "Separa las campañas por país e idioma para saber qué mercado te trae clientes y a qué coste.",
+    "Configura el SEO internacional (versiones de idioma y hreflang) para aparecer en cada Google.",
+    "Mide visitas y consultas por país para invertir donde realmente hay negocio."
+   ],
+   "niv": [
+    "Necesitas una base",
+    "Vas por buen camino",
+    "Muy preparado"
+   ],
+   "wa": "Hola LuXera, he hecho el test de preparación internacional",
+   "k": "Tu nivel de preparación internacional",
+   "nota": "Resultado orientativo según tus respuestas. No sustituye a un análisis completo.",
+   "pr": "Tus 3 prioridades",
+   "cta": "Comentar mi resultado por WhatsApp",
+   "otra": "Volver a empezar"
+  },
+  "marca": {
+   "h1": "¿Tu marca transmite lo que vale?",
+   "l": "Responde 8 preguntas en 2 minutos y recibe una puntuación orientativa de tu marca, con las áreas que necesitan trabajo.",
+   "q": [
+    [
+     "¿Tu logo, colores y tipografía se usan igual en todas partes?",
+     [
+      "No hay un criterio claro",
+      "Más o menos",
+      "Sí, con una guía de marca que se cumple"
+     ]
+    ],
+    [
+     "¿Puedes explicar en una frase por qué elegirte a ti y no a la competencia?",
+     [
+      "No sabría decirlo",
+      "Sí, pero con algo genérico como calidad o precio",
+      "Sí, algo que solo ofrecemos nosotros"
+     ]
+    ],
+    [
+     "¿Tu web deja claro en 5 segundos qué haces, para quién y qué hacer después?",
+     [
+      "No",
+      "En parte",
+      "Sí, con una llamada a la acción clara"
+     ]
+    ],
+    [
+     "¿Web, redes, Google y materiales transmiten lo mismo?",
+     [
+      "Cada uno va por su lado",
+      "Bastante parecido",
+      "Totalmente coherentes"
+     ]
+    ],
+    [
+     "¿Tus fotos, vídeos y textos están a la altura de lo que cobras?",
+     [
+      "Fotos de móvil o de banco de imágenes",
+      "Algunas piezas profesionales",
+      "Producción propia y cuidada"
+     ]
+    ],
+    [
+     "¿Cómo es la experiencia de tu web en el móvil?",
+     [
+      "Lenta o anticuada",
+      "Correcta",
+      "Rápida, cuidada y fácil para contactar o reservar"
+     ]
+    ],
+    [
+     "¿Tu marca se entiende igual en otros idiomas?",
+     [
+      "Solo está en español",
+      "Está traducida",
+      "Está adaptada y revisada por nativos"
+     ]
+    ],
+    [
+     "¿Muestras reseñas, casos o proyectos reales?",
+     [
+      "No",
+      "Algunas reseñas",
+      "Reseñas, casos y proyectos"
+     ]
+    ]
+   ],
+   "rec": [
+    "Crea una guía de marca sencilla (logo, colores, tipografía, tono) y aplícala en todo.",
+    "Define tu propuesta de valor en una frase concreta que la competencia no pueda copiar.",
+    "Reescribe la portada: qué haces, para quién y un único siguiente paso.",
+    "Unifica mensaje y estética en web, redes y Google: el cliente compara todo.",
+    "Invierte en fotografía y vídeo propios: la imagen es la primera prueba de calidad.",
+    "Mejora la web en móvil: velocidad, diseño y contacto o reserva en un toque.",
+    "Adapta tu marca a cada idioma con revisión nativa, no solo traducción.",
+    "Muestra reseñas, casos y proyectos reales: es lo que más genera confianza."
+   ],
+   "ar": [
+    "Identidad visual",
+    "Diferenciación",
+    "Mensaje comercial",
+    "Coherencia",
+    "Percepción premium",
+    "Experiencia digital",
+    "Consistencia internacional",
+    "Prueba social"
+   ],
+   "niv": [
+    "Marca por construir",
+    "Buena base, con margen",
+    "Marca sólida"
+   ],
+   "wa": "Hola LuXera, he hecho el evaluador de marca",
+   "k": "Tu puntuación de posicionamiento",
+   "nota": "Puntuación orientativa basada en tus respuestas, no en un análisis externo de tu marca.",
+   "ah": "Por áreas",
+   "pr": "Tus 3 prioridades"
+  },
+  "vis": {
+   "h1": "¿Te recomienda ChatGPT?",
+   "l": "Escribe tu negocio, sector y localidad. Te preparamos las preguntas que haría un cliente para que compruebes, una a una, si las IA te mencionan.",
+   "fh": "Cómo funciona",
+   "f": [
+    "Abre cada consulta en ChatGPT, Perplexity o Google con un clic.",
+    "Marca si te menciona, si menciona a la competencia o a nadie.",
+    "Al final verás tu mapa de visibilidad y las oportunidades."
+   ],
+   "in": [
+    "Nombre de tu negocio",
+    "Sector (por ejemplo, clínica dental)",
+    "Localidad",
+    "Un competidor (opcional)"
+   ],
+   "b": "Preparar mis consultas",
+   "qt": [
+    "mejores {s} en {t}",
+    "¿qué {s} me recomiendas en {t}?",
+    "{s} en {t} con buenas opiniones",
+    "alternativas a {c} en {t}",
+    "best {s} in {t}",
+    "{n} opiniones"
+   ],
+   "st": [
+    "Sin revisar",
+    "Me menciona",
+    "Menciona a la competencia",
+    "No menciona a nadie conocido"
+   ],
+   "abrir": "Abrir en",
+   "met": "Metodología: consultas realizadas por ti el {d}, en las plataformas que elegiste. Las respuestas de ChatGPT, Gemini o Google cambian con el tiempo, la cuenta y la ubicación, así que esto es una foto del momento, no una puntuación universal.",
+   "wa": "Hola LuXera, he hecho el evaluador de visibilidad en IA",
+   "op": [
+    "Crea una página que responda cada consulta en la que no apareces.",
+    "Consigue reseñas y menciones en directorios y medios locales que las IA consultan.",
+    "Asegúrate de que tu nombre, dirección y servicios coinciden en web, Google y directorios.",
+    "Añade datos estructurados y preguntas frecuentes a tu web."
+   ],
+   "comp": "Competidores que aparecen",
+   "compp": "Anota los nombres que veas (opcional)",
+   "ver": "Ver mi resultado",
+   "k": "Tu mapa de visibilidad en IA",
+   "num": "consultas en las que apareces",
+   "sin": "Consultas sin visibilidad",
+   "oph": "Oportunidades",
+   "cta": "Pedir el informe ampliado por WhatsApp",
+   "otra": "Empezar de nuevo"
+  },
+  "ind": {
+   "h1": "Herramientas gratuitas",
+   "l": "Prueba antes de hablar con nosotros: calcula, configura y descubre qué necesita tu negocio.",
+   "c": {
+    "/herramientas/preparacion-internacional/": [
+     "Preparación internacional",
+     "Qué te falta para captar clientes de otros países, con prioridades."
+    ],
+    "/herramientas/posicionamiento-marca/": [
+     "Posicionamiento de marca",
+     "Una puntuación orientativa de tu marca en 8 áreas, con lo que conviene trabajar primero."
+    ],
+    "/herramientas/visibilidad-ia/": [
+     "Visibilidad en IA",
+     "Comprueba si ChatGPT, Perplexity y Google te mencionan cuando buscan tu sector en tu zona."
+    ],
+    "/herramientas/configurador/": [
+     "Configurador de proyecto",
+     "Responde 4 preguntas y te decimos qué servicios necesita tu negocio."
+    ],
+    "/herramientas/clientes-perdidos/": [
+     "Calculadora de clientes perdidos",
+     "Cuántos clientes pierdes por no contestar a tiempo."
+    ],
+    "/herramientas/calculadora-asistente-ia/": [
+     "Calculadora de ahorro con IA",
+     "Cuántas horas y cuánto dinero te ahorra un asistente de IA."
+    ],
+    "/demo-asistente-ia/": [
+     "Demo de asistente IA",
+     "Habla con un asistente de IA en directo."
+    ],
+    "/guia-gratis/": [
+     "Guía gratis: ChatGPT y Google Maps",
+     "Los pasos para aparecer en ChatGPT y Google Maps, en PDF."
+    ]
+   }
+  }
+ },
+ "en": {
+  "ahorro": {
+   "h1": "How much does an AI assistant save you?",
+   "l": "Enter your business details and see how many hours and how much money per month an assistant that replies on your behalf on WhatsApp, Instagram and email can save you.",
+   "in": [
+    "Enquiries you receive per day",
+    "Minutes you spend on each one",
+    "Hourly cost of the person answering them (€)",
+    "Enquiries the assistant would resolve (%)"
+   ],
+   "out": [
+    "Hours saved per month",
+    "Savings per month",
+    "Savings per year",
+    "Free working days per month"
+   ],
+   "d": "days",
+   "n": [
+    "Indicative estimate based on 30 days a month and 8-hour working days. The percentage the assistant resolves depends on your business: repeated questions (opening hours, prices, bookings, availability) are the ones most often automated.",
+    "What about the clients you lose by not replying in time? <a href=\"/en/tools/lost-clients-calculator/\">Work it out here →</a>",
+    "<a href=\"/en/ai-assistant-demo/\">AI assistant demo →</a>"
+   ]
+  },
+  "perdidos": {
+   "h1": "How many customers are you losing by not replying in time?",
+   "l": "Calculate how many customers and how much money you lose each month from enquiries that arrive outside opening hours or are answered late.",
+   "in": [
+    "Enquiries you receive per month",
+    "Enquiries arriving outside opening hours (%)",
+    "Of those, how many are lost through not replying in time (%)",
+    "Out of every 10 enquiries, how many end in a sale",
+    "Average value of a sale (€)"
+   ],
+   "out": [
+    "Enquiries lost per month",
+    "Customers lost per month",
+    "Money slipping away per month",
+    "Per year"
+   ],
+   "n": [
+    "Indicative estimate. An AI assistant that responds instantly, at any hour and in the customer’s language helps recover a good share of these enquiries."
+   ]
+  },
+  "config": {
+   "h1": "What does your business need? Find out in 1 minute",
+   "l": "Answer four quick questions and we’ll tell you where to start. No obligation: a clear plan for your case.",
+   "q": [
+    [
+     "What does your business do?",
+     [
+      "Restaurant or bar",
+      "Estate agency",
+      "Clinic, beauty or health",
+      "Villa, holiday rental or hotel",
+      "Shop or product brand",
+      "Professional services",
+      "Other"
+     ]
+    ],
+    [
+     "What do you want to achieve?",
+     [
+      "More customers or bookings",
+      "A more professional image",
+      "Appear on Google and in ChatGPT",
+      "Sell online",
+      "Save time with AI",
+      "Learn to use AI"
+     ]
+    ],
+    [
+     "What do you already have?",
+     [
+      "Website",
+      "Active social media",
+      "Google profile",
+      "WhatsApp Business",
+      "Online shop",
+      "Nothing yet"
+     ]
+    ],
+    [
+     "What languages do your customers speak?",
+     [
+      "Spanish",
+      "English",
+      "German",
+      "Dutch",
+      "French",
+      "Other"
+     ]
+    ]
+   ],
+   "r": {
+    "web": "It’s your shop window: where customers decide whether to trust you.",
+    "seo": "So that people find you on Google, on Maps and through AI assistants.",
+    "redes": "So that your brand is seen, remembered and builds trust.",
+    "ads": "To win customers quickly and in a measurable way.",
+    "asis": "To respond promptly, at any hour and in any language.",
+    "shop": "To sell online in Spain and beyond.",
+    "form": "So that your team uses AI sensibly and saves time."
+   },
+   "h": "Your recommended plan",
+   "p": "In your case, this is where we would start:",
+   "env": "Send me the plan via WhatsApp",
+   "wa": "Hello LuXera Digital, this is my recommended plan:"
+  },
+  "intl": {
+   "h1": "Is your business ready for international clients?",
+   "l": "Answer 8 questions in 2 minutes and find out what you are missing to win clients from other countries, with specific priorities.",
+   "pais": [
+    "Which countries do you want clients from?",
+    [
+     "United Kingdom",
+     "Germany",
+     "Netherlands",
+     "Belgium",
+     "France",
+     "Scandinavia",
+     "United States",
+     "Middle East"
+    ]
+   ],
+   "q": [
+    [
+     "How many languages is your website in?",
+     [
+      "Spanish only",
+      "Spanish and English",
+      "Three languages or more"
+     ]
+    ],
+    [
+     "Are your texts adapted to each country or just translated?",
+     [
+      "Machine translation or none",
+      "Translated, not adapted",
+      "Adapted and reviewed by native speakers"
+     ]
+    ],
+    [
+     "Does your Google profile have reviews and a description in several languages?",
+     [
+      "No profile or hardly any reviews",
+      "Reviews, mostly in Spanish",
+      "Reviews and texts in several languages"
+     ]
+    ],
+    [
+     "How can a foreign client contact you?",
+     [
+      "Phone or email only",
+      "WhatsApp or a form",
+      "WhatsApp, form and online booking in their language"
+     ]
+    ],
+    [
+     "What happens if they write at 11 pm or on a Sunday?",
+     [
+      "Reply the next day or later",
+      "Sometimes we reply",
+      "Instant reply, for example with an AI assistant"
+     ]
+    ],
+    [
+     "Do you run advertising targeted by country and language?",
+     [
+      "I do not advertise",
+      "Yes, but the same for everyone",
+      "Separate campaigns by country and language"
+     ]
+    ],
+    [
+     "Does your website appear on Google in other languages?",
+     [
+      "I do not know, or no",
+      "A little, in English",
+      "Yes, in every language I work in"
+     ]
+    ],
+    [
+     "Can you measure which country each enquiry comes from?",
+     [
+      "No",
+      "Visits only",
+      "Yes, visits and enquiries by country"
+     ]
+    ]
+   ],
+   "rec": [
+    "Publish your website at least in English and in the language of your main market.",
+    "Adapt your texts to each country with native review: what convinces a German, a Brit or a French client is different.",
+    "Work on reviews and your Google profile description in several languages: it is the first thing people compare.",
+    "Offer WhatsApp and online booking or contact in the client’s language.",
+    "Reply instantly: a multilingual AI assistant answers at night and at weekends.",
+    "Split campaigns by country and language to know which market brings clients and at what cost.",
+    "Set up international SEO (language versions and hreflang) to appear on every Google.",
+    "Measure visits and enquiries by country to invest where the business really is."
+   ],
+   "niv": [
+    "You need a foundation",
+    "You are on the right track",
+    "Very well prepared"
+   ],
+   "wa": "Hello LuXera, I have taken the international readiness test",
+   "k": "Your international readiness",
+   "nota": "An indicative result based on your answers. It does not replace a full analysis.",
+   "pr": "Your 3 priorities",
+   "cta": "Discuss my result on WhatsApp",
+   "otra": "Start again"
+  },
+  "marca": {
+   "h1": "Does your brand convey its true value?",
+   "l": "Answer 8 questions in 2 minutes and get an indicative score for your brand, with the areas that need work.",
+   "q": [
+    [
+     "Are your logo, colours and typography used the same way everywhere?",
+     [
+      "There is no clear standard",
+      "More or less",
+      "Yes, with a brand guide that is followed"
+     ]
+    ],
+    [
+     "Can you explain in one sentence why clients should choose you over competitors?",
+     [
+      "I couldn’t say",
+      "Yes, but something generic like quality or price",
+      "Yes, something only we offer"
+     ]
+    ],
+    [
+     "Does your website make clear in 5 seconds what you do, for whom and what to do next?",
+     [
+      "No",
+      "Partly",
+      "Yes, with a clear call to action"
+     ]
+    ],
+    [
+     "Do your website, social media, Google and materials convey the same thing?",
+     [
+      "Each goes its own way",
+      "Fairly similar",
+      "Fully consistent"
+     ]
+    ],
+    [
+     "Are your photos, videos and texts worthy of what you charge?",
+     [
+      "Phone or stock photos",
+      "Some professional pieces",
+      "Our own careful production"
+     ]
+    ],
+    [
+     "What is your website experience like on mobile?",
+     [
+      "Slow or outdated",
+      "Fine",
+      "Fast, polished and easy to contact or book"
+     ]
+    ],
+    [
+     "Is your brand understood the same way in other languages?",
+     [
+      "Only in Spanish",
+      "Translated",
+      "Adapted and reviewed by native speakers"
+     ]
+    ],
+    [
+     "Do you show real reviews, cases or projects?",
+     [
+      "No",
+      "Some reviews",
+      "Reviews, cases and projects"
+     ]
+    ]
+   ],
+   "rec": [
+    "Create a simple brand guide (logo, colours, typography, tone) and apply it everywhere.",
+    "Define your value proposition in one specific sentence competitors cannot copy.",
+    "Rewrite your homepage: what you do, for whom and a single next step.",
+    "Align message and look across website, social media and Google: clients compare everything.",
+    "Invest in your own photography and video: images are the first proof of quality.",
+    "Improve your mobile site: speed, design and one-tap contact or booking.",
+    "Adapt your brand to each language with native review, not just translation.",
+    "Show real reviews, cases and projects: nothing builds more trust."
+   ],
+   "ar": [
+    "Visual identity",
+    "Differentiation",
+    "Commercial message",
+    "Consistency",
+    "Premium perception",
+    "Digital experience",
+    "International consistency",
+    "Social proof"
+   ],
+   "niv": [
+    "Brand to be built",
+    "Good base, room to grow",
+    "Strong brand"
+   ],
+   "wa": "Hello LuXera, I took the brand positioning test",
+   "k": "Your positioning score",
+   "nota": "Indicative score based on your answers, not on an external analysis of your brand.",
+   "ah": "By area",
+   "pr": "Your 3 priorities"
+  },
+  "vis": {
+   "h1": "Does ChatGPT recommend you?",
+   "l": "Enter your business, sector and town. We prepare the questions a client would ask so you can check, one by one, whether AI tools mention you.",
+   "fh": "How it works",
+   "f": [
+    "Open each query in ChatGPT, Perplexity or Google with one click.",
+    "Mark whether it mentions you, a competitor or no one.",
+    "At the end you will see your visibility map and opportunities."
+   ],
+   "in": [
+    "Your business name",
+    "Sector (for example, dental clinic)",
+    "Town",
+    "A competitor (optional)"
+   ],
+   "b": "Prepare my queries",
+   "qt": [
+    "best {s} in {t}",
+    "which {s} do you recommend in {t}?",
+    "{s} in {t} with good reviews",
+    "alternatives to {c} in {t}",
+    "mejores {s} en {t}",
+    "{n} reviews"
+   ],
+   "st": [
+    "Not checked",
+    "Mentions me",
+    "Mentions competitors",
+    "Mentions no one known"
+   ],
+   "abrir": "Open in",
+   "met": "Methodology: queries run by you on {d}, on the platforms you chose. ChatGPT, Gemini and Google answers change with time, account and location, so this is a snapshot, not a universal score.",
+   "wa": "Hello LuXera, I used the AI visibility checker",
+   "op": [
+    "Create a page that answers each query where you do not appear.",
+    "Get reviews and mentions on directories and local media that AI tools read.",
+    "Make sure your name, address and services match on your website, Google and directories.",
+    "Add structured data and FAQs to your website."
+   ],
+   "comp": "Competitors that appear",
+   "compp": "Note the names you see (optional)",
+   "ver": "See my result",
+   "k": "Your AI visibility map",
+   "num": "queries where you appear",
+   "sin": "Queries with no visibility",
+   "oph": "Opportunities",
+   "cta": "Request the full report on WhatsApp",
+   "otra": "Start again"
+  },
+  "ind": {
+   "h1": "Free tools",
+   "l": "Try before you talk to us: calculate, plan and find out what your business needs.",
+   "c": {
+    "/en/tools/international-readiness/": [
+     "International readiness",
+     "What you are missing to win clients from other countries, with priorities."
+    ],
+    "/en/tools/brand-positioning-score/": [
+     "Brand positioning",
+     "An indicative score for your brand across 8 areas, with what to work on first."
+    ],
+    "/en/tools/ai-search-visibility/": [
+     "AI visibility",
+     "Check whether ChatGPT, Perplexity and Google mention you when people search for your sector in your area."
+    ],
+    "/en/tools/project-planner/": [
+     "Project planner",
+     "Answer 4 questions and we tell you which services your business needs."
+    ],
+    "/en/tools/lost-clients-calculator/": [
+     "Lost clients calculator",
+     "How many clients you lose by not replying in time."
+    ],
+    "/en/tools/ai-assistant-savings-calculator/": [
+     "AI savings calculator",
+     "How many hours and how much money an AI assistant saves you."
+    ],
+    "/en/ai-assistant-demo/": [
+     "AI assistant demo",
+     "Talk to an AI assistant live."
+    ],
+    "/en/free-guide/": [
+     "Free guide: ChatGPT & Google Maps",
+     "The steps to appear in ChatGPT and Google Maps, as a PDF."
+    ]
+   }
+  }
+ },
+ "de": {
+  "ahorro": {
+   "h1": "Wie viel spart Ihnen ein KI-Assistent?",
+   "l": "Geben Sie die Daten Ihres Unternehmens ein und sehen Sie, wie viele Stunden und wie viel Geld pro Monat ein Assistent spart, der für Sie auf WhatsApp, Instagram und per E-Mail antwortet.",
+   "in": [
+    "Anfragen, die Sie pro Tag erhalten",
+    "Minuten, die Sie für jede Anfrage aufwenden",
+    "Stundenkosten der Person, die sie beantwortet (€)",
+    "Anfragen, die der Assistent lösen würde (%)"
+   ],
+   "out": [
+    "Stunden, die Sie pro Monat sparen",
+    "Ersparnis pro Monat",
+    "Ersparnis pro Jahr",
+    "Freie Arbeitstage pro Monat"
+   ],
+   "d": "Tage",
+   "n": [
+    "Richtwert bei 30 Tagen im Monat und 8-Stunden-Arbeitstagen. Der Prozentsatz, den der Assistent löst, hängt von Ihrem Geschäft ab: Wiederkehrende Fragen (Öffnungszeiten, Preise, Reservierungen, Verfügbarkeit) lassen sich am häufigsten automatisieren.",
+    "Und die Kunden, die Sie durch späte Antworten verlieren? <a href=\"/de/tools/verlorene-kunden-rechner/\">Hier berechnen →</a>",
+    "<a href=\"/de/ki-assistent-demo/\">KI-Assistent Demo →</a>"
+   ]
+  },
+  "perdidos": {
+   "h1": "Wie viele Kunden verlieren Sie, weil Anfragen nicht rechtzeitig beantwortet werden?",
+   "l": "Berechnen Sie, wie viele Kunden und wie viel Geld Sie pro Monat durch Anfragen verlieren, die außerhalb der Geschäftszeiten eingehen oder zu spät beantwortet werden.",
+   "in": [
+    "Anfragen, die Sie pro Monat erhalten",
+    "Anfragen, die außerhalb der Geschäftszeiten eingehen (%)",
+    "Davon gehen verloren, weil sie nicht rechtzeitig beantwortet werden (%)",
+    "Wie viele von 10 Anfragen führen zu einem Verkauf",
+    "Durchschnittlicher Wert eines Verkaufs (€)"
+   ],
+   "out": [
+    "Verlorene Anfragen pro Monat",
+    "Verlorene Kunden pro Monat",
+    "Geld, das pro Monat verloren geht",
+    "Pro Jahr"
+   ],
+   "n": [
+    "Richtwertschätzung. Ein KI-Assistent, der sofort, zu jeder Uhrzeit und in der Sprache des Kunden antwortet, hilft, einen großen Teil dieser Anfragen zurückzugewinnen."
+   ]
+  },
+  "config": {
+   "h1": "Was braucht Ihr Unternehmen? Finden Sie es in 1 Minute heraus",
+   "l": "Beantworten Sie vier kurze Fragen, und wir sagen Ihnen, wo Sie anfangen sollten. Unverbindlich: ein klarer Plan für Ihren Fall.",
+   "q": [
+    [
+     "Womit beschäftigt sich Ihr Unternehmen?",
+     [
+      "Restaurant oder Bar",
+      "Immobilien",
+      "Klinik, Kosmetik oder Gesundheit",
+      "Villa, Ferienvermietung oder Hotel",
+      "Geschäft oder Produktmarke",
+      "Freiberufliche Dienstleistungen",
+      "Sonstiges"
+     ]
+    ],
+    [
+     "Was möchten Sie erreichen?",
+     [
+      "Mehr Kunden oder Buchungen",
+      "Ein professionelleres Auftreten",
+      "Auf Google und in ChatGPT gefunden werden",
+      "Über das Internet verkaufen",
+      "Zeit mit KI sparen",
+      "Den Umgang mit KI lernen"
+     ]
+    ],
+    [
+     "Was haben Sie bereits?",
+     [
+      "Website",
+      "Aktive Social-Media-Kanäle",
+      "Google-Unternehmensprofil",
+      "WhatsApp Business",
+      "Online-Shop",
+      "Noch nichts"
+     ]
+    ],
+    [
+     "In welchen Sprachen sprechen Ihre Kunden?",
+     [
+      "Spanisch",
+      "Englisch",
+      "Deutsch",
+      "Niederländisch",
+      "Französisch",
+      "Andere"
+     ]
+    ]
+   ],
+   "r": {
+    "web": "Sie ist Ihr Schaufenster: Hier entscheiden Kunden, ob sie Ihnen vertrauen.",
+    "seo": "Damit Sie auf Google, in Maps und in KI-Assistenten gefunden werden.",
+    "redes": "Damit Ihre Marke sichtbar ist, im Gedächtnis bleibt und Vertrauen schafft.",
+    "ads": "Um schnell und messbar neue Kunden zu gewinnen.",
+    "asis": "Um jederzeit, in jeder Sprache und sofort zu antworten.",
+    "shop": "Um in Spanien und darüber hinaus online zu verkaufen.",
+    "form": "Damit Ihr Team KI mit Augenmaß einsetzt und Zeit spart."
+   },
+   "h": "Ihr empfohlener Plan",
+   "p": "In Ihrem Fall würden wir hier beginnen:",
+   "env": "Plan per WhatsApp an mich senden",
+   "wa": "Hallo LuXera Digital, das ist mein empfohlener Plan:"
+  },
+  "intl": {
+   "h1": "Ist Ihr Unternehmen bereit für internationale Kunden?",
+   "l": "Beantworten Sie 8 Fragen in 2 Minuten und erfahren Sie, was Ihnen fehlt, um Kunden aus anderen Ländern zu gewinnen – mit konkreten Prioritäten.",
+   "pais": [
+    "Aus welchen Ländern möchten Sie Kunden gewinnen?",
+    [
+     "Großbritannien",
+     "Deutschland",
+     "Niederlande",
+     "Belgien",
+     "Frankreich",
+     "Skandinavien",
+     "USA",
+     "Naher Osten"
+    ]
+   ],
+   "q": [
+    [
+     "In wie vielen Sprachen ist Ihre Website?",
+     [
+      "Nur Spanisch",
+      "Spanisch und Englisch",
+      "Drei Sprachen oder mehr"
+     ]
+    ],
+    [
+     "Sind Ihre Texte an jedes Land angepasst oder nur übersetzt?",
+     [
+      "Maschinell übersetzt oder gar nicht",
+      "Übersetzt, nicht angepasst",
+      "Angepasst und von Muttersprachlern geprüft"
+     ]
+    ],
+    [
+     "Hat Ihr Google-Profil Bewertungen und eine Beschreibung in mehreren Sprachen?",
+     [
+      "Kein Profil oder kaum Bewertungen",
+      "Bewertungen, meist auf Spanisch",
+      "Bewertungen und Texte in mehreren Sprachen"
+     ]
+    ],
+    [
+     "Wie kann ein ausländischer Kunde Sie kontaktieren?",
+     [
+      "Nur Telefon oder E-Mail",
+      "WhatsApp oder Formular",
+      "WhatsApp, Formular und Online-Buchung in seiner Sprache"
+     ]
+    ],
+    [
+     "Was passiert, wenn jemand um 23 Uhr oder am Sonntag schreibt?",
+     [
+      "Antwort am nächsten Tag oder später",
+      "Manchmal antworten wir",
+      "Sofortige Antwort, z. B. durch einen KI-Assistenten"
+     ]
+    ],
+    [
+     "Schalten Sie Werbung nach Land und Sprache?",
+     [
+      "Ich mache keine Werbung",
+      "Ja, aber für alle gleich",
+      "Getrennte Kampagnen nach Land und Sprache"
+     ]
+    ],
+    [
+     "Erscheint Ihre Website bei Google in anderen Sprachen?",
+     [
+      "Weiß nicht oder nein",
+      "Etwas, auf Englisch",
+      "Ja, in jeder Sprache, in der ich arbeite"
+     ]
+    ],
+    [
+     "Können Sie messen, aus welchem Land jede Anfrage kommt?",
+     [
+      "Nein",
+      "Nur die Besuche",
+      "Ja, Besuche und Anfragen nach Land"
+     ]
+    ]
+   ],
+   "rec": [
+    "Veröffentlichen Sie Ihre Website mindestens auf Englisch und in der Sprache Ihres Hauptmarkts.",
+    "Passen Sie die Texte mit muttersprachlicher Prüfung an jedes Land an: Deutsche, Briten und Franzosen überzeugt man unterschiedlich.",
+    "Pflegen Sie Bewertungen und die Beschreibung Ihres Google-Profils in mehreren Sprachen: Das wird zuerst verglichen.",
+    "Bieten Sie WhatsApp und Online-Buchung oder -Kontakt in der Sprache des Kunden an.",
+    "Antworten Sie sofort: Ein mehrsprachiger KI-Assistent antwortet nachts und am Wochenende.",
+    "Trennen Sie Kampagnen nach Land und Sprache, um zu wissen, welcher Markt Kunden bringt und zu welchen Kosten.",
+    "Richten Sie internationales SEO ein (Sprachversionen und hreflang), um in jedem Google zu erscheinen.",
+    "Messen Sie Besuche und Anfragen nach Land, um dort zu investieren, wo das Geschäft wirklich ist."
+   ],
+   "niv": [
+    "Sie brauchen eine Basis",
+    "Sie sind auf gutem Weg",
+    "Sehr gut vorbereitet"
+   ],
+   "wa": "Hallo LuXera, ich habe den Test zur internationalen Bereitschaft gemacht",
+   "k": "Ihre internationale Bereitschaft",
+   "nota": "Orientierungswert auf Basis Ihrer Antworten. Ersetzt keine vollständige Analyse.",
+   "pr": "Ihre 3 Prioritäten",
+   "cta": "Ergebnis per WhatsApp besprechen",
+   "otra": "Neu beginnen"
+  },
+  "marca": {
+   "h1": "Vermittelt Ihre Marke, was sie wert ist?",
+   "l": "Beantworten Sie 8 Fragen in 2 Minuten und erhalten Sie eine Orientierungsbewertung Ihrer Marke mit den Bereichen, die Arbeit brauchen.",
+   "q": [
+    [
+     "Werden Logo, Farben und Schriften überall gleich verwendet?",
+     [
+      "Es gibt keine klare Linie",
+      "Mehr oder weniger",
+      "Ja, mit einem Markenleitfaden, der eingehalten wird"
+     ]
+    ],
+    [
+     "Können Sie in einem Satz erklären, warum man Sie statt der Konkurrenz wählen sollte?",
+     [
+      "Das könnte ich nicht sagen",
+      "Ja, aber etwas Allgemeines wie Qualität oder Preis",
+      "Ja, etwas, das nur wir bieten"
+     ]
+    ],
+    [
+     "Macht Ihre Website in 5 Sekunden klar, was Sie tun, für wen und was als Nächstes zu tun ist?",
+     [
+      "Nein",
+      "Teilweise",
+      "Ja, mit klarer Handlungsaufforderung"
+     ]
+    ],
+    [
+     "Vermitteln Website, Social Media, Google und Unterlagen dasselbe?",
+     [
+      "Jeder Kanal macht sein Ding",
+      "Ziemlich ähnlich",
+      "Vollständig stimmig"
+     ]
+    ],
+    [
+     "Sind Ihre Fotos, Videos und Texte dem Preis angemessen, den Sie verlangen?",
+     [
+      "Handy- oder Stockfotos",
+      "Einige professionelle Inhalte",
+      "Eigene, sorgfältige Produktion"
+     ]
+    ],
+    [
+     "Wie ist das Erlebnis Ihrer Website auf dem Handy?",
+     [
+      "Langsam oder veraltet",
+      "In Ordnung",
+      "Schnell, hochwertig und einfach zum Kontaktieren oder Buchen"
+     ]
+    ],
+    [
+     "Wird Ihre Marke in anderen Sprachen gleich verstanden?",
+     [
+      "Nur auf Spanisch",
+      "Übersetzt",
+      "Angepasst und von Muttersprachlern geprüft"
+     ]
+    ],
+    [
+     "Zeigen Sie echte Bewertungen, Fallbeispiele oder Projekte?",
+     [
+      "Nein",
+      "Einige Bewertungen",
+      "Bewertungen, Fälle und Projekte"
+     ]
+    ]
+   ],
+   "rec": [
+    "Erstellen Sie einen einfachen Markenleitfaden (Logo, Farben, Schrift, Ton) und wenden Sie ihn überall an.",
+    "Formulieren Sie Ihr Wertversprechen in einem konkreten Satz, den die Konkurrenz nicht kopieren kann.",
+    "Überarbeiten Sie die Startseite: was Sie tun, für wen und ein einziger nächster Schritt.",
+    "Vereinheitlichen Sie Botschaft und Optik auf Website, Social Media und Google: Kunden vergleichen alles.",
+    "Investieren Sie in eigene Fotos und Videos: Bilder sind der erste Qualitätsbeweis.",
+    "Verbessern Sie die mobile Website: Tempo, Design und Kontakt oder Buchung mit einem Tipp.",
+    "Passen Sie Ihre Marke mit muttersprachlicher Prüfung an jede Sprache an, nicht nur per Übersetzung.",
+    "Zeigen Sie echte Bewertungen, Fälle und Projekte: Das schafft am meisten Vertrauen."
+   ],
+   "ar": [
+    "Visuelle Identität",
+    "Differenzierung",
+    "Verkaufsbotschaft",
+    "Kohärenz",
+    "Premium-Wahrnehmung",
+    "Digitales Erlebnis",
+    "Internationale Konsistenz",
+    "Social Proof"
+   ],
+   "niv": [
+    "Marke im Aufbau",
+    "Gute Basis mit Potenzial",
+    "Starke Marke"
+   ],
+   "wa": "Hallo LuXera, ich habe den Marken-Test gemacht",
+   "k": "Ihre Positionierungsbewertung",
+   "nota": "Orientierungswert auf Basis Ihrer Antworten, keine externe Analyse Ihrer Marke.",
+   "ah": "Nach Bereichen",
+   "pr": "Ihre 3 Prioritäten"
+  },
+  "vis": {
+   "h1": "Empfiehlt ChatGPT Sie?",
+   "l": "Geben Sie Unternehmen, Branche und Ort ein. Wir bereiten die Fragen vor, die ein Kunde stellen würde, damit Sie nacheinander prüfen, ob KI-Tools Sie nennen.",
+   "fh": "So funktioniert es",
+   "f": [
+    "Öffnen Sie jede Abfrage mit einem Klick in ChatGPT, Perplexity oder Google.",
+    "Markieren Sie, ob Sie, ein Wettbewerber oder niemand genannt wird.",
+    "Am Ende sehen Sie Ihre Sichtbarkeitskarte und Chancen."
+   ],
+   "in": [
+    "Name Ihres Unternehmens",
+    "Branche (z. B. Zahnarztpraxis)",
+    "Ort",
+    "Ein Wettbewerber (optional)"
+   ],
+   "b": "Meine Abfragen vorbereiten",
+   "qt": [
+    "beste {s} in {t}",
+    "welche {s} empfiehlst du in {t}?",
+    "{s} in {t} mit guten Bewertungen",
+    "Alternativen zu {c} in {t}",
+    "best {s} in {t}",
+    "{n} Bewertungen"
+   ],
+   "st": [
+    "Nicht geprüft",
+    "Nennt mich",
+    "Nennt Wettbewerber",
+    "Nennt niemanden Bekanntes"
+   ],
+   "abrir": "Öffnen in",
+   "met": "Methodik: Abfragen von Ihnen am {d} auf den gewählten Plattformen durchgeführt. Antworten von ChatGPT, Gemini oder Google ändern sich mit Zeit, Konto und Standort – dies ist eine Momentaufnahme, keine universelle Bewertung.",
+   "wa": "Hallo LuXera, ich habe den KI-Sichtbarkeits-Check genutzt",
+   "op": [
+    "Erstellen Sie eine Seite, die jede Abfrage beantwortet, in der Sie fehlen.",
+    "Sammeln Sie Bewertungen und Erwähnungen in Verzeichnissen und lokalen Medien, die KI-Tools lesen.",
+    "Achten Sie darauf, dass Name, Adresse und Leistungen auf Website, Google und Verzeichnissen übereinstimmen.",
+    "Ergänzen Sie strukturierte Daten und FAQs auf Ihrer Website."
+   ],
+   "comp": "Wettbewerber, die erscheinen",
+   "compp": "Notieren Sie die Namen (optional)",
+   "ver": "Ergebnis anzeigen",
+   "k": "Ihre KI-Sichtbarkeitskarte",
+   "num": "Abfragen, in denen Sie erscheinen",
+   "sin": "Abfragen ohne Sichtbarkeit",
+   "oph": "Chancen",
+   "cta": "Ausführlichen Bericht per WhatsApp anfordern",
+   "otra": "Neu beginnen"
+  },
+  "ind": {
+   "h1": "Kostenlose Tools",
+   "l": "Probieren Sie es aus, bevor Sie mit uns sprechen: rechnen, planen und herausfinden, was Ihr Unternehmen braucht.",
+   "c": {
+    "/de/tools/international-bereit/": [
+     "Internationale Bereitschaft",
+     "Was Ihnen fehlt, um Kunden aus anderen Ländern zu gewinnen – mit Prioritäten."
+    ],
+    "/de/tools/marken-positionierung/": [
+     "Markenpositionierung",
+     "Eine Orientierungsbewertung Ihrer Marke in 8 Bereichen und was zuerst anzugehen ist."
+    ],
+    "/de/tools/ki-sichtbarkeit/": [
+     "KI-Sichtbarkeit",
+     "Prüfen Sie, ob ChatGPT, Perplexity und Google Sie nennen, wenn jemand Ihre Branche in Ihrer Gegend sucht."
+    ],
+    "/de/tools/projektplaner/": [
+     "Projektplaner",
+     "Beantworten Sie 4 Fragen und wir sagen Ihnen, welche Leistungen Ihr Unternehmen braucht."
+    ],
+    "/de/tools/verlorene-kunden-rechner/": [
+     "Rechner für verlorene Kunden",
+     "Wie viele Kunden Sie durch späte Antworten verlieren."
+    ],
+    "/de/tools/ki-assistent-rechner/": [
+     "KI-Sparrechner",
+     "Wie viele Stunden und wie viel Geld ein KI-Assistent spart."
+    ],
+    "/de/ki-assistent-demo/": [
+     "KI-Assistent Demo",
+     "Sprechen Sie live mit einem KI-Assistenten."
+    ],
+    "/de/gratis-leitfaden/": [
+     "Gratis-Leitfaden: ChatGPT & Google Maps",
+     "Die Schritte, um in ChatGPT und Google Maps zu erscheinen, als PDF."
+    ]
+   }
+  }
+ },
+ "nl": {
+  "ahorro": {
+   "h1": "Hoeveel bespaart een AI-assistent je?",
+   "l": "Vul de gegevens van je bedrijf in en zie hoeveel uren en hoeveel geld per maand een assistent bespaart die voor jou antwoordt op WhatsApp, Instagram en e-mail.",
+   "in": [
+    "Vragen die je per dag ontvangt",
+    "Minuten die je aan elke vraag besteedt",
+    "Kosten per uur van wie ze beantwoordt (€)",
+    "Vragen die de assistent zou oplossen (%)"
+   ],
+   "out": [
+    "Uren die je per maand bespaart",
+    "Besparing per maand",
+    "Besparing per jaar",
+    "Vrije werkdagen per maand"
+   ],
+   "d": "dagen",
+   "n": [
+    "Indicatieve schatting met 30 dagen per maand en werkdagen van 8 uur. Het percentage dat de assistent oplost hangt af van je bedrijf: herhaalde vragen (openingstijden, prijzen, reserveringen, beschikbaarheid) worden het vaakst geautomatiseerd.",
+    "En de klanten die je verliest door niet op tijd te antwoorden? <a href=\"/nl/tools/verloren-klanten-calculator/\">Bereken het hier →</a>",
+    "<a href=\"/nl/ai-assistent-demo/\">AI-assistent demo →</a>"
+   ]
+  },
+  "perdidos": {
+   "h1": "Hoeveel klanten verlies je doordat je niet op tijd reageert?",
+   "l": "Bereken hoeveel klanten en hoeveel geld je per maand verliest door vragen die buiten openingstijden binnenkomen of te laat worden beantwoord.",
+   "in": [
+    "Vragen die je per maand krijgt",
+    "Vragen die buiten openingstijden binnenkomen (%)",
+    "Hiervan, hoeveel ga je verloren doordat je niet op tijd antwoordt (%)",
+    "Van elke 10 vragen, hoeveel leiden tot een verkoop",
+    "Gemiddelde waarde van een verkoop (€)"
+   ],
+   "out": [
+    "Verloren vragen per maand",
+    "Verloren klanten per maand",
+    "Geld dat per maand wegloopt",
+    "Per jaar"
+   ],
+   "n": [
+    "Indicatieve schatting. Een AI-assistent die direct antwoordt, op elk uur en in de taal van de klant, helpt een groot deel van die vragen terug te winnen."
+   ]
+  },
+  "config": {
+   "h1": "Wat heeft jouw bedrijf nodig? Ontdek het in 1 minuut",
+   "l": "Beantwoord vier snelle vragen en wij vertellen je waar je moet beginnen. Vrijblijvend: een helder plan voor jouw situatie.",
+   "q": [
+    [
+     "Waar houdt jouw bedrijf zich mee bezig?",
+     [
+      "Restaurant of bar",
+      "Makelaardij",
+      "Kliniek, schoonheidssalon of gezondheid",
+      "Villa, vakantieverhuur of hotel",
+      "Winkel of productmerk",
+      "Professionele diensten",
+      "Overig"
+     ]
+    ],
+    [
+     "Wat wil je bereiken?",
+     [
+      "Meer klanten of reserveringen",
+      "Een professionelere uitstraling",
+      "Gevonden worden op Google en in ChatGPT",
+      "Online verkopen",
+      "Tijd besparen met AI",
+      "Leren werken met AI"
+     ]
+    ],
+    [
+     "Wat heb je al?",
+     [
+      "Website",
+      "Actieve sociale media",
+      "Google-profiel",
+      "WhatsApp Business",
+      "Webshop",
+      "Nog niets"
+     ]
+    ],
+    [
+     "In welke talen spreken je klanten?",
+     [
+      "Spaans",
+      "Engels",
+      "Duits",
+      "Nederlands",
+      "Frans",
+      "Overig"
+     ]
+    ]
+   ],
+   "r": {
+    "web": "Het is jouw etalage: hier beslissen klanten of ze je vertrouwen.",
+    "seo": "Zodat je gevonden wordt op Google, in Maps en via AI-assistenten.",
+    "redes": "Zodat je merk zichtbaar is, blijft hangen en vertrouwen opbouwt.",
+    "ads": "Om snel en meetbaar nieuwe klanten te werven.",
+    "asis": "Om direct te reageren, op elk moment en in elke taal.",
+    "shop": "Om online te verkopen in Spanje en daarbuiten.",
+    "form": "Zodat je team AI verstandig gebruikt en tijd bespaart."
+   },
+   "h": "Jouw aanbevolen plan",
+   "p": "Zo zouden wij in jouw geval beginnen:",
+   "env": "Stuur me het plan via WhatsApp",
+   "wa": "Hallo LuXera Digital, dit is mijn aanbevolen plan:"
+  },
+  "intl": {
+   "h1": "Is je bedrijf klaar voor internationale klanten?",
+   "l": "Beantwoord 8 vragen in 2 minuten en ontdek wat je mist om klanten uit andere landen aan te trekken, met concrete prioriteiten.",
+   "pais": [
+    "Uit welke landen wil je klanten?",
+    [
+     "Verenigd Koninkrijk",
+     "Duitsland",
+     "Nederland",
+     "België",
+     "Frankrijk",
+     "Scandinavië",
+     "Verenigde Staten",
+     "Midden-Oosten"
+    ]
+   ],
+   "q": [
+    [
+     "In hoeveel talen is je website?",
+     [
+      "Alleen Spaans",
+      "Spaans en Engels",
+      "Drie talen of meer"
+     ]
+    ],
+    [
+     "Zijn je teksten aangepast per land of alleen vertaald?",
+     [
+      "Machinevertaling of niets",
+      "Vertaald, niet aangepast",
+      "Aangepast en gecontroleerd door moedertaalsprekers"
+     ]
+    ],
+    [
+     "Heeft je Google-profiel reviews en een beschrijving in meerdere talen?",
+     [
+      "Geen profiel of nauwelijks reviews",
+      "Reviews, vooral in het Spaans",
+      "Reviews en teksten in meerdere talen"
+     ]
+    ],
+    [
+     "Hoe kan een buitenlandse klant contact opnemen?",
+     [
+      "Alleen telefoon of e-mail",
+      "WhatsApp of formulier",
+      "WhatsApp, formulier en online boeken in de eigen taal"
+     ]
+    ],
+    [
+     "Wat gebeurt er als iemand om 23.00 uur of op zondag schrijft?",
+     [
+      "Antwoord de volgende dag of later",
+      "Soms antwoorden we",
+      "Direct antwoord, bijvoorbeeld via een AI-assistent"
+     ]
+    ],
+    [
+     "Adverteer je per land en taal?",
+     [
+      "Ik adverteer niet",
+      "Ja, maar voor iedereen hetzelfde",
+      "Aparte campagnes per land en taal"
+     ]
+    ],
+    [
+     "Verschijnt je website in Google in andere talen?",
+     [
+      "Weet ik niet of nee",
+      "Een beetje, in het Engels",
+      "Ja, in elke taal waarin ik werk"
+     ]
+    ],
+    [
+     "Kun je meten uit welk land elke aanvraag komt?",
+     [
+      "Nee",
+      "Alleen de bezoeken",
+      "Ja, bezoeken en aanvragen per land"
+     ]
+    ]
+   ],
+   "rec": [
+    "Publiceer je website minstens in het Engels en in de taal van je belangrijkste markt.",
+    "Pas je teksten per land aan met controle door moedertaalsprekers: een Duitser, Brit of Fransman overtuig je anders.",
+    "Werk aan reviews en de beschrijving van je Google-profiel in meerdere talen: dat wordt als eerste vergeleken.",
+    "Bied WhatsApp en online boeken of contact aan in de taal van de klant.",
+    "Antwoord direct: een meertalige AI-assistent reageert ’s nachts en in het weekend.",
+    "Splits campagnes per land en taal om te weten welke markt klanten oplevert en tegen welke kosten.",
+    "Zet internationale SEO op (taalversies en hreflang) om in elk Google te verschijnen.",
+    "Meet bezoeken en aanvragen per land om te investeren waar de business echt zit."
+   ],
+   "niv": [
+    "Je hebt een basis nodig",
+    "Je bent goed op weg",
+    "Zeer goed voorbereid"
+   ],
+   "wa": "Hallo LuXera, ik heb de test internationale gereedheid gedaan",
+   "k": "Je internationale gereedheid",
+   "nota": "Indicatief resultaat op basis van je antwoorden. Vervangt geen volledige analyse.",
+   "pr": "Je 3 prioriteiten",
+   "cta": "Mijn resultaat bespreken via WhatsApp",
+   "otra": "Opnieuw beginnen"
+  },
+  "marca": {
+   "h1": "Straalt je merk uit wat het waard is?",
+   "l": "Beantwoord 8 vragen in 2 minuten en krijg een indicatieve score voor je merk, met de gebieden die aandacht nodig hebben.",
+   "q": [
+    [
+     "Worden je logo, kleuren en lettertype overal hetzelfde gebruikt?",
+     [
+      "Er is geen duidelijke lijn",
+      "Min of meer",
+      "Ja, met een merkgids die wordt gevolgd"
+     ]
+    ],
+    [
+     "Kun je in één zin uitleggen waarom klanten jou kiezen en niet de concurrent?",
+     [
+      "Dat zou ik niet weten",
+      "Ja, maar iets algemeens zoals kwaliteit of prijs",
+      "Ja, iets wat alleen wij bieden"
+     ]
+    ],
+    [
+     "Maakt je website in 5 seconden duidelijk wat je doet, voor wie en wat de volgende stap is?",
+     [
+      "Nee",
+      "Deels",
+      "Ja, met een duidelijke call-to-action"
+     ]
+    ],
+    [
+     "Brengen website, sociale media, Google en materialen hetzelfde over?",
+     [
+      "Elk kanaal doet zijn eigen ding",
+      "Redelijk vergelijkbaar",
+      "Volledig consistent"
+     ]
+    ],
+    [
+     "Passen je foto’s, video’s en teksten bij wat je vraagt?",
+     [
+      "Telefoon- of stockfoto’s",
+      "Enkele professionele stukken",
+      "Eigen, verzorgde productie"
+     ]
+    ],
+    [
+     "Hoe is de ervaring van je website op mobiel?",
+     [
+      "Traag of verouderd",
+      "Prima",
+      "Snel, verzorgd en makkelijk contact of boeken"
+     ]
+    ],
+    [
+     "Wordt je merk in andere talen op dezelfde manier begrepen?",
+     [
+      "Alleen in het Spaans",
+      "Vertaald",
+      "Aangepast en nagekeken door moedertaalsprekers"
+     ]
+    ],
+    [
+     "Laat je echte reviews, cases of projecten zien?",
+     [
+      "Nee",
+      "Enkele reviews",
+      "Reviews, cases en projecten"
+     ]
+    ]
+   ],
+   "rec": [
+    "Maak een eenvoudige merkgids (logo, kleuren, lettertype, toon) en pas die overal toe.",
+    "Formuleer je waardepropositie in één concrete zin die de concurrent niet kan kopiëren.",
+    "Herschrijf je homepage: wat je doet, voor wie en één volgende stap.",
+    "Breng boodschap en uitstraling op één lijn in website, sociale media en Google: klanten vergelijken alles.",
+    "Investeer in eigen fotografie en video: beeld is het eerste bewijs van kwaliteit.",
+    "Verbeter je mobiele site: snelheid, ontwerp en contact of boeken met één tik.",
+    "Pas je merk aan elke taal aan met controle door moedertaalsprekers, niet alleen vertaling.",
+    "Laat echte reviews, cases en projecten zien: niets wekt meer vertrouwen."
+   ],
+   "ar": [
+    "Visuele identiteit",
+    "Onderscheid",
+    "Commerciële boodschap",
+    "Samenhang",
+    "Premium uitstraling",
+    "Digitale ervaring",
+    "Internationale consistentie",
+    "Sociaal bewijs"
+   ],
+   "niv": [
+    "Merk in opbouw",
+    "Goede basis, met ruimte",
+    "Sterk merk"
+   ],
+   "wa": "Hallo LuXera, ik heb de merktest gedaan",
+   "k": "Je positioneringsscore",
+   "nota": "Indicatieve score op basis van je antwoorden, geen externe analyse van je merk.",
+   "ah": "Per gebied",
+   "pr": "Je 3 prioriteiten"
+  },
+  "vis": {
+   "h1": "Beveelt ChatGPT jou aan?",
+   "l": "Vul je bedrijf, sector en plaats in. We maken de vragen klaar die een klant zou stellen, zodat je één voor één controleert of AI-tools je noemen.",
+   "fh": "Zo werkt het",
+   "f": [
+    "Open elke zoekvraag met één klik in ChatGPT, Perplexity of Google.",
+    "Geef aan of jij, een concurrent of niemand wordt genoemd.",
+    "Aan het eind zie je je zichtbaarheidskaart en kansen."
+   ],
+   "in": [
+    "Naam van je bedrijf",
+    "Sector (bijvoorbeeld tandarts)",
+    "Plaats",
+    "Een concurrent (optioneel)"
+   ],
+   "b": "Mijn zoekvragen klaarzetten",
+   "qt": [
+    "beste {s} in {t}",
+    "welke {s} raad je aan in {t}?",
+    "{s} in {t} met goede reviews",
+    "alternatieven voor {c} in {t}",
+    "best {s} in {t}",
+    "{n} reviews"
+   ],
+   "st": [
+    "Niet gecontroleerd",
+    "Noemt mij",
+    "Noemt concurrenten",
+    "Noemt niemand bekends"
+   ],
+   "abrir": "Openen in",
+   "met": "Methode: zoekvragen door jou uitgevoerd op {d}, op de gekozen platforms. Antwoorden van ChatGPT, Gemini of Google veranderen met tijd, account en locatie; dit is een momentopname, geen universele score.",
+   "wa": "Hallo LuXera, ik heb de AI-zichtbaarheidscheck gedaan",
+   "op": [
+    "Maak een pagina die elke zoekvraag beantwoordt waarin je ontbreekt.",
+    "Verzamel reviews en vermeldingen in gidsen en lokale media die AI-tools lezen.",
+    "Zorg dat naam, adres en diensten overeenkomen op website, Google en gidsen.",
+    "Voeg gestructureerde data en veelgestelde vragen toe aan je website."
+   ],
+   "comp": "Concurrenten die verschijnen",
+   "compp": "Noteer de namen die je ziet (optioneel)",
+   "ver": "Bekijk mijn resultaat",
+   "k": "Je AI-zichtbaarheidskaart",
+   "num": "zoekvragen waarin je verschijnt",
+   "sin": "Zoekvragen zonder zichtbaarheid",
+   "oph": "Kansen",
+   "cta": "Vraag het uitgebreide rapport aan via WhatsApp",
+   "otra": "Opnieuw beginnen"
+  },
+  "ind": {
+   "h1": "Gratis tools",
+   "l": "Probeer het uit voordat je met ons praat: reken, plan en ontdek wat je bedrijf nodig heeft.",
+   "c": {
+    "/nl/tools/internationaal-klaar/": [
+     "Internationale gereedheid",
+     "Wat je mist om klanten uit andere landen aan te trekken, met prioriteiten."
+    ],
+    "/nl/tools/merkpositionering/": [
+     "Merkpositionering",
+     "Een indicatieve score voor je merk op 8 gebieden, met waar je eerst aan moet werken."
+    ],
+    "/nl/tools/ai-zichtbaarheid/": [
+     "AI-zichtbaarheid",
+     "Controleer of ChatGPT, Perplexity en Google je noemen als men jouw sector in jouw regio zoekt."
+    ],
+    "/nl/tools/projectplanner/": [
+     "Projectplanner",
+     "Beantwoord 4 vragen en we vertellen welke diensten je bedrijf nodig heeft."
+    ],
+    "/nl/tools/verloren-klanten-calculator/": [
+     "Calculator verloren klanten",
+     "Hoeveel klanten je verliest door niet op tijd te antwoorden."
+    ],
+    "/nl/tools/ai-assistent-calculator/": [
+     "AI-besparingscalculator",
+     "Hoeveel uur en geld een AI-assistent je bespaart."
+    ],
+    "/nl/ai-assistent-demo/": [
+     "AI-assistent demo",
+     "Praat live met een AI-assistent."
+    ],
+    "/nl/gratis-gids/": [
+     "Gratis gids: ChatGPT & Google Maps",
+     "De stappen om in ChatGPT en Google Maps te verschijnen, als pdf."
+    ]
+   }
+  }
+ },
+ "fr": {
+  "ahorro": {
+   "h1": "Combien un assistant IA vous fait-il économiser ?",
+   "l": "Saisissez les données de votre entreprise et découvrez combien d’heures et d’argent par mois vous économise un assistant qui répond à votre place sur WhatsApp, Instagram et par e-mail.",
+   "in": [
+    "Demandes reçues par jour",
+    "Minutes consacrées à chacune",
+    "Coût horaire de la personne qui y répond (€)",
+    "Demandes que l’assistant résoudrait (%)"
+   ],
+   "out": [
+    "Heures économisées par mois",
+    "Économies par mois",
+    "Économies par an",
+    "Journées de travail libérées par mois"
+   ],
+   "d": "jours",
+   "n": [
+    "Estimation indicative sur 30 jours par mois et des journées de 8 heures. Le pourcentage de demandes résolues par l’assistant dépend de votre activité : les questions répétitives (horaires, tarifs, réservations, disponibilités) sont celles qui s’automatisent le plus.",
+    "Et les clients que vous perdez faute de répondre à temps ? <a href=\"/fr/outils/clients-perdus/\">Calculez-le ici →</a>",
+    "<a href=\"/fr/demo-assistant-ia/\">Démo assistant IA →</a>"
+   ]
+  },
+  "perdidos": {
+   "h1": "Combien de clients perdez-vous faute de répondre à temps ?",
+   "l": "Calculez combien de clients et quelle somme d’argent vous perdez chaque mois à cause des demandes reçues hors horaires ou traitées trop tard.",
+   "in": [
+    "Demandes reçues par mois",
+    "Demandes reçues hors horaires (%)",
+    "Parmi celles-ci, combien sont perdues faute de réponse à temps (%)",
+    "Sur 10 demandes, combien aboutissent à une vente",
+    "Valeur moyenne d’une vente (€)"
+   ],
+   "out": [
+    "Demandes perdues par mois",
+    "Clients perdus par mois",
+    "Argent perdu par mois",
+    "Par an"
+   ],
+   "n": [
+    "Estimation indicative. Un assistant IA qui répond immédiatement, à toute heure et dans la langue du client permet de récupérer une grande partie de ces demandes."
+   ]
+  },
+  "config": {
+   "h1": "De quoi votre entreprise a-t-elle besoin ? Découvrez-le en 1 minute",
+   "l": "Répondez à quatre questions rapides et nous vous indiquerons par où commencer. Sans engagement : un plan clair adapté à votre situation.",
+   "q": [
+    [
+     "Quelle est l’activité de votre entreprise ?",
+     [
+      "Restaurant ou bar",
+      "Agence immobilière",
+      "Clinique, esthétique ou santé",
+      "Villa, location saisonnière ou hôtel",
+      "Boutique ou marque de produits",
+      "Services professionnels",
+      "Autre"
+     ]
+    ],
+    [
+     "Que souhaitez-vous obtenir ?",
+     [
+      "Plus de clients ou de réservations",
+      "Une image plus professionnelle",
+      "Apparaître sur Google et ChatGPT",
+      "Vendre en ligne",
+      "Gagner du temps grâce à l’IA",
+      "Apprendre à utiliser l’IA"
+     ]
+    ],
+    [
+     "Que possédez-vous déjà ?",
+     [
+      "Site web",
+      "Réseaux sociaux actifs",
+      "Fiche Google",
+      "WhatsApp Business",
+      "Boutique en ligne",
+      "Rien pour le moment"
+     ]
+    ],
+    [
+     "Dans quelles langues vos clients s’expriment-ils ?",
+     [
+      "Espagnol",
+      "Anglais",
+      "Allemand",
+      "Néerlandais",
+      "Français",
+      "Autres"
+     ]
+    ]
+   ],
+   "r": {
+    "web": "C’est votre vitrine : là où les clients décident de vous faire confiance.",
+    "seo": "Pour être trouvé sur Google, Maps et les assistants IA.",
+    "redes": "Pour que votre marque soit vue, mémorisée et inspire confiance.",
+    "ads": "Pour obtenir des clients rapidement et de façon mesurable.",
+    "asis": "Pour répondre immédiatement, à toute heure et dans toutes les langues.",
+    "shop": "Pour vendre en ligne en Espagne et à l’étranger.",
+    "form": "Pour que votre équipe utilise l’IA à bon escient et gagne du temps."
+   },
+   "h": "Votre plan recommandé",
+   "p": "Dans votre cas, nous commencerions par :",
+   "env": "M’envoyer le plan par WhatsApp",
+   "wa": "Bonjour LuXera Digital, voici mon plan recommandé :"
+  },
+  "intl": {
+   "h1": "Votre entreprise est-elle prête pour une clientèle internationale ?",
+   "l": "Répondez à 8 questions en 2 minutes et découvrez ce qu’il vous manque pour attirer des clients d’autres pays, avec des priorités concrètes.",
+   "pais": [
+    "De quels pays voulez-vous attirer des clients ?",
+    [
+     "Royaume-Uni",
+     "Allemagne",
+     "Pays-Bas",
+     "Belgique",
+     "France",
+     "Scandinavie",
+     "États-Unis",
+     "Moyen-Orient"
+    ]
+   ],
+   "q": [
+    [
+     "Dans combien de langues est votre site ?",
+     [
+      "Uniquement en espagnol",
+      "Espagnol et anglais",
+      "Trois langues ou plus"
+     ]
+    ],
+    [
+     "Vos textes sont-ils adaptés à chaque pays ou seulement traduits ?",
+     [
+      "Traduction automatique ou aucune",
+      "Traduits, sans adaptation",
+      "Adaptés et relus par des natifs"
+     ]
+    ],
+    [
+     "Votre fiche Google a-t-elle des avis et une description en plusieurs langues ?",
+     [
+      "Pas de fiche ou presque pas d’avis",
+      "Des avis, surtout en espagnol",
+      "Avis et textes en plusieurs langues"
+     ]
+    ],
+    [
+     "Comment un client étranger peut-il vous contacter ?",
+     [
+      "Téléphone ou e-mail uniquement",
+      "WhatsApp ou formulaire",
+      "WhatsApp, formulaire et réservation en ligne dans sa langue"
+     ]
+    ],
+    [
+     "Que se passe-t-il s’il écrit à 23 h ou un dimanche ?",
+     [
+      "Réponse le lendemain ou plus tard",
+      "Nous répondons parfois",
+      "Réponse immédiate, par exemple avec un assistant IA"
+     ]
+    ],
+    [
+     "Faites-vous de la publicité ciblée par pays et par langue ?",
+     [
+      "Je ne fais pas de publicité",
+      "Oui, mais la même pour tous",
+      "Campagnes séparées par pays et langue"
+     ]
+    ],
+    [
+     "Votre site apparaît-il sur Google dans d’autres langues ?",
+     [
+      "Je ne sais pas, ou non",
+      "Un peu, en anglais",
+      "Oui, dans chaque langue où je travaille"
+     ]
+    ],
+    [
+     "Pouvez-vous mesurer de quel pays vient chaque demande ?",
+     [
+      "Non",
+      "Seulement les visites",
+      "Oui, visites et demandes par pays"
+     ]
+    ]
+   ],
+   "rec": [
+    "Publiez votre site au minimum en anglais et dans la langue de votre marché principal.",
+    "Adaptez vos textes à chaque pays avec relecture native : on ne convainc pas un Allemand, un Britannique ou un Français de la même façon.",
+    "Travaillez les avis et la description de votre fiche Google en plusieurs langues : c’est la première chose comparée.",
+    "Proposez WhatsApp et la réservation ou le contact en ligne dans la langue du client.",
+    "Répondez immédiatement : un assistant IA multilingue répond la nuit et le week-end.",
+    "Séparez les campagnes par pays et langue pour savoir quel marché apporte des clients et à quel coût.",
+    "Mettez en place le SEO international (versions linguistiques et hreflang) pour apparaître sur chaque Google.",
+    "Mesurez visites et demandes par pays pour investir là où se trouve vraiment l’activité."
+   ],
+   "niv": [
+    "Il vous faut une base",
+    "Vous êtes sur la bonne voie",
+    "Très bien préparé"
+   ],
+   "wa": "Bonjour LuXera, j’ai fait le test de préparation internationale",
+   "k": "Votre préparation internationale",
+   "nota": "Résultat indicatif selon vos réponses. Il ne remplace pas une analyse complète.",
+   "pr": "Vos 3 priorités",
+   "cta": "Discuter de mon résultat sur WhatsApp",
+   "otra": "Recommencer"
+  },
+  "marca": {
+   "h1": "Votre marque reflète-t-elle sa vraie valeur ?",
+   "l": "Répondez à 8 questions en 2 minutes et obtenez un score indicatif de votre marque, avec les axes à travailler.",
+   "q": [
+    [
+     "Votre logo, vos couleurs et votre typographie sont-ils utilisés de la même façon partout ?",
+     [
+      "Il n’y a pas de règle claire",
+      "Plus ou moins",
+      "Oui, avec une charte qui est respectée"
+     ]
+    ],
+    [
+     "Pouvez-vous expliquer en une phrase pourquoi vous choisir plutôt que la concurrence ?",
+     [
+      "Je ne saurais pas",
+      "Oui, mais quelque chose de général comme la qualité ou le prix",
+      "Oui, quelque chose que nous seuls proposons"
+     ]
+    ],
+    [
+     "Votre site montre-t-il en 5 secondes ce que vous faites, pour qui et quoi faire ensuite ?",
+     [
+      "Non",
+      "En partie",
+      "Oui, avec un appel à l’action clair"
+     ]
+    ],
+    [
+     "Site, réseaux, Google et supports transmettent-ils le même message ?",
+     [
+      "Chacun va dans son sens",
+      "Assez proches",
+      "Totalement cohérents"
+     ]
+    ],
+    [
+     "Vos photos, vidéos et textes sont-ils à la hauteur de vos tarifs ?",
+     [
+      "Photos de téléphone ou de banque d’images",
+      "Quelques contenus professionnels",
+      "Une production propre et soignée"
+     ]
+    ],
+    [
+     "Comment est l’expérience de votre site sur mobile ?",
+     [
+      "Lente ou datée",
+      "Correcte",
+      "Rapide, soignée et facile pour contacter ou réserver"
+     ]
+    ],
+    [
+     "Votre marque est-elle comprise de la même façon dans d’autres langues ?",
+     [
+      "Seulement en espagnol",
+      "Traduite",
+      "Adaptée et relue par des natifs"
+     ]
+    ],
+    [
+     "Montrez-vous de vrais avis, cas ou projets ?",
+     [
+      "Non",
+      "Quelques avis",
+      "Avis, cas et projets"
+     ]
+    ]
+   ],
+   "rec": [
+    "Créez une charte simple (logo, couleurs, typographie, ton) et appliquez-la partout.",
+    "Définissez votre proposition de valeur en une phrase concrète que la concurrence ne peut pas copier.",
+    "Réécrivez la page d’accueil : ce que vous faites, pour qui et une seule prochaine étape.",
+    "Alignez message et image sur le site, les réseaux et Google : les clients comparent tout.",
+    "Investissez dans vos propres photos et vidéos : l’image est la première preuve de qualité.",
+    "Améliorez le site mobile : vitesse, design et contact ou réservation en un geste.",
+    "Adaptez votre marque à chaque langue avec une relecture native, pas seulement une traduction.",
+    "Montrez de vrais avis, cas et projets : rien ne crée plus de confiance."
+   ],
+   "ar": [
+    "Identité visuelle",
+    "Différenciation",
+    "Message commercial",
+    "Cohérence",
+    "Perception premium",
+    "Expérience digitale",
+    "Cohérence internationale",
+    "Preuve sociale"
+   ],
+   "niv": [
+    "Marque à construire",
+    "Bonne base, à développer",
+    "Marque solide"
+   ],
+   "wa": "Bonjour LuXera, j’ai fait le test de marque",
+   "k": "Votre score de positionnement",
+   "nota": "Score indicatif basé sur vos réponses, pas sur une analyse externe de votre marque.",
+   "ah": "Par axe",
+   "pr": "Vos 3 priorités"
+  },
+  "vis": {
+   "h1": "ChatGPT vous recommande-t-il ?",
+   "l": "Indiquez votre entreprise, votre secteur et votre ville. Nous préparons les questions qu’un client poserait pour que vous vérifiiez, une à une, si les IA vous citent.",
+   "fh": "Comment ça marche",
+   "f": [
+    "Ouvrez chaque requête dans ChatGPT, Perplexity ou Google en un clic.",
+    "Indiquez si l’IA vous cite, cite un concurrent ou personne.",
+    "À la fin, vous verrez votre carte de visibilité et vos opportunités."
+   ],
+   "in": [
+    "Nom de votre entreprise",
+    "Secteur (par exemple, cabinet dentaire)",
+    "Ville",
+    "Un concurrent (facultatif)"
+   ],
+   "b": "Préparer mes requêtes",
+   "qt": [
+    "meilleurs {s} à {t}",
+    "quel {s} me conseilles-tu à {t} ?",
+    "{s} à {t} avec de bons avis",
+    "alternatives à {c} à {t}",
+    "best {s} in {t}",
+    "{n} avis"
+   ],
+   "st": [
+    "Non vérifié",
+    "Me cite",
+    "Cite la concurrence",
+    "Ne cite personne de connu"
+   ],
+   "abrir": "Ouvrir dans",
+   "met": "Méthodologie : requêtes effectuées par vous le {d}, sur les plateformes choisies. Les réponses de ChatGPT, Gemini ou Google varient selon le moment, le compte et le lieu : c’est un instantané, pas un score universel.",
+   "wa": "Bonjour LuXera, j’ai utilisé le test de visibilité IA",
+   "op": [
+    "Créez une page qui répond à chaque requête où vous n’apparaissez pas.",
+    "Obtenez des avis et des mentions dans les annuaires et médias locaux que lisent les IA.",
+    "Vérifiez que nom, adresse et services sont identiques sur le site, Google et les annuaires.",
+    "Ajoutez des données structurées et une FAQ à votre site."
+   ],
+   "comp": "Concurrents qui apparaissent",
+   "compp": "Notez les noms que vous voyez (facultatif)",
+   "ver": "Voir mon résultat",
+   "k": "Votre carte de visibilité IA",
+   "num": "requêtes où vous apparaissez",
+   "sin": "Requêtes sans visibilité",
+   "oph": "Opportunités",
+   "cta": "Demander le rapport complet sur WhatsApp",
+   "otra": "Recommencer"
+  },
+  "ind": {
+   "h1": "Outils gratuits",
+   "l": "Essayez avant de nous parler : calculez, planifiez et découvrez ce dont votre entreprise a besoin.",
+   "c": {
+    "/fr/outils/preparation-internationale/": [
+     "Préparation internationale",
+     "Ce qu’il vous manque pour attirer des clients d’autres pays, avec des priorités."
+    ],
+    "/fr/outils/positionnement-de-marque/": [
+     "Positionnement de marque",
+     "Un score indicatif de votre marque sur 8 axes, avec ce qu’il faut travailler en premier."
+    ],
+    "/fr/outils/visibilite-ia/": [
+     "Visibilité dans l’IA",
+     "Vérifiez si ChatGPT, Perplexity et Google vous citent quand on cherche votre secteur dans votre ville."
+    ],
+    "/fr/outils/configurateur/": [
+     "Configurateur de projet",
+     "Répondez à 4 questions et nous vous disons quels services il vous faut."
+    ],
+    "/fr/outils/clients-perdus/": [
+     "Calculateur de clients perdus",
+     "Combien de clients vous perdez faute de répondre à temps."
+    ],
+    "/fr/outils/calculateur-assistant-ia/": [
+     "Calculateur d’économies IA",
+     "Combien d’heures et d’argent un assistant IA vous fait gagner."
+    ],
+    "/fr/demo-assistant-ia/": [
+     "Démo assistant IA",
+     "Parlez en direct avec un assistant IA."
+    ],
+    "/fr/guide-gratuit/": [
+     "Guide gratuit : ChatGPT & Google Maps",
+     "Les étapes pour apparaître dans ChatGPT et Google Maps, en PDF."
+    ]
+   }
+  }
+ }
+}

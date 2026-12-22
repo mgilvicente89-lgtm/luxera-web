@@ -57,6 +57,7 @@ var FS='#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform samp
 'else{c=peli(u,f,t,lod+le*.6);if(Q.w>.001){vec2 g=vec2((u.x-Q.x)/Q.z+.5,u.y);c=mix(c,textureLod(G,g,max(0.,lod+F.z*0.+X.y)).rgb,Q.w);}}'+
 'vec3 g=peli(u,f,t,5.5);c+=max(g-.50,0.)*vec3(.62,.50,.40);'+
 'float dl=length((v-P.zw)*vec2(ra,1.));c+=c*vec3(1.,.84,.66)*exp(-dl*dl*9.)*.34*E.w;'+
+'float mx=max(c.r,max(c.g,c.b));if(mx>.78){float y=.78+.22*(1.-exp(-(mx-.78)*3.6));c*=y/mx;c*=mix(vec3(1.),vec3(1.,.935,.83),smoothstep(.76,.97,y));}'+
 'c*=1.-le*.13;c+=vec3(1.,.80,.62)*bo*.26+vec3(1.,.93,.84)*le*pow(1.-so,3.)*.12;'+
 'vec2 vi=v-.5;c*=1.-dot(vi,vi)*.42;'+
 'if(K.w>.001){vec2 kd=(v-K.xy)*vec2(ra,1.)/K.z;c=mix(c,c*vec3(.26,.20,.17),K.w*exp(-dot(kd,kd)));}'+
