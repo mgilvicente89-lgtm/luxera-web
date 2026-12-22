@@ -19,10 +19,10 @@ def selector(l,p):
       f'<ul>{chips([(rs(k,l),ns(k,l)) for k in s0])}</ul><div class="acc"><a class="b" data-ir data-ev="cta_diagnostico" href="{r("/analizar/",l)}?s={k0}&amp;d=0">{p["sel-b"]}{F}</a><a class="b g" data-wa target="_blank" rel="noopener" href="{e(wa(p["sel-wa"].replace("{s}",nc(k0,l)).replace("{d}",t0[l][0])))}">{u("wa",l)}</a></div></div></div></div>'
       f'<script type="application/json" id="d-sel">{json.dumps(J,ensure_ascii=False,separators=(",",":"))}</script></div></section>')
 def familias(l,h,p,tag='h3'):
-    i=ix(l); o=''
+    i=ix(l); o=''; a,b_=('h3','h4') if h else ('h2','h3')
     for n,(t,d,ks) in enumerate(FAM):
-        tj=''.join(f'<a class="tc vd" data-3d="6" href="{rs(k,l)}"><div class="tc-i cielo">{esf(k)}</div><div class="tc-t"><h4>{e(ns(k,l))}</h4><p>{e(SERV[k][2][i])}</p><span class="en"><span>{u("ver",l)}</span>{F}</span></div></a>' for k in ks)
-        o+=f'<div class="fam" data-ap><div class="fam-t"><h3>{e(t[i])}</h3><p>{e(d[i])}</p></div><div class="tcs desl">{tj}</div></div>'
+        tj=''.join(f'<a class="tc vd" data-3d="6" href="{rs(k,l)}"><div class="tc-i cielo">{esf(k)}</div><div class="tc-t"><{b_}>{e(ns(k,l))}</{b_}><p>{e(SERV[k][2][i])}</p><span class="en"><span>{u("ver",l)}</span>{F}</span></div></a>' for k in ks)
+        o+=f'<div class="fam" data-ap><div class="fam-t"><{a}>{e(t[i])}</{a}><p>{e(d[i])}</p></div><div class="tcs desl">{tj}</div></div>'
     return f'<section class="s" id="servicios" data-z="servicios"><div class="w">{cab(h,e(p),True) if h else ""}{o}</div></section>'
 def escena(l,modo,ide,z,f,n,eb,h,p,items,ver,tag='h3'):
     'items: (grupo, enlace, imagen, nombre, frase)'

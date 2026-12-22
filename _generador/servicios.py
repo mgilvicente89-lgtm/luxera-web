@@ -55,7 +55,7 @@ def haz(l,k): return f'<aside class="haz vd"><b>{e(HOY_T[ix(l)])}</b><p>{e(HAZ[k
 def relac(l,ks):
     c=''.join(f'<a class="tc vd" data-3d="6" href="{rs(k,l)}"><div class="tc-i cielo">{esf(k)}</div><div class="tc-t"><h3>{e(ns(k,l))}</h3><p>{e(SERV[k][2][ix(l)])}</p><span class="en"><span>{u("ver",l)}</span>{F}</span></div></a>' for k in ks)
     return f'<section class="s" data-z="relacionados"><div class="w">{cab(u("relac",l))}<div class="tcs desl" data-ap>{c}</div></div></section>'
-def pasos(l,ps): return '<ol class="fas" data-ap>'+''.join(f'<li class="fa"><h3>{e(a)}</h3>{f"<p>{e(c)}</p>" if c else ""}</li>' for a,c in ps)+'</ol>'
+def pasos(l,ps): return f'<ol class="fas{" cor" if sum(1 for _,c in ps if c)*2<len(ps) else ""}" data-ap>'+''.join(f'<li class="fa"><h3>{e(a)}</h3>{f"<p>{e(c)}</p>" if c else ""}</li>' for a,c in ps)+'</ol>'
 def textos(k,l):
     if l=='es': return SES[k]
     if l=='en': return {**SEN[k],'rel':REL[k]}

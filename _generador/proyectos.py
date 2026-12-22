@@ -24,5 +24,7 @@ def movil(v,pie=''):
     'vídeo de pantalla de móvil: carga al acercarse y se puede parar'
     w,h=PIE_V[v]
     return f'<div class="tel"><video data-v="/assets/lx/{v}.mp4" poster="/assets/lx/{v}.jpg" width="{w}" height="{h}" muted loop playsinline preload="none"{f" aria-label={chr(34)}{e(pie)}{chr(34)}" if pie else ""}></video></div>'
+IMG={'sys':'/assets/v3/pj-sys.webp','e404':'/assets/v3/pj-e404.webp'} # las dos láminas con erratas, recompuestas
+def foto(k): return IMG.get(k,f'/assets/lx/pj-{k}.webp')
 def visual(k,v=None,pie='',alt='',sizes='(max-width:900px) 92vw, 56vw'):
-    return f'<div class="pj-w{" con" if v else ""}"><div class="pj-m">{im(f"/assets/lx/pj-{k}.webp",alt,sizes)}</div>{movil(v,pie) if v else ""}</div>'
+    return f'<div class="pj-w{" con" if v else ""}"><div class="pj-m">{im(foto(k),alt,sizes)}</div>{movil(v,pie) if v else ""}</div>'

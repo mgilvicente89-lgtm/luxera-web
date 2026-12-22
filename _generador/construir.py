@@ -2,7 +2,7 @@
 """Genera la web. Uso: python3 construir.py [ruta ES, o principio de ruta acabado en *]"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from base import *
-import portada,analizar,contacto,orientador,servicios,sectores,zonas
+import portada,analizar,contacto,orientador,servicios,sectores,zonas,paginas as pg,nosotros as no
 f=sys.argv[1] if len(sys.argv)>1 else ''
 n=0
 def pon(es,l,fn):
@@ -20,5 +20,16 @@ for l in IDI:
     for s in sectores.IMG: pon(f'/sectores/{s}/',l,lambda l,s=s:sectores.otro(s,l))
     pon('/zonas/',l,zonas.indice)
     for k,_ in ZONAS: pon(f'/zonas/{k}/',l,lambda l,k=k:zonas.pagina_zona(k,l))
+    pon('/soluciones/',l,pg.soluciones)
+    for s in pg.SOL: pon(f'/soluciones/{s}/',l,lambda l,s=s:pg.solucion(s,l))
+    pon('/agencia-ia-marbella/',l,pg.agencia)
+    pon('/visibilidad-chatgpt-ia/',l,pg.visibilidad)
+    pon('/ia-en-luxera/',l,pg.ia_luxera)
+    pon('/uso-responsable-ia/',l,pg.responsable)
+    pon('/como-trabajamos/',l,pg.metodo)
+    pon('/planes/',l,pg.planes)
+    pon('/sobre-nosotros/',l,no.sobre)
+    pon('/proyectos/',l,no.proyectos)
+    for s in pg.EX: pon(f'/servicios/{s}/',l,lambda l,s=s:pg.extra(s,l))
     orientador.datos(l)
 print(n,'páginas')
