@@ -1,9 +1,8 @@
 /* LuXera Digital — ajustes editables. Este archivo NO está minificado: edítalo y súbelo solo.
    Aquí nunca se ponen claves privadas (API keys). Los IDs de medición son públicos. */
 window.LUXERA_CONFIG = {
-  // Función del analizador (p. ej. "/audit-api/audit"). Vacío = modo demo con datos de ejemplo, claramente señalado.
+  // Sin uso en la web nueva. Se dejan vacíos por si algún día hay un servidor propio.
   auditEndpoint: "",
-  // Endpoint que recibe el formulario de contacto (Formspree o propio). Vacío = el resumen se abre en WhatsApp.
   formEndpoint: "",
   /* ---- MEDICIÓN (todo se carga SOLO si la persona acepta cookies) ----
      Usa GA4 directo (ga4) O Google Tag Manager (gtm), no los dos a la vez. */
@@ -19,9 +18,9 @@ window.LUXERA_CONFIG = {
   enviarACRM: false,
   hubspotPortalId: "248137470",
   hubspotFormGuid: "7d948155-d5c6-4344-815e-cc0ddee276ca",
-  // Analizador: clave gratuita de Google PageSpeed (opcional)
+  // Sin uso en la web nueva: la página de diagnóstico enlaza a la herramienta de Google.
   pagespeedKey: "",
-  // Reservas: enlace de HubSpot Meetings (Ventas > Reuniones > enlace de programación). Vacío = el bloque de reservas no se muestra.
+  // Reservas: enlace a tu calendario (Google Calendar, HubSpot o Calendly). Vacío = la persona propone día y franja, y tú confirmas la hora.
   meetingsUrl: "",
   // Asistente de IA de demostración (ElevenLabs)
   elevenAgentId: "agent_4801m8gdbx0tfm6s8n4c71sp592n"

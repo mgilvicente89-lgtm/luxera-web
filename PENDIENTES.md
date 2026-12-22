@@ -1,68 +1,81 @@
 # PENDIENTES · luxera-digital.es
 
 Estado: **Hecho** · **Bloqueado** (falta un dato o una decisión de María) · **[POR CONFIRMAR]**.
-Última revisión: 2026-12-15. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
+Última revisión: 2026-12-22. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
+
+María tiene estas preguntas, con opciones para responder, en su página privada (pestaña «Decisiones»).
 
 ---
 
-## Prioridad alta (legal y honestidad)
-
-| # | Pendiente | Dónde | Estado |
-|---|---|---|---|
-| 1 | Las páginas legales están publicadas como **borrador**, con corchetes sin rellenar: titular o razón social, NIF, dirección postal, registro mercantil, juzgados competentes, proveedor de correo, otros encargados del tratamiento y plazo de conservación. | `aviso-legal/`, `privacidad/`, `cookies/` | Bloqueado: faltan los datos del titular y una revisión jurídica |
-| 2 | La **política de cookies dice que no hay analítica ni marketing activos**, pero `config.js` activa GA4, el píxel de Meta y Microsoft Clarity (tras el consentimiento). Hay que describirlos en la política. | `cookies/`, `config.js` | [POR CONFIRMAR] qué herramientas se mantienen |
-| 3 | Los formularios **envían datos a HubSpot (CRM)**. HubSpot no aparece en la política de privacidad. Según las reglas del mantenimiento, ningún dato debe ir a un CRM sin la confirmación de María. | `config.js`, `newsletter.js`, `guide.js`, `script.js`, `privacidad/` | [POR CONFIRMAR] mantener HubSpot y añadirlo a la política, o vaciar los IDs |
-| 4 | La política de privacidad dice que el alojamiento es Hetzner; el repositorio indica GitHub Pages. | `privacidad/` | [POR CONFIRMAR] |
-| 5 | **Reseñas de la portada** (eran 7, en los 5 idiomas). **15-12-2026:** retiradas de la web «IA en la empresa» (conflicto de interés) y «Marketing digital» (relación familiar). María confirma que las 5 restantes son de clientes sin relación con LuXera. | `index.html` y portadas `en/de/fr/nl` | Hecho |
-| 5b | Las 2 reseñas retiradas **siguen en la ficha de Google**. Solo pueden borrarlas sus autoras (Google Maps → Tus contribuciones → Reseñas → Eliminar). Si no, María puede denunciarlas desde su Perfil de Empresa como «Conflicto de intereses». No hay que pedir más reseñas a familiares ni al equipo. | Ficha de Google | Bloqueado: depende de las autoras |
-| 6 | **Proyectos con nombre de cliente** (Pulso Arguto, Sol y Solar, Retiro 404, Eventos 404): confirmar permiso del cliente para publicarlos y la cifra «Más de 100 publicaciones». | `proyectos/` y equivalentes en 4 idiomas; portada | [POR CONFIRMAR] |
-| 7 | **Formación en Miami** (certificado de participación, One Day Marketing, 18-11-2026, fotos y vídeo): confirmar que se puede publicar tal cual y que aparecer en las fotos está autorizado por las personas que salen. | `sobre-nosotros/` y equivalentes | [POR CONFIRMAR] |
-
-## Mensaje y servicios
+## Antes de publicar
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 8 | El claim **«Donde las marcas se vuelven excepcionales» no aparece en ninguna página**. Lo más parecido: «marcas que entienden el valor de ser excepcionales» (Sobre nosotros). Decidir dónde va y su traducción a los 4 idiomas. | [POR CONFIRMAR] (cambio de marca) |
-| 9 | Los servicios de la web van **más allá de la lista confirmada** (marketing digital, contenido para redes, vídeo con IA, branding, webs y ChatGPT Ads). También se ofrecen: asistentes de IA para WhatsApp, asistente de voz, apps y desarrollo a medida, tiendas online, formación en IA, auditoría y mantenimiento, CRM, reputación digital, optimización de conversión, conserjería IA para hospitality, SEO local, Google, Meta y Microsoft Ads. No se ha quitado nada. | [POR CONFIRMAR] qué servicios se mantienen |
-| 10 | **ChatGPT Ads**: el texto ofrece estrategia, audiencias, campañas, creatividades, configuración y optimización «cuando exista acceso autorizado», y afirma que llegó a España a finales de agosto de 2026 (estado verificado el 20-10-2026). Confirmar que refleja lo que se ofrece de verdad y si LuXera tiene acceso. | [POR CONFIRMAR] |
-| 11 | La marca se escribe «LuXera Digital» en la web; en el encargo, «LUXERA DIGITAL». | [POR CONFIRMAR] grafía oficial |
+| 1 | Aprobación expresa de María para publicar. | Bloqueado |
+| 2 | Tono de la web y titulares nuevos de casi todas las páginas. | [POR CONFIRMAR] |
+| 3 | Páginas legales: titular o empresa, NIF, dirección, registro, juzgados, proveedor de correo y plazos de conservación. Después, revisión de un profesional. | Bloqueado: faltan datos |
+| 4 | Destino de los formularios: WhatsApp y correo (así está) o HubSpot. | [POR CONFIRMAR] |
+| 5 | Permiso de los clientes que aparecen con nombre en Proyectos y de las personas que salen en fotos y vídeos. | [POR CONFIRMAR] |
+| 6 | Borrar los archivos de la web antigua que ya no se usan (CSS y JS de la raíz, tipografías e imágenes). | [POR CONFIRMAR] |
+| 7 | Limpiar el historial de la rama de trabajo. | [POR CONFIRMAR] |
 
-## Redes y perfiles
-
-| # | Pendiente | Estado |
-|---|---|---|
-| 12 | Instagram: los 522 enlaces apuntan a `instagram.com/luxera.digital.marketing`. No hay ningún enlace a @luxeraatelier. | Hecho (correcto) |
-| 13 | **No hay ningún enlace al perfil de Sortlist.** Falta la URL del perfil y decidir dónde va (pie de página, Sobre nosotros). | Bloqueado: falta la URL |
-| 14 | Facebook enlaza a `facebook.com/1381480851716640`. Confirmar que es la página de LuXera Digital. | [POR CONFIRMAR] |
-| 15 | Metricool: solo aparece como herramienta en el listado de tecnología. Dónde se publican sus contenidos y si la web debe enlazar algún recurso nuevo. | [POR CONFIRMAR] |
-
-## Idiomas y SEO
+## Mensaje, servicios y proyectos
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 16 | **Textos en español dentro de la versión neerlandesa**: `nl/sectoren/wellness-spas-retreats/` (título, H1, descripción y og:title), `nl/diensten/website-audit-onderhoud/` (título, H1 y og:title), `nl/tools/projectplanner/` y `nl/tools/verloren-klanten-calculator/` (título y og:title). | Pendiente de aprobar la traducción al neerlandés |
-| 17 | `/ru/` tiene solo la portada, con el menú en inglés, y está en el sitemap y en hreflang. Decidir si se completa, se deja así o se retira. | [POR CONFIRMAR] |
-| 18 | Las páginas legales solo existen en español; las versiones en otros idiomas enlazan a ellas. | [POR CONFIRMAR] si hace falta traducirlas |
-| 19 | 284 títulos de más de 65 caracteres y 82 meta descripciones fuera de 70–170 caracteres (Google los recorta en los resultados). No es un error, es una mejora. | Opcional |
-| 20 | Efecto de vista previa al pasar el ratón (`.fx-peek`): en `/privacidad/` (escritorio) provoca 28 px de scroll horizontal. Es solo estético. | Opcional (cambio de diseño, necesita visto bueno) |
+| 8 | Sol y Solar o Solysolar: la web usa el primero y las piezas del cliente, el segundo. | [POR CONFIRMAR] |
+| 9 | «Más de 100 publicaciones» e «instalación en 2 días»: fuera de la web hasta confirmarlos. | [POR CONFIRMAR] |
+| 10 | Conserjería con IA, gestión de clientes, optimización de conversión y reputación digital: fuera del menú y de Google. | [POR CONFIRMAR] |
+| 11 | ChatGPT Ads: no aparece como servicio. | [POR CONFIRMAR] |
+| 12 | Comparador antes y después con la web antigua de LuXera: preparado, sin mostrar. | [POR CONFIRMAR] |
+| 13 | Duración de la llamada: la web dice «unos 30 minutos». | [POR CONFIRMAR] |
+| 14 | Horario de atención: no se indica ninguno. | [POR CONFIRMAR] |
+| 15 | Frase sobre revisión humana de lo que se hace con IA. | [POR CONFIRMAR] |
+| 16 | Erratas dentro de piezas originales: «EXPERINCIA 360», «MARBEL VILLA», «ELECTRICCITY». Hacen falta los archivos de origen. | Bloqueado: faltan archivos |
+| 17 | Vídeos 02 y 05: muestran pantallas de ejemplo con cifras decorativas. Vídeos 18 y 32: no están en el repositorio. | [POR CONFIRMAR] |
 
-## Configuración heredada del encargo
+## Redes, perfiles y contacto
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 21 | Paleta, tipografías y estructura de la web: no están documentadas como decisión de marca. En el código: Playfair Display y Montserrat (servidas desde el propio sitio) y tonos marrón/marfil. | [POR CONFIRMAR] |
-| 22 | El repositorio es público y la raíz se publica tal cual: estos `.md` serían visibles en la web si llegan a la rama publicada. | [POR CONFIRMAR] (ver DECISIONS.md) |
+| 18 | Instagram: todos los enlaces van a `@luxera.digital.marketing`. Ninguno a @luxeraatelier. | Hecho |
+| 19 | Sortlist y Facebook: faltan las direcciones correctas. No se enlazan. | Bloqueado: faltan datos |
+| 20 | Metricool: si la web debe enlazar algún recurso nuevo. | [POR CONFIRMAR] |
+| 21 | Ficha de Google: revisar con María las opiniones publicadas. | [POR CONFIRMAR] |
+| 22 | Calendario para reservar hora: basta con poner el enlace en `meetingsUrl`, en `config.js`. | Opcional |
 
-## Comprobado y correcto el 2026-12-15
+## Idiomas y blog
 
-- Enlaces internos y recursos: 0 rotos en 535 páginas (HTML, CSS, JS, sitemap, llms.txt).
-- Imágenes: todas tienen texto alternativo.
-- Todas las páginas tienen `<title>`, meta descripción, canónica, `viewport` y `lang` correcto.
-- Navegador (18 páginas clave, móvil y escritorio): 0 errores de consola, 0 respuestas 4xx,
-  sin scroll horizontal en móvil.
-- Seguridad: sin claves, tokens ni contraseñas en el código ni en el historial de git. Solo
-  aparecen el email y el teléfono corporativos.
-- Formularios con datos personales (contacto, diagnóstico, guía, newsletter): tienen casilla
-  obligatoria de privacidad con enlace a la política. Los de las herramientas no piden datos personales.
-- Textos de garantías: prudentes («no garantizamos resultados», «sin titulación oficial»).
-- Datos estadísticos citados (padrón de Marbella, INE) llevan su fuente.
+| # | Pendiente | Estado |
+|---|---|---|
+| 23 | Lectura de una persona nativa en inglés, alemán, neerlandés y francés. | [POR CONFIRMAR] |
+| 24 | Portada en ruso: retirarla, revisarla o publicarla así. | [POR CONFIRMAR] |
+| 25 | Once artículos programados, uno por semana, del 26-12-2026 al 06-03-2027. | [POR CONFIRMAR] |
+| 26 | Firma de los artículos: LuXera Digital o María. | [POR CONFIRMAR] |
+| 27 | Seis vídeos piden «comenta»: en la web llevan un botón de WhatsApp. | [POR CONFIRMAR] |
+
+## Asistente de prueba (ElevenLabs)
+
+| # | Pendiente | Estado |
+|---|---|---|
+| 28 | Plazo de conservación de las conversaciones. | [POR CONFIRMAR] |
+| 29 | Saludo solo en español. | [POR CONFIRMAR] |
+
+## Técnico, sin urgencia
+
+| # | Pendiente | Estado |
+|---|---|---|
+| 30 | Rendimiento de la película en ordenadores y móviles reales: aquí solo se ha podido medir sin tarjeta gráfica. | Pendiente tras publicar |
+| 31 | Duración de las cookies de Clarity: tomada de listas de terceros. | Pendiente de contrastar |
+| 32 | Search Console: enviar el mapa del sitio nuevo y vigilar la indexación las primeras semanas. | Tras publicar |
+
+## Hecho en esta revisión (2026-12-22)
+
+- Paleta, tipografía y estructura documentadas (ver `DECISIONS.md`).
+- Alojamiento confirmado: GitHub Pages.
+- El claim «Donde las marcas se vuelven excepcionales» abre la portada en los cinco idiomas.
+- Textos en español dentro del neerlandés: corregidos.
+- Títulos y descripciones demasiado largos: corregidos.
+- Páginas legales: resumen en EN, DE, NL y FR, con el texto completo en español.
+- Enlaces internos y recursos: 0 rotos en 540 páginas.
+- Seguridad: sin claves, tokens ni contraseñas en el código.

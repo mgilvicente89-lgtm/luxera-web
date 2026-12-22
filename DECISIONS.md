@@ -1,48 +1,90 @@
 # DECISIONS · decisiones técnicas
 
 Decisiones técnicas sobre la web y su mantenimiento. Cada una con fecha, contexto y motivo.
-Las decisiones de marca, tono, diseño o contenido no van aquí: las toma María.
+Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
-## Lo que ya estaba en el proyecto (encontrado el 2026-12-15, no decidido hoy)
+## 2026-12-22 · Web nueva
 
-- **Web estática** (HTML, CSS y JS sin framework ni paso de compilación). Dominio en `CNAME`
-  y `.nojekyll`, lo que indica GitHub Pages. La política de privacidad dice «alojamiento:
-  Hetzner». **[POR CONFIRMAR]** dónde está alojada realmente la web.
-- **Idiomas**: español en la raíz; `/en/`, `/de/`, `/fr/` y `/nl/` con 106 páginas cada uno;
-  `/ru/` con una sola página (la portada).
-- **Ajustes editables en `config.js`** (no minificado). Solo contiene identificadores públicos:
-  GA4, píxel de Meta, Microsoft Clarity, portal y formulario de HubSpot y agente de ElevenLabs.
-  No contiene claves privadas, y así debe seguir.
-- **Analítica y marketing** (GA4, Clarity, píxel de Meta) se cargan solo si la persona acepta
-  las cookies (`consent-lite.js` y `script.js`).
-- **Formularios** (contacto, diagnóstico, guía gratis, newsletter) envían los datos a HubSpot
-  si `hubspotPortalId` y `hubspotFormGuid` están rellenos en `config.js`, y hoy lo están.
-  El formulario de contacto, además, abre WhatsApp si `formEndpoint` está vacío.
-- **`script.js` está minificado** (447 KB). Para cambiar textos que genera ese archivo,
-  hay que editar con cuidado o pedir el código fuente original. **[POR CONFIRMAR]** si existe.
+### Cómo está hecha
 
-## 2026-12-15 · Revisión de mantenimiento
+1. **Sigue siendo una web estática**, sin servidor ni base de datos. Es rápida, gratuita de alojar y no hay nada
+   que actualizar por seguridad.
+2. **Las páginas las escribe un programa**, `_generador/`, en Python y sin conexión. Los textos están en
+   `_generador/textos/`. Un cambio de menú o de pie se hace una vez y llega a las 540 páginas.
+   - Todo: `python3 _generador/construir.py` (un segundo).
+   - Una página: `python3 _generador/construir.py /contacto/`. Un grupo: `python3 _generador/construir.py '/blog/*'`.
+   - Imágenes para compartir: `node _generador/compartir.js <carpeta>` y `python3 _generador/compartir.py <carpeta>`.
+   - **No se editan los `.html` a mano**: la siguiente vez que se genere, el cambio se pierde.
+3. **Un solo CSS** (`css/lx.css`) y JS pequeños por función en `js/`. Sin librerías externas.
+4. **Alojamiento confirmado: GitHub Pages, rama `main`.** El 22-12-2026 los 553 archivos publicados eran
+   idénticos a los de `main`.
+5. **Al publicar suben solo los archivos de la web.** Todo lo que está en `main` se puede abrir en
+   `luxera-digital.es`, así que `_generador/`, los `.md` y `.gitignore` se quedan en la rama de trabajo.
 
-1. **No se modifica la web en esta revisión.** Todos los problemas encontrados tocan textos
-   publicados, datos legales, clientes o la configuración del CRM, y las reglas del
-   mantenimiento exigen la confirmación de María. Se documentan en `PENDIENTES.md`.
-2. **No se desactiva el envío a HubSpot sin confirmación.** La regla es que ningún dato vaya a
-   un CRM hasta que María lo confirme, pero la integración ya está activa en producción.
-   Desactivarla por cuenta propia podría dejar de registrar contactos reales. Se pide la
-   confirmación explícita (ver `PENDIENTES.md`).
-3. **El repositorio es público** y la carpeta raíz se publica tal cual (`.nojekyll`).
-   Si estos `.md` llegan a la rama publicada, cualquiera podrá leerlos en
-   `luxera-digital.es/PENDIENTES.md`. Por eso no contienen nombres del equipo, datos personales
-   ni valoraciones sobre personas. Recomendación: guardarlos en un repositorio privado o
-   hacer el repositorio privado. **[POR CONFIRMAR]**.
-4. **Método de revisión** (para repetirla igual cada mes):
-   - Enlaces y recursos: script que recorre todas las páginas, respeta `<base href="/">`
-     y comprueba que cada ruta interna existe en disco.
-   - SEO: `<title>`, meta descripción, `lang`, canónica, `alt` en imágenes y número de `<h1>`.
-   - Mezcla de idiomas: título, H1, descripción y `og:title` de las traducciones.
-   - Navegador: Chromium con Playwright en iPhone 13 y en escritorio 1366 px, sirviendo la web
-     en local. Se comprueban errores de consola, respuestas 4xx, imágenes rotas y scroll horizontal.
-   - Seguridad: búsqueda de claves, tokens, contraseñas, emails y teléfonos en el código y en
-     todo el historial de git.
+### La película del scroll
+
+6. **142 fotogramas**, uno de cada dos de los 283 originales. El movimiento intermedio se calcula en la tarjeta
+   gráfica con un mapa de movimiento. Resultado: más fluido y con menos peso. Los originales siguen en `assets/cine/`.
+7. **4K, no 8K.** Los originales miden 1600 × 900. Se han ampliado a 3840 × 2160 con programas libres en local.
+   En 8K pesarían el triple y ninguna pantalla habitual mostraría la diferencia.
+8. **El 4K se carga solo cuando el scroll se detiene.** En movimiento se usa la versión de 1600 px. En móvil hay
+   versiones verticales propias.
+9. **Tres modos** (`window.LXU.modo`): `completa` (WebGL2, con profundidad y estrellas), `sencilla` (sin tarjeta
+   gráfica) y `fija` (reducir movimiento, ahorro de datos o conexión 2G).
+10. **Sin JavaScript** la web muestra todo el contenido sobre una imagen fija.
+11. **Esferas** hechas en 3D con Blender, sin IA ni servicios de pago.
+
+### Tipografía y lectura
+
+12. **Syne e Inter, como estaban.** El CSS antiguo declaraba otras cinco familias; ya no se descargan.
+13. **Los titulares en ruso usan Inter**, porque Syne no tiene alfabeto cirílico.
+14. **Contraste medido sobre la película**, no sobre un color de fondo: detrás de cada texto hay un velo oscuro
+    calculado para el fotograma más claro de su tramo.
+15. **Palabras largas** (alemán y neerlandés): el generador ajusta el tamaño del titular para que quepan en móvil.
+    En francés añade los espacios fijos antes de «: ; ? !».
+
+### Datos y privacidad
+
+16. **Nada sale de la web sin el gesto de la persona.** Con `enviarACRM: false` los formularios abren WhatsApp o el
+    correo con el mensaje escrito. Con `true` van a HubSpot; antes hay que nombrarlo en la política de privacidad.
+17. **Medición solo con permiso** (GA4, Clarity y píxel de Meta). El permiso se guarda en el navegador
+    (`luxera-consent`), caduca a los 24 meses y se puede retirar: se borran las cookies de medición.
+18. **ElevenLabs solo en la página de prueba del asistente** y tras pulsar el botón, con aviso previo.
+19. **El orientador no es una IA**: elige entre respuestas preparadas dentro del navegador. No envía ni guarda nada.
+20. **Eventos que se miden**: `click_whatsapp`, `click_phone`, `click_email`, `generate_lead`, `sign_up`,
+    `cta_diagnostico`, `cta_reserva`, `diagnostico_inicio`, `diagnostico_paso`, `diagnostico_fin`, `selector`,
+    `orientador`, `guia_descarga`, `herramienta_uso`, `demo_asistente`, `video_visto` y otros menores.
+    En Meta: Lead, Contact y Subscribe.
+
+### SEO
+
+21. **No se promete posición.** Se trabaja lo que depende de la web: contenido propio, velocidad, enlaces internos,
+    datos estructurados reales e idiomas bien enlazados.
+22. **Sin estrellas propias en los datos estructurados** y con las preguntas frecuentes pensadas para personas:
+    Google ya no muestra ni unas ni otras como resultado enriquecido.
+23. **Fuera del mapa del sitio y con `noindex`**: páginas legales mientras sean borrador, 404 y cuatro servicios
+    que no están entre los doce. Conservan su dirección para no romper enlaces.
+24. **Artículos programados**: aparecen en las listas al llegar su fecha, sin publicar de nuevo. Quien tenga la
+    dirección puede abrirlos antes.
+25. **`sitemap.xml`, `robots.txt`, `llms.txt` y las imágenes para compartir** los escribe el generador.
+
+### Página privada de María
+
+26. **Vista previa, cambios, decisiones y panel** en una página privada de Claude, visible solo para su cuenta.
+    Sus respuestas se guardan ahí, no en la web ni en este repositorio.
+27. **El panel no lee Analytics ni HubSpot.** Las cifras las escribe María: conectarlos exigiría claves privadas
+    que no pueden estar en una web pública.
+
+## 2026-12-15 · Mantenimiento
+
+28. **El repositorio es público.** Estos documentos no contienen nombres del equipo, datos personales ni
+    valoraciones sobre personas.
+29. **Método de revisión mensual:**
+    - Enlaces y recursos: cada ruta interna existe en disco.
+    - SEO: título, descripción, `lang`, canónica, `alt`, un solo `<h1>`, `hreflang` recíproco, JSON-LD válido.
+    - Idiomas: que no se mezclen en título, H1, descripción ni `og:title`.
+    - Navegador (Chromium): consola, respuestas 4xx, imágenes rotas y scroll horizontal, en móvil y escritorio.
+    - Accesibilidad con axe y velocidad con Lighthouse en las plantillas principales.
+    - Seguridad: claves, tokens, contraseñas, correos y teléfonos en el código y en el historial.

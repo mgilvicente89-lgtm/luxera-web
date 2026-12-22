@@ -5,50 +5,83 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
-## 2026-12-15 · Reseñas confirmadas (sin cambios en la web)
+## 2026-12-22 · Web nueva (sin publicar)
 
-- María confirma que las 5 reseñas que quedan en la portada son de clientes sin relación con LuXera.
-- Pendiente fuera de la web: borrar en Google las 2 reseñas retiradas (`PENDIENTES.md` n.º 5b).
+- **Estado:** nada de este bloque está en luxera-digital.es. Vive en la rama de trabajo
+  `claude/cool-edison-pecuj3` y espera la aprobación expresa de María.
+- **Por qué:** encargo de María. Rehacer la web entera para que lleve a pedir el diagnóstico gratuito,
+  sin perder el scroll, el universo LuXera ni la tipografía.
+- **Aprobado por:** dirección de diseño, María (22-12-2026): conservar el scroll y mejorarlo, universo LuXera
+  con tonos rosados, dorados, grises, marrones y beige, esferas e iconos nuevos. Textos y publicación: **pendiente**.
 
-## 2026-12-15 · Retirada de la reseña «Marketing digital» de la portada (5 idiomas)
+### Diseño
 
-- **Qué:** se elimina la reseña «Marketing digital» del carrusel de las 5 portadas. Quedan 5 reseñas.
-- **Por qué:** la autora tiene relación familiar con la fundadora. Google prohíbe ese tipo de reseñas
-  y mostrarla como opinión de clienta podía considerarse publicidad engañosa.
+| Qué cambia | Por qué |
+|---|---|
+| La película del scroll pasa a estar en todas las páginas, con los fotogramas en 4K, profundidad, estrellas y movimiento continuo entre fotogramas. | Es la seña de la marca. Antes medía 1600 px de ancho y saltaba de un fotograma a otro. |
+| 25 esferas de cristal nuevas en 3D y 42 escenas propias. Los iconos son esferas de la misma galaxia. | María pidió crearlo todo nuevo y que los iconos pertenezcan a ese universo. |
+| Misma tipografía: Syne en titulares, Inter en texto. Un solo sistema de colores: espresso `#2a1d15`, marfil `#f6f0e6`, dorado `#b08d57` y rosados. | La imagen ya está en redes y no debe variar. |
+| Fondo de lectura detrás de los textos. | El contraste sobre la película se midió y en algunos fotogramas no bastaba. |
+| Barra de desplazamiento con los colores de la marca. | En Windows salía blanca sobre la web oscura. |
+
+### Páginas
+
+| Qué cambia | Por qué |
+|---|---|
+| 540 páginas nuevas: 107 por idioma en ES, EN, DE, NL y FR, legales, 404 y portada en ruso. | Las plantillas antiguas mezclaban estilos y repetían texto. |
+| Portada con selector de sector y problema. | Que cada persona llegue antes a lo que le duele. |
+| `/analizar/`: diagnóstico de diez preguntas con resultado al momento, sin pedir datos. | Primero se enseña algo útil y después se ofrece hablar. |
+| 12 servicios, cada uno unido a problemas concretos de 7 sectores. | Encargo de María. |
+| Sectores y zonas con contenido propio. El texto repetido entre páginas hermanas baja del 64–65 % al 20 % en servicios, 42 % en sectores y 44 % en zonas. | Google penaliza las páginas casi iguales. |
+| Contacto con reserva de llamada: se elige día y franja, y el mensaje se envía por WhatsApp o correo. | Ningún dato se envía a un CRM sin el sí de María. |
+| Orientador con respuestas preparadas. No usa IA ni guarda nada. | Ayuda con límites claros y sin coste. |
+| Seis herramientas gratuitas, guía en PDF sin formulario, vídeos y prueba del asistente. | Recursos útiles sin pedir datos a cambio. |
+| 31 vídeos con subtítulos en cinco idiomas. | Mucha gente los ve sin sonido y la mayoría están en español. |
+| Blog: portada nueva y 18 artículos con plantilla de lectura. Los que tienen fecha futura no salen en las listas hasta ese día. | Antes había artículos con fecha futura ya visibles. |
+| Páginas legales ajustadas a lo que hace la web hoy, con huecos marcados donde falta un dato del titular. | Describían servicios que ya no se usaban. |
+| Se retiran las expresiones que María no quiere («firma digital privada», «pocos clientes» y similares) de textos, datos estructurados y traducciones. | Encargo de María. |
+| Datos sin confirmar fuera: «más de 100 publicaciones» y «en 2 días» en un proyecto. | No se han podido comprobar. |
+
+### SEO, velocidad y accesibilidad
+
+| Qué cambia | Por qué |
+|---|---|
+| Títulos y descripciones propios en las 540 páginas, ninguno repetido. 516 en el mapa del sitio, 24 fuera a propósito. | Había 6 títulos repetidos, 4 páginas neerlandesas con título en español y 284 títulos demasiado largos. |
+| Enlaces entre idiomas recíprocos, datos estructurados válidos, 67 imágenes para compartir, `sitemap.xml`, `robots.txt` y `llms.txt` nuevos. | Que Google, los buscadores con IA y WhatsApp entiendan cada página. |
+| La portada pasa de 10,6 a 2,2 MB. Lighthouse móvil: 97–100 en velocidad y 100 en accesibilidad en las plantillas medidas. | Antes: contacto 71 y sobre nosotros 60 en velocidad. |
+| Versión sencilla de la película en equipos sin tarjeta gráfica y versión fija con «reducir movimiento», ahorro de datos o conexión lenta. | Que nadie espere ni se maree. |
+| Teclado, lectores de pantalla y contraste revisados: 0 avisos automáticos en 26 plantillas. | Accesibilidad. |
+
+### Privacidad
+
+| Qué cambia | Por qué |
+|---|---|
+| `enviarACRM: false` en `config.js`: los formularios abren el WhatsApp o el correo de la persona. | Regla del proyecto: nada a un CRM sin confirmación de María. |
+| El permiso de cookies caduca a los 24 meses y se puede retirar en cualquier momento. | Criterio de la AEPD. |
+| El asistente de ElevenLabs solo se carga en su página y tras pulsar. | Antes se cargaba en todas. |
+
+### Archivos
+
+- Nuevos: `css/`, `js/`, `assets/v3/`, `assets/og/` y `_generador/` (programa que escribe las páginas).
+- Cambian: todas las páginas HTML, `config.js`, `sitemap.xml`, `robots.txt` y `llms.txt`.
+- Sin uso tras el cambio, todavía presentes: CSS y JS antiguos de la raíz (ver `PENDIENTES.md`).
+
+## 2026-12-22 · Documentos del proyecto
+
+- **Qué:** se reescriben `CHANGELOG.md`, `DECISIONS.md` y `PENDIENTES.md`.
+- **Por qué:** reflejar la web nueva y dejar solo información del proyecto, porque el repositorio es público.
+
+## 2026-12-15 · Portada: el carrusel pasa de 7 a 5 opiniones (5 idiomas)
+
+- **Por qué:** decisión de María sobre las opiniones que se muestran.
 - **No cambia:** la nota «5,0 de media en Google» ni el diseño.
-- **Comprobado:** carrusel con 5 reseñas, botón «siguiente» funcionando, sin errores de consola
-  ni scroll horizontal, en móvil y escritorio, en los 5 idiomas.
-- **Fuera de la web:** la reseña sigue en Google; solo puede retirarla su autora desde su cuenta.
-- **Aprobado por:** María, 15-12-2026.
-
-## 2026-12-15 · Retirada de una reseña de la portada (5 idiomas)
-
-- **Qué:** se elimina la reseña «IA en la empresa» del carrusel de reseñas de `index.html`,
-  `en/index.html`, `de/index.html`, `fr/index.html` y `nl/index.html`. Quedan 6 reseñas.
-- **Por qué:** la autora es clienta, pero también tiene una relación con LuXera que supone
-  conflicto de interés. Google prohíbe ese tipo de reseñas y mostrarla sin indicarlo podía
-  considerarse publicidad engañosa. Además publicaba sin aprobación el nombre de una persona vinculada a LuXera.
-- **No cambia:** la nota «5,0 de media en Google» (es la de la ficha de Google), ni el diseño.
-- **Comprobado:** carrusel con 6 reseñas, botón «siguiente» funcionando, sin errores de consola
-  ni scroll horizontal, en móvil y escritorio, en los 5 idiomas.
-- **Fuera de la web:** la reseña sigue en Google; solo puede retirarla su autora desde su cuenta.
-- **Aprobado por:** María, 15-12-2026.
-
-## 2026-12-15 · Confirmación de María sobre reseñas (sin cambios en la web)
-
-- `PENDIENTES.md` n.º 5: María confirma que la autora de la reseña «IA en la empresa» es clienta.
-  Después aclara que también tiene una relación con LuXera que supone conflicto de interés.
-  La reseña sigue publicada, sin cambios, hasta que María decida si se retira o se indica la relación.
-  Las otras 6 siguen [POR CONFIRMAR].
+- **Comprobado:** botón «siguiente», consola y scroll horizontal, en móvil y escritorio, en los 5 idiomas.
+- **Aprobado por:** María, 15-12-2026. Sin publicar todavía.
 
 ## 2026-12-15 · Revisión de mantenimiento (sin cambios en la web)
 
-- **Creados** `CHANGELOG.md`, `DECISIONS.md` y `PENDIENTES.md`. No existían en el repositorio.
-  Se han rellenado con lo encontrado en el historial de git y en la revisión de hoy.
-- **Ningún archivo de la web (HTML, CSS, JS, imágenes) se ha modificado.**
-  Todo lo encontrado afecta a textos, datos legales, clientes o configuración que requieren
-  confirmación de María antes de tocarlos. Queda registrado en `PENDIENTES.md`.
-- Aprobación: no aplica (solo documentación interna).
+- **Creados** `CHANGELOG.md`, `DECISIONS.md` y `PENDIENTES.md`. No existían.
+- Aprobación: no aplica (documentación interna).
 
 ## Historial anterior (reconstruido a partir de git)
 
