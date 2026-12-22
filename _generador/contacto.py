@@ -23,14 +23,12 @@ def mensaje(l):
       f'<form class="fo vd" novalidate data-tipo="contacto" data-msg="{e(k_("m-msg",l))}" data-asunto="{e(k_("m-msg",l))}">{campos(l,ex)}{acepto(l)}<div class="acc"><button class="b" name="canal" value="wa">{u("f-wa",l)}</button><button class="b g" name="canal" value="mail">{u("f-mail",l)}</button></div><p class="av" role="status"></p></form></div></section>')
 def contacto(l):
     t,d=k_('title',l),k_('desc',l); m=[(r('/',l),u('inicio',l)),(None,u('contacto',l))]; url=r('/contacto/',l)
-    v=lambda pr,a,b_,c,h,x='':f'<a class="via vd{" pr" if pr else ""}" data-3d="5" href="{e(h)}"{x}><b>{a}</b><span>{e(b_)}</span><span class="en"><span>{e(c)}</span>{F}</span></a>'
-    he=(f'<section class="fi cto" data-z="directo">{escena(True)}<div class="w">{migas(l,m)}<h1>{e(k_("h1",l))}</h1><p class="int1">{e(k_("lead",l))}</p><div class="vias">'
+    v=lambda pr,a,b_,c,h,x='':f'<a class="via vd vb{" pr" if pr else ""}" data-3d="5" href="{e(h)}"{x}><b>{a}</b><span>{e(b_)}</span><span class="en"><span>{e(c)}</span>{F}</span></a>'
+    he=(f'<section class="fi cto" data-z="directo"><div class="w"><div class="fi-x" data-equis></div>{migas(l,m)}<h1>{e(k_("h1",l))}</h1><p class="int1">{e(k_("lead",l))}</p><div class="vias">'
         +v(1,'WhatsApp',k_('wa-p',l),u('wa',l),wa(k_('m-msg',l)),' target=_blank rel=noopener')+v(0,u('llamar',l),k_('tel-p',l),'+34 711 29 71 28','tel:+34711297128')+v(0,'Email',k_('mail-p',l),'info@luxera-digital.es','mailto:info@luxera-digital.es')+'</div></div></section>')
     ps=''.join(f'<li class="fa"><h3>{e(a)}</h3><p>{e(b_)}</p></li>' for a,b_ in PASOS[l])
     q=generica(l,(3,4,6,5))
     donde=f'<section class="s n" data-z="mapa"><div class="w don"><div><h2>{e(q[0][0])}</h2><p>{e(q[0][1])}</p><ul class="chs">{chips([(r(f"/zonas/{k}/",l),n) for k,n in ZONAS])}</ul></div>{mapa(l)}</div></section>'
     c=he+reserva(l)+f'<section class="s" data-z="llamada"><div class="w">{cab(k_("q-h",l))}<ol class="fas" data-ap>{ps}</ol></div></section>'+mensaje(l).replace('class="s"','class="s m m2"',1)+donde+faq(l,q[1:])
     ld=grafo(url,l,t,d,m,[ld_faq(q[1:])],tipo='ContactPage')
-    dd='/assets/v3/portada-d'; mo='/assets/v3/portada-m'
-    pre=(f'<link rel="preload" as="image" type="image/avif" media="(max-width:899px)" imagesrcset="{mo}-720.avif 720w, {mo}.avif 1000w" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" type="image/avif" media="(min-width:900px)" imagesrcset="{dd}-1400.avif 1400w, {dd}.avif 2000w" imagesizes="100vw" fetchpriority="high">')
-    return pagina('/contacto/',l,t,d,c,ld=ld,pre=pre,js=f'<script defer src="/js/contacto.js?v={V}"></script>')
+    return pagina('/contacto/',l,t,d,c,ld=ld,cine=(104,141),js=f'<script defer src="/js/contacto.js?v={V}"></script>')

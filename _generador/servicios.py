@@ -34,6 +34,8 @@ def t_(k,l): return L[k][ix(l)]
 # servicio -> (proyecto, vídeo que lo demuestra)
 PRU={'web':[('paweb','pjv-scroll'),('paev','pjv-stand')],'redes':[('sys','pjv-sys1'),('r404',None)],'video':[('sys','pjv-sys3')],'apps':[('lia','pjv-lia')],'integraciones':[('lia','pjv-lia')],'tienda':[('paweb','pjv-bike')]}
 REL={k:v['rel'] for k,v in SES.items()}
+# trozo de película de cada servicio: la IA con el cerebro, lo conectado con las redes de luz, los anuncios con las barras que suben...
+CINE={'asistentes':(24,66),'voz':(18,60),'formacion':(12,54),'integraciones':(42,90),'apps':(36,84),'seo':(66,108),'publicidad':(90,126),'tienda':(84,120),'redes':(102,141),'video':(108,141),'web':(54,102),'auditoria':(72,112)}
 def prueba(l,k):
     if k in('asistentes','voz'):
         return (f'<section class="s m" data-z="prueba"><div class="w demo2"><div data-ap><h2>{e(t_("demo-h",l))}</h2><p class="g1">{e(t_("demo-p",l))}</p><div class="acc">{b(u("demo",l),r("/demo-asistente-ia/",l))}</div></div>{visual("lia","pjv-lia",sizes="(max-width:900px) 92vw, 46vw")}</div></section>')
@@ -47,12 +49,12 @@ def prueba(l,k):
         o+=(f'<article class="pj" data-ap>{visual(pj,v,pv,alt=x["t"])}<div><p class="pj-c">{e(x["cat"])}</p><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p>{f"<p class=nota>{e(pv)}.</p>" if pv else ""}<div class="acc">{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+pj)}</div></div></article>')
     return f'<section class="s m" data-z="prueba"><div class="w">{cab(t_("pru",l))}<div class="pjs">{o}</div></div></section>'
 def sectores(l,k):
-    o=''.join(f'<li class="dl"><h3><a href="{rc(c,l)}">{e(nc(c,l))}</a></h3><p>{e(SS[k][c][ix(l)])}</p></li>' for c in SECT)
-    return f'<section class="s n" data-z="sectores"><div class="w">{cab(t_("sect",l))}<ul class="dls d2" data-ap>{o}</ul></div></section>'
-def haz(l,k): return f'<aside class="haz vd" data-ap><b>{e(HOY_T[ix(l)])}</b><p>{e(HAZ[k][ix(l)])}</p></aside>'
+    o=''.join(f'<li class="dl">{mun(SECT[c][1],"104px")}<h3><a href="{rc(c,l)}">{e(nc(c,l))}</a></h3><p>{e(SS[k][c][ix(l)])}</p></li>' for c in SECT)
+    return f'<section class="s n" data-z="sectores"><div class="w">{cab(t_("sect",l))}<ul class="dls ic" data-ap>{o}</ul></div></section>'
+def haz(l,k): return f'<aside class="haz vd"><b>{e(HOY_T[ix(l)])}</b><p>{e(HAZ[k][ix(l)])}</p></aside>'
 def relac(l,ks):
-    c=''.join(f'<a class="tc vd" data-3d="6" href="{rs(k,l)}"><div class="tc-i">{obj(k)}</div><div class="tc-t"><h3>{e(ns(k,l))}</h3><p>{e(SERV[k][2][ix(l)])}</p><span class="en"><span>{u("ver",l)}</span>{F}</span></div></a>' for k in ks)
-    return f'<section class="s luz" data-z="relacionados"><div class="w">{cab(u("relac",l))}<div class="tcs desl" data-ap>{c}</div></div></section>'
+    c=''.join(f'<a class="tc vd" data-3d="6" href="{rs(k,l)}"><div class="tc-i cielo">{esf(k)}</div><div class="tc-t"><h3>{e(ns(k,l))}</h3><p>{e(SERV[k][2][ix(l)])}</p><span class="en"><span>{u("ver",l)}</span>{F}</span></div></a>' for k in ks)
+    return f'<section class="s" data-z="relacionados"><div class="w">{cab(u("relac",l))}<div class="tcs desl" data-ap>{c}</div></div></section>'
 def pasos(l,ps): return '<ol class="fas" data-ap>'+''.join(f'<li class="fa"><h3>{e(a)}</h3>{f"<p>{e(c)}</p>" if c else ""}</li>' for a,c in ps)+'</ol>'
 def textos(k,l):
     if l=='es': return SES[k]
@@ -63,11 +65,11 @@ def textos(k,l):
     return {'t':t,'d':d,'h':h,'l':lead,'ph':ph,'pp':[[x for x in B if x['t']=='int'][0]['p']],'inc':[(x,'') for x in inc],'ideal':c[1].get('l') or [],'pas':[(x,'') for x in (c[2].get('o') or c[2].get('l'))],'q':[tuple(x) for x in q[:2]],'rel':REL[k]}
 def servicio(k,l):
     x=textos(k,l); url=rs(k,l); m=[(r('/',l),u('inicio',l)),(r('/servicios/',l),u('servicios',l)),(None,ns(k,l))]
-    he=cabeza(l,m,x['h'],e(x['l']),'',bdiag(l)+bwa(l,u('wa-hola',l)+ns(k,l)+'.'),cine=obj(k,'(max-width:899px) 100vw, 68vw',True))
-    pr=f'<section class="s m" data-z="problema"><div class="w prb"><h2 data-ap>{e(x["ph"])}</h2><div data-ap>{"".join(f"<p>{e(p)}</p>" for p in x["pp"])}{haz(l,k)}</div></div></section>'
+    he=cabeza(l,m,x['h'],e(x['l']),'',bdiag(l)+bwa(l,u('wa-hola',l)+ns(k,l)+'.'),esfera=esf(k,'(max-width:899px) 72vw, 41vw',True))
+    pr=f'<section class="s a" data-z="problema"><div class="w prb"><h2 data-ap>{e(x["ph"])}</h2><div class="vd vb" data-ap>{"".join(f"<p>{e(p)}</p>" for p in x["pp"])}{haz(l,k)}</div></div></section>'
     if x['inc'][0][1]: ent='<ul class="ent" data-ap>'+''.join(f'<li class="vd"><h3>{e(a)}</h3><p>{e(c)}</p></li>' for a,c in x['inc'])+'</ul>'
     else: ent=f'<div class="col2" data-ap><div class="vd">{lis([e(a) for a,_ in x["inc"]])}</div><div class="vd"><h3>{e(t_("ideal",l))}</h3>{lis([e(a) for a in x["ideal"]])}</div></div>'
-    inc=f'<section class="s luz" data-z="recibes"><div class="w">{cab(t_("inc",l))}{ent}<h2 class="sub" data-ap>{e(t_("pas",l))}</h2>{pasos(l,x["pas"])}</div></section>'
+    inc=f'<section class="s" data-z="recibes"><div class="w">{cab(t_("inc",l))}{ent}<h2 class="sub" data-ap>{e(t_("pas",l))}</h2>{pasos(l,x["pas"])}</div></section>'
     ex=''
     if 'sab' in x:
         fu=f'<p class="nota fue">{e(t_("fu",l))}: '+' · '.join(f'<a href="{e(h)}" target="_blank" rel="noopener">{e(a)}</a>' for a,h in x['fu'])+'</p>' if x.get('fu') else ''
@@ -76,11 +78,11 @@ def servicio(k,l):
     q=[(a,e(c)) for a,c in x['q']]
     c=he+pr+sectores(l,k)+inc+prueba(l,k)+ex+faq(l,q)+relac(l,x['rel'])+cierre(l)
     sv={'@type':'Service','@id':DOM+url+'#service','name':ns(k,l),'serviceType':ns(k,l),'description':x['d'],'url':DOM+url,'provider':{'@id':DOM+'/#org'},'areaServed':[{'@type':'City','name':n} for _,n in ZONAS]+[{'@type':'AdministrativeArea','name':'Costa del Sol'}],'audience':{'@type':'BusinessAudience','audienceType':', '.join(nc(s,l) for s in SECT)}}
-    return pagina('/servicios/'+SERV[k][0]+'/',l,x['t'],x['d'],c,ld=grafo(url,l,x['t'],x['d'],m,[sv,ld_faq(x['q'])]))
+    return pagina('/servicios/'+SERV[k][0]+'/',l,x['t'],x['d'],c,ld=grafo(url,l,x['t'],x['d'],m,[sv,ld_faq(x['q'])]),cine=CINE[k])
 def indice(l):
     from portada import familias
     m=[(r('/',l),u('inicio',l)),(None,u('servicios',l))]; t,d=t_('i-t',l),t_('i-d',l); url=r('/servicios/',l)
-    he=cabeza(l,m,t_('i-h',l),e(t_('i-l',l)),'',bdiag(l)+bwa(l,u('wa-diag',l)),cine=obj('integraciones','(max-width:899px) 100vw, 68vw',True))
+    he=cabeza(l,m,t_('i-h',l),e(t_('i-l',l)),'',bdiag(l)+bwa(l,u('wa-diag',l)),esfera=esf('equis','(max-width:899px) 72vw, 41vw',True))
     q=f'<section class="s m" data-z="duda"><div class="w vel"><div data-ap><h2>{e(t_("i-q",l))}</h2><p>{e(t_("i-qp",l))}</p></div><div class="acc">{bdiag(l)}<button type="button" class="b g" data-ori>{u("ori",l)}</button></div></div></section>'
     li={'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':n+1,'url':DOM+rs(k,l),'name':ns(k,l)} for n,k in enumerate(k for f in FAM for k in f[2])]}
-    return pagina('/servicios/',l,t,d,he+familias(l,'','')+q+cierre(l),ld=grafo(url,l,t,d,m,[li],tipo='CollectionPage'))
+    return pagina('/servicios/',l,t,d,he+familias(l,'','')+q+cierre(l),ld=grafo(url,l,t,d,m,[li],tipo='CollectionPage'),cine=(60,112))

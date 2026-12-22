@@ -11,13 +11,15 @@ function el(tag,cl,txt){var x=D.createElement(tag);if(cl)x.className=cl;if(txt!=
 function track(n,p){if(window.luxeraTrack)luxeraTrack(n,p)}
 function entra(x){if(!quieto&&x.animate)x.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})}
 
-/* ---------- las cinco columnas de luz ---------- */
+/* ---------- las cinco esferas ---------- */
 function nivel(d){var a=[];T.q.forEach(function(q,i){if(q.d===d&&r.q[i]!=null)a.push(q.o[r.q[i]][1])});if(!a.length)return null;
   a=a.filter(function(v){return v!==null});if(!a.length)return 'n';var m=a.reduce(function(x,y){return x+y},0)/a.length;return m>=1.5?2:m>=.75?1:0}
 function columnas(){T.dims.forEach(function(d){var li=R.querySelector('[data-d="'+d+'"]'),v=nivel(d);li.className=v===null?'':'v'+v;var o=li.querySelector('small');o.className=v===null?'oculto':'';o.textContent=v===null?t.np:t['n'+v]})}
 
 /* ---------- preguntas ---------- */
-function avanza(p){R.style.setProperty('--p',p.toFixed(3))}
+/* cada respuesta adelanta la película de fondo con un tirón de velocidad */
+var ra=(D.querySelector('.cine')||{dataset:{r:'36,126'}}).dataset.r.split(',').map(Number),pAnt=0;
+function avanza(p){R.style.setProperty('--p',p.toFixed(3));if(window.LXU&&LXU.ve)LXU.ve(p?Math.round(ra[0]+(ra[1]-ra[0])*.76*p):0,p===pAnt?0:p>pAnt?(p===1?.95:.55):-.35);pAnt=p}
 function pinta(){
   var leg,ops,ya,dos=false;
   if(n===0){leg=t['p-sector'];ops=T.s.map(function(s){return s.n});ya=r.s;dos=true}

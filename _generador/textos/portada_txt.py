@@ -4,7 +4,7 @@ P={
  'title':'Agencia de marketing, web e IA en Marbella | LuXera Digital',
  'desc':'LuXera Digital une web, publicidad, redes y asistentes de IA para negocios de Marbella y la Costa del Sol. Empieza con un diagnóstico gratuito, sin compromiso.',
  'eb':'Agencia de marketing, web e inteligencia artificial en Marbella',
- 'h1':['Donde las marcas','se vuelven','excepcionales'],
+ 'h1':['Donde','las marcas','se vuelven','excepcionales'],
  'p':'Hacemos que te encuentren, que te entiendan y que nadie se quede sin respuesta. Web, publicidad, redes y asistentes de IA que trabajan como un solo equipo.',
  'b2':'Dime qué me falla',
  'rec':[
@@ -46,7 +46,7 @@ P={
  'title':'Marketing, web and AI agency in Marbella | LuXera Digital',
  'desc':'LuXera Digital brings web design, advertising, social media and AI assistants together for businesses in Marbella and the Costa del Sol. Start with a free audit.',
  'eb':'Marketing, web and artificial intelligence agency in Marbella',
- 'h1':['Where brands','become','exceptional'],
+ 'h1':['Where','brands','become','exceptional'],
  'p':'We get you found, make you easy to understand and see to it that nobody is left without a reply. Website, ads, social media and AI assistants working as one team.',
  'b2':'Show me what’s wrong',
  'rec':[
@@ -84,7 +84,7 @@ P={
  'title':'Agentur für Marketing, Web und KI in Marbella | LuXera Digital',
  'desc':'LuXera Digital verbindet Website, Werbung, Social Media und KI-Assistenten für Unternehmen in Marbella und an der Costa del Sol. Start mit kostenloser Analyse.',
  'eb':'Agentur für Marketing, Web und künstliche Intelligenz in Marbella',
- 'h1':['Wo Marken','außergewöhnlich','werden'],
+ 'h1':['Wo','Marken','außergewöhnlich','werden'],
  'p':'Wir sorgen dafür, dass man Sie findet, versteht und niemand ohne Antwort bleibt. Website, Werbung, Social Media und KI-Assistenten, die als ein Team arbeiten.',
  'b2':'Wo hakt es bei mir?',
  'rec':[
@@ -120,7 +120,7 @@ P={
  'title':'Bureau voor marketing, web en AI in Marbella | LuXera Digital',
  'desc':'LuXera Digital verbindt website, advertenties, social media en AI-assistenten voor bedrijven in Marbella en aan de Costa del Sol. Begin met een gratis analyse.',
  'eb':'Bureau voor marketing, web en kunstmatige intelligentie in Marbella',
- 'h1':['Waar merken','uitzonderlijk','worden'],
+ 'h1':['Waar','merken','uitzonderlijk','worden'],
  'p':'We zorgen dat je gevonden wordt, dat men je begrijpt en dat niemand zonder antwoord blijft. Website, advertenties, social media en AI-assistenten die als één team werken.',
  'b2':'Waar gaat het mis?',
  'rec':[
@@ -156,7 +156,7 @@ P={
  'title':'Agence marketing, web et IA à Marbella | LuXera Digital',
  'desc':'LuXera Digital réunit site web, publicité, réseaux sociaux et assistants IA pour les entreprises de Marbella et de la Costa del Sol. Diagnostic gratuit pour commencer.',
  'eb':'Agence de marketing, web et intelligence artificielle à Marbella',
- 'h1':['Là où les marques','deviennent','exceptionnelles'],
+ 'h1':['Là où','les marques','deviennent','exceptionnelles'],
  'p':'Nous faisons en sorte que l’on vous trouve, que l’on vous comprenne et que personne ne reste sans réponse. Site, publicité, réseaux et assistants IA qui travaillent comme une seule équipe.',
  'b2':'Qu’est-ce qui coince ?',
  'rec':[
