@@ -2,6 +2,7 @@
 import json
 from base import *
 from portada_txt import P
+from proyectos import foto
 # ancho de la línea más larga del titular, en veces el cuerpo de letra (Syne 800)
 def linea(t): return sum(ANCHO.get(c,260) for c in t)/1000-.035*len(t)
 ESF_REC=('seo','web','asistentes','integraciones')
@@ -56,7 +57,7 @@ def metodo(l,p,cls='s',boton=True):
 def proyectos3(l,p):
     o=''
     for k,c,t,d,h,ht in p['pj']:
-        o+=(f'<article class="pj" data-ap><a class="pj-m" href="{r("/proyectos/",l)}#{k}" tabindex="-1" aria-hidden="true">{im(f"/assets/lx/pj-{k}.webp","","(max-width:900px) 92vw, 56vw")}</a><div><p class="pj-c">{e(c)}</p><h3>{e(t)}</h3><p>{e(d)}</p>'
+        o+=(f'<article class="pj" data-ap><a class="pj-m" href="{r("/proyectos/",l)}#{k}" tabindex="-1" aria-hidden="true">{im(foto(k),"","(max-width:900px) 92vw, 56vw")}</a><div><p class="pj-c">{e(c)}</p><h3>{e(t)}</h3><p>{e(d)}</p>'
             f'<div class="acc">{b(ht,h,"g",ext=True) if h else ""}{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+k)}</div></div></article>')
     return f'<section class="s m" data-z="proyectos" data-f="110"{n_("proyectos",l)}><div class="w">{cab(p["pj-h"],e(p["pj-p"]),True)}<div class="pjs">{o}</div><div class="acc" style="margin-top:3.4rem">{b(p["pj-b"],r("/proyectos/",l))}</div></div></section>'
 def equipo(l,p,cls='s m'):
