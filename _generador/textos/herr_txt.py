@@ -53,7 +53,7 @@ HT={
 # ---------- configurador ----------
 'config-t':('Configurador: ¿qué necesita tu negocio?','Project planner: what does your business need?','Projektplaner: Was braucht Ihr Unternehmen?','Projectplanner: wat heeft je bedrijf nodig?','Configurateur : de quoi avez-vous besoin ?'),
 'config-d':('Responde cuatro preguntas y te decimos por dónde empezar: web, Google, redes, publicidad o IA. Un minuto, gratis y sin registro.','Answer four questions and we’ll tell you where to start: website, Google, social media, ads or AI. One minute, free, no sign-up.','Beantworten Sie vier Fragen, und wir sagen Ihnen, wo Sie anfangen sollten: Website, Google, Social Media, Werbung oder KI. Eine Minute, kostenlos.','Beantwoord vier vragen en we zeggen waar je het beste begint: website, Google, sociale media, advertenties of AI. Eén minuut, gratis.','Répondez à quatre questions et nous vous dirons par où commencer : site, Google, réseaux, publicité ou IA. Une minute, gratuit, sans inscription.'),
-'config-h':('¿Qué necesita tu negocio?','What does your business need?','Was braucht Ihr Unternehmen?','Wat heeft jouw bedrijf nodig?','De quoi votre entreprise a-t-elle besoin ?'),
+'config-h':('Tu plan en cuatro preguntas','Your plan in four questions','Ihr Plan in vier Fragen','Jouw plan in vier vragen','Votre plan en quatre questions'),
 'config-1':('Empieza por','Start with','Beginnen Sie mit','Begin met','Commencez par'),
 'config-2':('Después','Then','Danach','Daarna','Ensuite'),
 'config-3':('Cuando lo demás esté en marcha','Once the rest is running','Wenn der Rest läuft','Als de rest loopt','Une fois le reste en place'),

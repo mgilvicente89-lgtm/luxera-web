@@ -855,6 +855,7 @@ h2+.lis.gr{margin-top:1.6rem}
 .fi .int1{margin-top:1.4rem;max-width:33em;font-size:var(--t-4);line-height:1.5;color:rgba(246,240,230,.95)}
 .fi .w{position:relative}
 .fi-x{position:absolute;right:0;top:-1rem;width:min(38vw,31rem);aspect-ratio:1.9/1;pointer-events:none}
+:is(html.fija,html:not(.js)) :is(.fi-x,.lz-x)::before{content:"";position:absolute;inset:-32% 0;background:url(/assets/v3/esf/equis-360.avif) center/contain no-repeat}
 @media (max-width:899px){.fi{padding-top:clamp(19rem,82vw,30rem)}.fi-x{left:50%;right:auto;top:clamp(-22rem,-62vw,-12rem);width:min(72vw,26rem);transform:translateX(-50%)}}
 .vias{display:grid;gap:1rem;margin-top:2.6rem;position:relative}
 .via{padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:var(--tx)}

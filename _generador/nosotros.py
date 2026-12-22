@@ -41,7 +41,7 @@ def sobre(l):
        +resenas(l,P[l],'s m')
        +faq(l,q)
        +f'<section class="s a" data-z="relacionados"><div class="w"><div data-ap><h2>{e(n_("so-res",l))}</h2>{pes([("equis",r("/como-trabajamos/",l),u("metodo",l)),("estrella",r("/planes/",l),u("planes",l)),("web",r("/proyectos/",l),u("proyectos",l)),("escudo",r("/uso-responsable-ia/",l),u("ia-resp",l))])}</div></div></section>'+cierre(l))
-    pe={'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':n_('so-ca',l),'image':DOM+'/assets/v3/maria-esfera.webp','worksFor':{'@id':DOM+'/#luxera'},'knowsLanguage':['es']}
+    pe={'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':n_('so-ca',l),'image':DOM+'/assets/v3/maria-esfera.webp','worksFor':{'@id':DOM+'/#org'},'knowsLanguage':['es']}
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,[pe,ld_faq(q)],tipo='AboutPage'),cine=(108,141))
 # ---------- proyectos ----------
 PJ=(('paweb',('web','tienda'),'https://pulsoarguto.com','pr-web'),('r404',('redes',),'',''),('paev',('web',),'',''),('sys',('redes','video'),'',''),('e404',('redes',),'',''))
@@ -63,5 +63,5 @@ def proyectos(l):
        +f'<section class="s m" data-z="propios"><div class="w">{cab(n_("pr-own",l),e(n_("pr-ownp",l)),True)}<div class="pjls">{"".join(pieza(l,*k) for k in OWN)}</div></div></section>'
        +f'<section class="s a" data-z="esta-web"><div class="w hoy"><h2 data-ap>{e(n_("pr-esta",l))}</h2><p class="g1" data-ap>{e(n_("pr-estap",l))}</p><div class="acc" data-ap>{b(u("ia-lux",l),r("/ia-en-luxera/",l))}</div></div></section>'
        +cierre(l,h=n_('pr-fin',l)))
-    li={'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'item':{'@type':'CreativeWork','name':Q[k[0]]['t'],'description':Q[k[0]]['d'],'url':DOM+url+'#'+k[0],'creator':{'@id':DOM+'/#luxera'}}} for i,k in enumerate(PJ+OWN)]}
+    li={'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'item':{'@type':'CreativeWork','name':Q[k[0]]['t'],'description':Q[k[0]]['d'],'url':DOM+url+'#'+k[0],'creator':{'@id':DOM+'/#org'}}} for i,k in enumerate(PJ+OWN)]}
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,[li],tipo='CollectionPage'),cine=(90,138))

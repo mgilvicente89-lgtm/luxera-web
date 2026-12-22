@@ -5,7 +5,11 @@ from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
 DOM='https://luxera-digital.es'; V='1'; HOY=datetime.date(2026,12,22)
-H=json.load(open(AQUI+'/contenido/heredado.json',encoding='utf-8'))
+from seo_txt import TIT,DES,HER,CAMBIA
+_h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
+for _a,_b in CAMBIA: _h=_h.replace(_a,_b)
+H=json.loads(_h)
+for _p,_d in HER.items(): H[_p].update(_d)
 WA='https://wa.me/34711297128'; RES_URL='https://maps.google.com/maps?cid=15179975795793820584'
 IG='https://www.instagram.com/luxera.digital.marketing/'
 def e(s): return html.escape(str(s),quote=True)
@@ -23,6 +27,7 @@ for p,d in H.items():
 for p,d in H.items():
     if d['lang']=='es' and p not in ALT: ALT[p]={'es':p}
 CONSUL='/sectores/consultores-premium/'
+ALT['/']['ru']='/ru/'   # la portada en ruso, hermana de las otras cinco
 ALT[CONSUL]={'es':CONSUL,'en':'/en/sectors/premium-consultants/','de':'/de/branchen/premium-berater/','nl':'/nl/sectoren/premium-consultants/','fr':'/fr/secteurs/consultants-haut-de-gamme/'}
 def r(es,l):
     a=ALT.get(es)
@@ -158,24 +163,30 @@ def negocio(l='es'):
       'founder':{'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':('Fundadora y directora creativa','Founder and creative director','Gründerin und Kreativdirektorin','Oprichter en creatief directeur','Fondatrice et directrice de création')[i],'url':DOM+r('/sobre-nosotros/',l),'image':DOM+'/assets/v3/maria.webp','worksFor':{'@id':DOM+'/#org'}}}
 def catalogo(l): return {'@type':'OfferCatalog','name':u('servicios',l),'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':ns(k,l),'url':DOM+rs(k,l),'description':SERV[k][2][ix(l)]}} for f in FAM for k in f[2]]}
 def grafo(url,l,titulo,desc,mig=None,extra=(),inicio=False,tipo='WebPage'):
+    titulo=tit(TIT[url]) if url in TIT else titulo; desc=DES.get(url,desc)
     g=[{'@type':tipo,'@id':DOM+url+'#page','url':DOM+url,'name':titulo,'description':desc,'inLanguage':l,'isPartOf':{'@id':DOM+'/#web'},'about':{'@id':DOM+'/#org'}}]
     if inicio:
         n=negocio(l); n['hasOfferCatalog']=catalogo(l); g=[n,{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital','inLanguage':list(IDI),'publisher':{'@id':DOM+'/#org'}}]+g
-    else: g.append({'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','telephone':'+34711297128','address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'}})
+    else: g+=[{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital'}]; g.append({'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','telephone':'+34711297128','address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'}})
     if mig: g.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':t,**({'item':DOM+h} if h else {'item':DOM+url})} for n,(h,t) in enumerate(mig)]})
     return {'@context':'https://schema.org','@graph':g+list(extra)}
 def ld_faq(q): return {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':a,'acceptedAnswer':{'@type':'Answer','text':re.sub('<[^>]+>','',c)}} for a,c in q]}
 # ---------- página completa ----------
+OGK=re.compile(r'class="ph-e[^>]*>(?!<span class="tri">)<picture><source[^>]*?srcset="/assets/v3/(?:esf|mun)/(.+?)-\d+\.avif')
+def og_de(c):
+    'imagen para compartir: la esfera o el mundo que preside la página'
+    m=OGK.search(c); p=f'/assets/og/{m.group(1)}.jpg' if m else ''; return p if p and existe(p) else '/assets/og/luxera-digital.jpg'
+TODAS=set(); NOINDEX=set()   # para el mapa del sitio
 ENTRA='try{var h=document.documentElement;if(!sessionStorage.lxu&&!matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("entra");setTimeout(function(){h.classList.remove("entra")},7000)}sessionStorage.lxu=1}catch(e){}'
 def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css='',js='',pre='',cls='',og_tipo='website',alt=None,cine=(0,40),entra=False,cab_='',pie_=''):
-    url=url or r(es,l); a=alt if alt is not None else ALT.get(es,{})
-    hl=''.join(f'<link rel="alternate" hreflang="{k}" href="{DOM+a[k]}">' for k in IDI if k in a) if len(a)>1 else ''
+    url=url or r(es,l); a=alt if alt is not None else ALT.get(es,{}); titulo=tit(TIT[url]) if url in TIT else titulo; desc=DES.get(url,desc); (NOINDEX if noindex else TODAS).add(url)
+    hl=''.join(f'<link rel="alternate" hreflang="{k}" href="{DOM+a[k]}">' for k in (*IDI,'ru') if k in a) if len(a)>1 else ''
     if hl: hl+=f'<link rel="alternate" hreflang="x-default" href="{DOM+a["es"]}">'
-    og=DOM+(og or '/assets/og/luxera-digital.jpg'); loc={'es':'es_ES','en':'en_GB','de':'de_DE','nl':'nl_NL','fr':'fr_FR','ru':'ru_RU'}[l]
+    og=DOM+(og or og_de(cuerpo)); loc={'es':'es_ES','en':'en_GB','de':'de_DE','nl':'nl_NL','fr':'fr_FR','ru':'ru_RU'}[l]
     lc=l if l in IDI else 'en'
     return (f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>document.documentElement.className="js";{ENTRA if entra else ""}</script>'
       f'<title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{"noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1"}">'
-      f'<link rel="canonical" href="{DOM+url}">{hl}<meta property="og:type" content="{og_tipo}"><meta property="og:site_name" content="LuXera Digital"><meta property="og:locale" content="{loc}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{DOM+url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+      f'<link rel="canonical" href="{DOM+url}">{hl}<meta property="og:type" content="{og_tipo}"><meta property="og:site_name" content="LuXera Digital"><meta property="og:locale" content="{loc}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{DOM+url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(sinm(titulo))}"><meta name="twitter:card" content="summary_large_image">'
       f'<meta name="theme-color" content="#2a1d15"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/icons-site/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons-site/apple-touch-icon.png?v=2">'
       f'<link rel="preload" href="/assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{pre}'
       f'<link rel="stylesheet" href="/css/lx.css?v={V}">{css}<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(",",":")) if ld else "{}"}</script>'
