@@ -111,7 +111,7 @@ $$('form[data-msg]').forEach(function(f){
     var malo=$$('input,select,textarea',f).filter(function(x){return !x.checkValidity()})[0];
     $$('[aria-invalid]',f).forEach(function(x){x.removeAttribute('aria-invalid')});
     if(malo){malo.setAttribute('aria-invalid','true');out.textContent=T.mal;malo.focus();return}
-    var li=[],campos=[];$$('[data-l]',f).forEach(function(x){var v=x.type==='checkbox'||x.type==='radio'?(x.checked?x.value:''):x.value.trim();if(!v)return;li.push(x.dataset.l+': '+v);if(x.name==='firstname'||x.name==='email'||x.name==='phone')campos.push({name:x.name,value:v})});
+    var li=[],campos=[];$$('input[data-l],select[data-l],textarea[data-l]',f).forEach(function(x){var v=x.type==='checkbox'||x.type==='radio'?(x.checked?x.value:''):x.value.trim();if(!v)return;li.push(x.dataset.l+': '+v);if(x.name==='firstname'||x.name==='email'||x.name==='phone')campos.push({name:x.name,value:v})});
     var txt=f.dataset.msg+'\n'+li.join('\n'),tipo=f.dataset.tipo||'contacto';
     track(tipo==='newsletter'?'sign_up':'generate_lead',{method:tipo});
     if(LX.crm()){var b=$$('button',f);b.forEach(function(x){x.disabled=true});
