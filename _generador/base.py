@@ -76,6 +76,10 @@ def col(t,items): return f'<div><b>{e(t)}</b>{"".join(items)}</div>'
 RECUR=[('leer',('Aprender','Learn','Lernen','Leren','Apprendre'),['blog','guia','videos']),('probar',('Probar','Try','Ausprobieren','Proberen','Essayer'),['cta','herramientas','demo']),
        ('ia',('Entender la IA','Understand AI','KI verstehen','AI begrijpen','Comprendre l’IA'),['chatgpt','agencia-ia','ia-lux','ia-resp']),('eleg',('Elegir','Choose','Auswählen','Kiezen','Choisir'),['planes','soluciones','metodo'])]
 REC_URL={'blog':'/blog/','guia':'/guia-gratis/','videos':'/videos/','cta':'/analizar/','herramientas':'/herramientas/','demo':'/demo-asistente-ia/','chatgpt':'/visibilidad-chatgpt-ia/','agencia-ia':'/agencia-ia-marbella/','ia-lux':'/ia-en-luxera/','ia-resp':'/uso-responsable-ia/','planes':'/planes/','soluciones':'/soluciones/','metodo':'/como-trabajamos/'}
+def accion(es,l,cls):
+    'botón fijo: lleva al diagnóstico, y en la propia página del diagnóstico, a reservar llamada'
+    if es=='/analizar/': return f'<a class="{cls}" href="{r("/contacto/",l)}#cita" data-ev="cta_reserva">{u("reservar",l)}</a>'
+    return f'<a class="{cls}" href="{r("/analizar/",l)}" data-ev="cta_diagnostico">{u("cta",l)}</a>'
 def cabecera(es,l):
     i=ix(l); act=lambda p:' aria-current=page' if es==p else ''
     ms=''.join(col(f[0][i],[m1(ns(k,l),rs(k,l)) for k in f[2]]) for f in FAM)
@@ -92,7 +96,7 @@ def cabecera(es,l):
          +dr('recursos',[m1(u(k,l),r(REC_URL[k],l)) for k in('blog','guia','herramientas','demo','videos','chatgpt','planes','soluciones')])+dr('zonas',z)+al('contacto','/contacto/'))
     return (f'<a class="salto" href="#main">{u("saltar",l)}</a><header class="bar" data-z="cabecera"><div class="w"><a class="lg" href="{r("/",l)}"><img src="/assets/v3/logo.webp" width="480" height="137" alt="LuXera Digital"></a>'
       f'<nav class="nav" aria-label="{u("principal",l)}">{pn("servicios","m-s")}{pn("sectores","m-c")}<a href="{r("/proyectos/",l)}"{act("/proyectos/")}>{u("proyectos",l)}</a><a href="{r("/como-trabajamos/",l)}"{act("/como-trabajamos/")}>{u("metodo",l)}</a><a href="{r("/sobre-nosotros/",l)}"{act("/sobre-nosotros/")}>{u("sobre",l)}</a>{pn("recursos","m-r")}<a class="x" href="{r("/contacto/",l)}"{act("/contacto/")}>{u("contacto",l)}</a></nav>'
-      f'<div class="fin">{idiomas(es,l)}<a class="b peq" href="{r("/analizar/",l)}" data-ev="cta_diagnostico">{u("cta",l)}</a><button type="button" class="ham" aria-expanded="false" aria-controls="cajon" aria-label="{u("menu",l)}"><i></i><i></i></button></div>'
+      f'<div class="fin">{idiomas(es,l)}{accion(es,l,"b peq")}<button type="button" class="ham" aria-expanded="false" aria-controls="cajon" aria-label="{u("menu",l)}"><i></i><i></i></button></div>'
       f'{mega("m-s",ms,pie)}{mega("m-c",mc)}{mega("m-r",mr)}</div></header><nav class="cajon" id="cajon" aria-label="{u("principal",l)}"><ul>{caj}</ul></nav>')
 # ---------- cierre y pie ----------
 def cierre(l,h=None,p=None,q=''):
@@ -112,7 +116,7 @@ def pie(l,es):
       f'<p><a href="tel:+34711297128">+34 711 29 71 28</a><br><a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a><br><a href="{IG}" rel="noopener" target="_blank">@luxera.digital.marketing</a></p>{nl}</div>'
       f'<div class="cols"><div><h2>{u("servicios",l)}</h2><ul>{c1}</ul></div><div><h2>{u("sectores",l)}</h2><ul>{c2}</ul></div><div><h2>{u("zonas",l)}</h2><ul>{c3}</ul></div><div><h2>{u("agencia",l)}</h2><ul>{c4}</ul></div></div></div>'
       f'<div class="baj"><span>© {HOY.year} LuXera Digital</span>{leg}<button type="button" data-ck-open>{u("cfg-ck",l)}</button></div></div></footer>'
-      f'<div class="mov" data-z="movil"><a class="b" href="{r("/analizar/",l)}" data-ev="cta_diagnostico">{u("cta",l)}</a><a class="ic" href="{e(wa(u("wa-diag",l)))}" target="_blank" rel="noopener" aria-label="WhatsApp">{I_WA}</a><a class="ic" href="tel:+34711297128" aria-label="{u("llamar",l)}">{I_TEL}</a></div>'
+      f'<div class="mov" data-z="movil">{accion(es,l,"b")}<a class="ic" href="{e(wa(u("wa-diag",l)))}" target="_blank" rel="noopener" aria-label="WhatsApp">{I_WA}</a><a class="ic" href="tel:+34711297128" aria-label="{u("llamar",l)}">{I_TEL}</a></div>'
       f'<button type="button" class="ori-b" data-ori data-z="orientador"><img src="/assets/v3/x.webp" width="92" height="92" alt="">{u("ori",l)}</button>')
 # ---------- datos estructurados ----------
 def negocio(l='es'):
@@ -146,7 +150,21 @@ def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css=''
       f'<link rel="preload" href="/assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{pre}'
       f'<link rel="stylesheet" href="/css/lx.css?v={V}">{css}<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(",",":")) if ld else "{}"}</script>'
       f'<script defer src="/config.js"></script><script defer src="/js/lx.js?v={V}"></script>{js}</head>\n<body{f" class={cls}" if cls else ""}>{cabecera(es,lc)}\n<main id="main">{cuerpo}</main>\n{pie(lc,es)}</body></html>\n')
+# ---------- titulares que nunca se cortan: ancho de la palabra más larga, en veces el cuerpo de letra ----------
+ANCHO=json.load(open(AQUI+'/contenido/anchos.json',encoding='utf-8'))['800']
+def ancho(t):
+    t=html.unescape(re.sub('<[^>]+>',' ',t)); ws=[w for x in t.split() for w in re.findall('[^-/]+[-/]?',x)]
+    return max([sum(ANCHO.get(c,700) for c in w)/1000-.035*len(w) for w in ws] or [1])
+def encaja(h):
+    def f(m):
+        if '--k' in m.group(2): return m.group(0)
+        k=ancho(m.group(3)); st=f'--k:{k+.12:.2f}'
+        if k<7: return m.group(0)
+        a=m.group(2); a=a.replace('style="',f'style="{st};') if 'style="' in a else a+f' style="{st}"'
+        return f'<{m.group(1)}{a}>{m.group(3)}</{m.group(1)}>'
+    return re.sub(r'<(h1|h2)((?:\s[^>]*)?)>(.*?)</\1>',f,h,flags=re.S)
 def escribe(url,h):
+    h=encaja(h)
     p=RAIZ+(url+'index.html' if url.endswith('/') else url); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(h)
 # ---------- piezas de contenido ----------
 def cab(h,p='',dos=False,tag='h2',ide=''): return f'<div class="cab{" dos" if dos else ""}" data-ap><{tag}{f" id={ide}" if ide else ""}>{e(h)}</{tag}>{f"<p>{p}</p>" if p else ""}</div>'
