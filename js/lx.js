@@ -1,0 +1,136 @@
+/* LuXera Digital · Comportamiento común de toda la web.
+   Sin dependencias. La medición (GA4, Clarity, Meta) solo se carga si la persona acepta. */
+(function(){
+'use strict';
+var D=document,W=window,C=W.LUXERA_CONFIG||{},H=D.documentElement;
+var L=(H.lang||'es').slice(0,2);
+var quieto=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||D).querySelector(s)}
+function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
+function cuandoLibre(f){W.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,400)}
+function script(src,cb){var s=D.createElement('script');s.src=src;s.async=true;if(cb)s.onload=cb;D.head.appendChild(s);return s}
+
+/* ---------- textos de la interfaz ---------- */
+var T={
+ es:{ck:'Usamos cookies de analítica y marketing para mejorar la web y medir nuestros anuncios. Solo se activan si las aceptas.',si:'Aceptar',no:'Rechazar',pol:'Política de cookies',mal:'Revisa los campos marcados: falta algún dato o la casilla de privacidad.',ok:'Recibido. Te responderemos lo antes posible.',ko:'No se ha podido enviar. Escríbenos por WhatsApp o a info@luxera-digital.es y lo vemos.',abre:'Se ha abierto tu aplicación con el mensaje preparado. Solo queda pulsar enviar.',cop:'Copiado'},
+ en:{ck:'We use analytics and marketing cookies to improve this website and measure our ads. They are only switched on if you accept them.',si:'Accept',no:'Reject',pol:'Cookie policy (Spanish)',mal:'Please check the form: a detail or the privacy box is missing.',ok:'Received. We will reply as soon as we can.',ko:'It could not be sent. Message us on WhatsApp or at info@luxera-digital.es and we will sort it out.',abre:'Your app has opened with the message ready. All you have to do is press send.',cop:'Copied'},
+ de:{ck:'Wir verwenden Analyse- und Marketing-Cookies, um die Website zu verbessern und unsere Anzeigen zu messen. Sie werden nur mit Ihrer Zustimmung aktiviert.',si:'Akzeptieren',no:'Ablehnen',pol:'Cookie-Richtlinie (Spanisch)',mal:'Bitte prüfen Sie das Formular: Es fehlt eine Angabe oder die Datenschutz-Einwilligung.',ok:'Erhalten. Wir antworten so schnell wie möglich.',ko:'Das Senden hat nicht geklappt. Schreiben Sie uns per WhatsApp oder an info@luxera-digital.es.',abre:'Ihre App wurde mit der vorbereiteten Nachricht geöffnet. Sie müssen nur noch auf Senden tippen.',cop:'Kopiert'},
+ nl:{ck:'We gebruiken analytische en marketingcookies om de website te verbeteren en onze advertenties te meten. Ze worden alleen ingeschakeld als je ze accepteert.',si:'Accepteren',no:'Weigeren',pol:'Cookiebeleid (Spaans)',mal:'Controleer het formulier: er ontbreekt een gegeven of het privacyvakje.',ok:'Ontvangen. We antwoorden zo snel mogelijk.',ko:'Verzenden is niet gelukt. Stuur ons een bericht via WhatsApp of naar info@luxera-digital.es.',abre:'Je app is geopend met het bericht klaar. Je hoeft alleen nog op verzenden te tikken.',cop:'Gekopieerd'},
+ fr:{ck:'Nous utilisons des cookies d’analyse et de marketing pour améliorer le site et mesurer nos publicités. Ils ne s’activent que si vous les acceptez.',si:'Accepter',no:'Refuser',pol:'Politique de cookies (en espagnol)',mal:'Vérifiez le formulaire : il manque une information ou la case de confidentialité.',ok:'Bien reçu. Nous vous répondrons dès que possible.',ko:'L’envoi n’a pas abouti. Écrivez-nous sur WhatsApp ou à info@luxera-digital.es.',abre:'Votre application s’est ouverte avec le message prêt. Il ne reste plus qu’à envoyer.',cop:'Copié'}
+}[L]||null;
+if(!T)T={ck:'We use analytics and marketing cookies. They are only switched on if you accept them.',si:'Accept',no:'Reject',pol:'Cookie policy',mal:'',ok:'',ko:'',abre:'',cop:''};
+
+/* ---------- medición con consentimiento ---------- */
+var META={generate_lead:'Lead',click_whatsapp:'Contact',click_phone:'Contact',click_email:'Contact',sign_up:'Subscribe'};
+function track(n,p){p=p||{};try{
+  if(W.gtag)gtag('event',n,p);
+  if(C.gtm&&W.dataLayer)dataLayer.push(Object.assign({event:n},p));
+  if(W.fbq&&META[n])fbq('track',META[n],{content_name:p.method||p.lugar||n});
+  if(n==='generate_lead'&&C.adsId&&C.adsLeadLabel&&W.gtag)gtag('event','conversion',{send_to:C.adsId+'/'+C.adsLeadLabel});
+}catch(e){}}
+W.luxeraTrack=track;
+var K='luxera-consent';
+function lee(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+function guarda(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+function mide(c){
+  if(c.a&&(C.ga4||C.gtm||C.adsId)){W.dataLayer=W.dataLayer||[];W.gtag=W.gtag||function(){dataLayer.push(arguments)};
+    if(C.gtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});script('https://www.googletagmanager.com/gtm.js?id='+C.gtm)}
+    else{script('https://www.googletagmanager.com/gtag/js?id='+(C.ga4||C.adsId));gtag('js',new Date());if(C.ga4)gtag('config',C.ga4,{anonymize_ip:true});if(C.adsId)gtag('config',C.adsId)}}
+  if(c.a&&C.clarity){W.clarity=W.clarity||function(){(W.clarity.q=W.clarity.q||[]).push(arguments)};script('https://www.clarity.ms/tag/'+C.clarity)}
+  if(c.m&&C.metaPixel&&!W.fbq){var n=W.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};W._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];script('https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.metaPixel);fbq('track','PageView')}
+}
+function aviso(){if($('.ck'))return;var d=D.createElement('div');d.className='ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+  d.innerHTML='<p></p><div><button type="button" data-c="0"></button><button type="button" data-c="1"></button></div>';
+  var p=$('p',d),a=D.createElement('a');p.textContent=T.ck+' ';a.href='/cookies/';a.textContent=T.pol;p.appendChild(a);
+  $('[data-c="0"]',d).textContent=T.no;$('[data-c="1"]',d).textContent=T.si;
+  d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=+b.dataset.c,v={v:1,a:s,m:s};guarda(v);d.remove();H.classList.remove('con-ck');if(s)mide(v)});
+  D.body.appendChild(d);H.classList.add('con-ck')}
+var c0=lee();if(c0&&c0.v===1)cuandoLibre(function(){mide(c0)});else if(C.ga4||C.gtm||C.clarity||C.metaPixel)setTimeout(aviso,1200);
+
+/* ---------- clics que importan ---------- */
+D.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+  if(a.hasAttribute('data-ck-open')){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}aviso();return}
+  var h=a.getAttribute('href')||'',z=a.closest('[data-z]'),lugar=z?z.dataset.z:'';
+  if(h.indexOf('wa.me')>-1)track('click_whatsapp',{lugar:lugar});
+  else if(h.indexOf('tel:')===0)track('click_phone',{lugar:lugar});
+  else if(h.indexOf('mailto:')===0)track('click_email',{lugar:lugar});
+  else if(a.dataset.ev)track(a.dataset.ev,{lugar:lugar,destino:h});
+});
+
+/* ---------- cabecera ---------- */
+var bar=$('.bar'),mov=$('.mov'),orb=$('.ori-b'),ham=$('.ham'),caj=$('.cajon');
+function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb)orb.classList.toggle('ve',v)}
+alBajar();W.addEventListener('scroll',alBajar,{passive:true});
+function cierra(menos){$$('[data-panel][aria-expanded=true]').forEach(function(b){if(b===menos)return;b.setAttribute('aria-expanded','false');var p=D.getElementById(b.getAttribute('aria-controls'));if(p)(p.closest('.idi')||p).classList.remove('ab')})}
+$$('[data-panel]').forEach(function(b){var p=D.getElementById(b.getAttribute('aria-controls'));if(!p)return;var caja=p.closest('.idi')||p,t;
+  function pon(v){cierra(b);b.setAttribute('aria-expanded',v?'true':'false');caja.classList.toggle('ab',v)}
+  b.addEventListener('click',function(){pon(b.getAttribute('aria-expanded')!=='true')});
+  if(W.matchMedia('(hover:hover)').matches&&p.classList.contains('mega')){
+    [b,p].forEach(function(x){x.addEventListener('mouseenter',function(){clearTimeout(t);t=setTimeout(function(){pon(true)},x===b?90:0)});x.addEventListener('mouseleave',function(){clearTimeout(t);t=setTimeout(function(){pon(false)},220)})})}
+});
+D.addEventListener('click',function(e){if(!e.target.closest('[data-panel],.mega,.idi'))cierra()});
+function cajon(v){if(!caj)return;caj.classList.toggle('ab',v);caj.inert=!v;ham.setAttribute('aria-expanded',v?'true':'false');D.body.classList.toggle('quieta',v);var m=$('main'),p=$('.pie');if(m)m.inert=v;if(p)p.inert=v}
+if(ham&&caj){caj.inert=true;ham.addEventListener('click',function(){cajon(ham.getAttribute('aria-expanded')!=='true')});caj.addEventListener('click',function(e){if(e.target.closest('a'))cajon(false)});
+  W.matchMedia('(min-width:1240px)').addEventListener('change',function(m){if(m.matches)cajon(false)})}
+D.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var ab=$('[data-panel][aria-expanded=true]');cierra();if(ab)ab.focus();if(ham&&ham.getAttribute('aria-expanded')==='true'){cajon(false);ham.focus()}});
+
+/* ---------- aparición, una sola vez ---------- */
+var ap=$$('[data-ap]');
+if(ap.length){if(quieto||!W.IntersectionObserver)ap.forEach(function(x){x.classList.add('ve')});
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ve');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});ap.forEach(function(x){io.observe(x)})}}
+
+/* ---------- cristal que se inclina con el cursor ---------- */
+if(!quieto&&W.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  $$('[data-3d]').forEach(function(x){var g=+x.dataset['3d']||6,r,raf;
+    x.addEventListener('pointerenter',function(){r=x.getBoundingClientRect();x.classList.add('va')});
+    x.addEventListener('pointermove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;r=x.getBoundingClientRect();var a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;x.style.setProperty('--x',a*100+'%');x.style.setProperty('--y',b*100+'%');x.style.transform='rotateX('+((.5-b)*g).toFixed(2)+'deg) rotateY('+((a-.5)*g*1.15).toFixed(2)+'deg)'})});
+    x.addEventListener('pointerleave',function(){x.classList.remove('va');x.style.transform=''})})}
+
+/* ---------- vídeos: solo se cargan y se mueven cuando se ven ---------- */
+var vs=$$('video[data-v]');
+if(vs.length&&W.IntersectionObserver){var iv=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.v;if(!quieto){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused)v.pause()})},{rootMargin:'120px'});
+  vs.forEach(function(v){v.muted=true;if(quieto)v.controls=true;iv.observe(v)})}
+
+/* ---------- comparador antes / después ---------- */
+$$('.cmp').forEach(function(c){var i=$('input',c);function u(){c.style.setProperty('--c',i.value+'%')}i.addEventListener('input',u);i.addEventListener('change',function(){track('comparador',{valor:+i.value})});u()});
+
+/* ---------- mensajes: WhatsApp, email o CRM ---------- */
+var LX=W.LX=W.LX||{};
+LX.tel='34711297128';LX.mail='info@luxera-digital.es';LX.T=T;LX.track=track;
+LX.wa=function(t){return 'https://wa.me/'+LX.tel+'?text='+encodeURIComponent(t)};
+LX.correo=function(a,t){return 'mailto:'+LX.mail+'?subject='+encodeURIComponent(a)+'&body='+encodeURIComponent(t)};
+LX.esMail=function(m){return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(m)};
+/* Los datos SOLO van al CRM si en config.js pone enviarACRM: true. Si no, el mensaje lo envía la propia persona. */
+LX.crm=function(){return C.enviarACRM===true&&!!C.hubspotPortalId&&!!C.hubspotFormGuid};
+LX.aCRM=function(campos){return fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+C.hubspotPortalId+'/'+C.hubspotFormGuid,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:campos,context:{pageUri:location.href.split('?')[0],pageName:D.title}})}).then(function(r){if(!r.ok)throw new Error('crm '+r.status);return r})};
+$$('form[data-msg]').forEach(function(f){
+  var out=$('.av',f),canal='wa';
+  $$('button[name=canal]',f).forEach(function(b){b.addEventListener('click',function(){canal=b.value})});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var malo=$$('input,select,textarea',f).filter(function(x){return !x.checkValidity()})[0];
+    $$('[aria-invalid]',f).forEach(function(x){x.removeAttribute('aria-invalid')});
+    if(malo){malo.setAttribute('aria-invalid','true');out.textContent=T.mal;malo.focus();return}
+    var li=[],campos=[];$$('[data-l]',f).forEach(function(x){var v=x.type==='checkbox'||x.type==='radio'?(x.checked?x.value:''):x.value.trim();if(!v)return;li.push(x.dataset.l+': '+v);if(x.name==='firstname'||x.name==='email'||x.name==='phone')campos.push({name:x.name,value:v})});
+    var txt=f.dataset.msg+'\n'+li.join('\n'),tipo=f.dataset.tipo||'contacto';
+    track(tipo==='newsletter'?'sign_up':'generate_lead',{method:tipo});
+    if(LX.crm()){var b=$$('button',f);b.forEach(function(x){x.disabled=true});
+      LX.aCRM(campos.concat([{name:'message',value:txt}])).then(function(){out.textContent=f.dataset.ok||T.ok;f.reset()},function(){out.textContent=T.ko}).then(function(){b.forEach(function(x){x.disabled=false})});return}
+    if(canal==='mail')location.href=LX.correo(f.dataset.asunto||f.dataset.msg,txt);else W.open(LX.wa(txt),'_blank','noopener');
+    out.textContent=T.abre})});
+
+/* ---------- selector: sector + lo que te pasa ---------- */
+var sel=$('.sel'),dat=$('#d-sel');
+if(sel&&dat){var J=JSON.parse(dat.textContent),cs=$('[data-pasa]',sel),R=$('.sel-r',sel),s=0,d=0;
+  function pinta(){var S=J.s[s],P=S.d[d],im=$('img',R);if(im.getAttribute('src')!==S.i){im.style.opacity=0;setTimeout(function(){im.src=S.i;im.onload=function(){im.style.opacity=1}},180)}
+    $('h3',R).textContent=P.h;$('[data-x]',R).textContent=P.x;var ul=$('ul',R);ul.textContent='';P.v.forEach(function(k){var l=D.createElement('li'),a=D.createElement('a');a.className='chip';a.href=J.v[k][1];a.textContent=J.v[k][0];l.appendChild(a);ul.appendChild(l)});
+    $('[data-ir]',R).href=J.a+'?s='+S.k+'&d='+d;$('[data-wa]',R).href=LX.wa(J.w.replace('{s}',S.n).replace('{d}',P.q))}
+  function lista(){cs.textContent='';J.s[s].d.forEach(function(P,i){var l=D.createElement('label');l.className='op';l.innerHTML='<input type="radio" name="pasa"><span></span>';l.firstChild.value=i;l.firstChild.checked=i===d;l.lastChild.textContent=P.q;cs.appendChild(l)})}
+  sel.addEventListener('change',function(e){var x=e.target;if(x.name==='sector'){s=+x.value;d=0;lista()}else if(x.name==='pasa')d=+x.value;pinta();track('selector',{sector:J.s[s].k,problema:d})})}
+
+/* ---------- orientador: se descarga solo si alguien lo abre ---------- */
+var abre=$$('[data-ori]'),cargando;
+abre.forEach(function(b){b.addEventListener('click',function(){
+  if(W.LXOri){W.LXOri(b);return}if(cargando)return;cargando=true;b.setAttribute('aria-busy','true');
+  script('/js/datos/'+(T?L:'en')+'.js',function(){script('/js/orientador.js',function(){b.removeAttribute('aria-busy');cargando=false;W.LXOri(b)})})})});
+})();

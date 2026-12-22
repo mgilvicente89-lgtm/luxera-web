@@ -1,0 +1,160 @@
+"""Piezas comunes: rutas entre idiomas, cabecera, menús, pie, cierre, imágenes y datos estructurados."""
+import json,os,re,html,sys,datetime
+AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys.path.insert(0,AQUI+'/textos')
+from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
+from ui import U
+from dolores import DOL
+DOM='https://luxera-digital.es'; V='1'; HOY=datetime.date(2026,12,22)
+H=json.load(open(AQUI+'/contenido/heredado.json',encoding='utf-8'))
+WA='https://wa.me/34711297128'; RES_URL='https://maps.google.com/maps?cid=15179975795793820584'
+IG='https://www.instagram.com/luxera.digital.marketing/'
+def e(s): return html.escape(str(s),quote=True)
+def u(k,l): return U[k][IDI.index(l)]
+def ix(l): return IDI.index(l)
+def wa(t): 
+    from urllib.parse import quote
+    return WA+'?text='+quote(t,safe='')
+# ---------- rutas ----------
+ALT={}      # ruta ES -> {idioma: ruta}
+for p,d in H.items():
+    es=d['alt'].get('es')
+    if d['lang']=='es' and es: ALT.setdefault(es,{})['es']=es
+    if d['lang'] in IDI and es: ALT.setdefault(es,{})[d['lang']]=p
+for p,d in H.items():
+    if d['lang']=='es' and p not in ALT: ALT[p]={'es':p}
+CONSUL='/sectores/consultores-premium/'
+ALT[CONSUL]={'es':CONSUL,'en':'/en/sectors/premium-consultants/','de':'/de/branchen/premium-berater/','nl':'/nl/sectoren/premium-consultants/','fr':'/fr/secteurs/consultants-haut-de-gamme/'}
+def r(es,l):
+    a=ALT.get(es)
+    if not a: raise KeyError(es)
+    return a.get(l) or a['es']
+def rs(k,l): return r('/servicios/'+SERV[k][0]+'/',l)
+def rc(k,l): return r('/sectores/'+SECT[k][0]+'/',l)
+def ns(k,l): return SERV[k][1][ix(l)]
+def nc(k,l): return SECT[k][2][ix(l)]
+SERV_DE={v[0]:k for k,v in SERV.items()}; SECT_DE={v[0]:k for k,v in SECT.items()}
+# servicios fuera de la lista de 12: siguen accesibles, fuera de menús y del índice de Google hasta que María confirme
+EXTRA={'conserjeria-ia-hospitality','crm-gestion-clientes','optimizacion-conversion','reputacion-digital'}
+ZONAS=[('marbella','Marbella'),('puerto-banus','Puerto Banús'),('estepona','Estepona'),('benahavis','Benahavís'),('mijas','Mijas'),('fuengirola','Fuengirola'),('benalmadena','Benalmádena'),('malaga','Málaga'),('sotogrande','Sotogrande')]
+# ---------- iconos ----------
+F='<svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+CH='<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>'
+I_WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Zm0 1.8a7.9 7.9 0 1 1-4.2 14.6l-.3-.2-2.8.8.8-2.8-.2-.3A7.9 7.9 0 0 1 12 4Zm-3 3.8c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.2 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.2 0-.4.2-.5l.4-.5.3-.5v-.5L10 8.300c-.2-.5-.4-.5-.6-.5H9Z"/></svg>'
+I_TEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></svg>'
+EST='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.600l2.600 5.300 5.800.8-4.200 4.100 1 5.800L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8L10 1.600Z"/></svg>'
+ESTR='<span class="es" aria-hidden="true">'+EST*5+'</span>'
+# ---------- botones ----------
+def b(txt,href,cls='',ev='',ext=False,flecha=True):
+    return f'<a class="b{" "+cls if cls else ""}" href="{e(href)}"{f" data-ev={ev}" if ev else ""}{" target=_blank rel=noopener" if ext else ""}>{e(txt)}{F if flecha else ""}</a>'
+def bdiag(l,txt=None,cls='',q=''): return b(txt or u('cta-pedir',l),r('/analizar/',l)+q,cls,'cta_diagnostico')
+def bwa(l,msg,txt=None,cls='g'): return b(txt or u('wa',l),wa(msg),cls,ext=True,flecha=False)
+def enl(txt,href,cls=''): return f'<a class="en{cls}" href="{e(href)}"><span>{e(txt)}</span>{F}</a>'
+# ---------- imágenes ----------
+def existe(p): return os.path.exists(RAIZ+p)
+def im(src,alt='',sizes='(max-width:700px) 92vw, 46vw',ya=False,w=1200,h=900):
+    'imagen de /assets/lx con su versión -w de 1200'
+    base=src[:-5] if src.endswith('.webp') else None; ss=''
+    if base and existe(base+'-w.webp'): ss=f' srcset="{base}.webp 720w, {base}-w.webp 1200w" sizes="{sizes}"'
+    return f'<img src="{src}"{ss} width="{w}" height="{h}" alt="{e(alt)}"{" fetchpriority=high" if ya else " loading=lazy"} decoding="async">'
+def obj(k,sizes='(max-width:700px) 78vw, 26vw',ya=False,alt=''):
+    'objeto 3D de cada servicio'
+    n='/assets/v3/o-'+k
+    return (f'<picture><source type="image/avif" srcset="{n}-600.avif 600w, {n}.avif 1200w" sizes="{sizes}">'
+            f'<img src="{n}-600.webp" srcset="{n}-600.webp 600w, {n}.webp 1200w" sizes="{sizes}" width="1200" height="900" alt="{e(alt)}"{" fetchpriority=high" if ya else " loading=lazy"} decoding="async"></picture>')
+def escena(ya=False,alt=''):
+    d='/assets/v3/portada-d'; m='/assets/v3/portada-m'
+    return (f'<picture><source media="(max-width:899px)" type="image/avif" srcset="{m}-720.avif 720w, {m}.avif 1000w" sizes="100vw"><source media="(max-width:899px)" type="image/webp" srcset="{m}-720.webp 720w, {m}.webp 1000w" sizes="100vw">'
+            f'<source type="image/avif" srcset="{d}-1400.avif 1400w, {d}.avif 2000w" sizes="100vw">'
+            f'<img src="{d}-1400.webp" srcset="{d}-1400.webp 1400w, {d}.webp 2000w" sizes="100vw" width="2000" height="1250" alt="{e(alt)}"{" fetchpriority=high" if ya else " loading=lazy"} decoding="async"></picture>')
+# ---------- cabecera ----------
+def idiomas(es,l,ru=False):
+    a=ALT.get(es,{}) if es else {}
+    o=''.join(f'<li><a href="{a.get(k) or r("/",k)}" lang="{k}" hreflang="{k}"{" aria-current=true" if k==l else ""}>{NOMBRE_IDI[k]}</a></li>' for k in IDI)
+    return f'<div class="idi"><button type="button" data-panel aria-expanded="false" aria-controls="idi"><span class="oculto">{u("idioma",l)}: </span>{l.upper()}{CH}</button><ul id="idi">{o}</ul></div>'
+def m1(txt,href,small=''): return f'<a href="{href}">{e(txt)}{f"<small>{e(small)}</small>" if small else ""}</a>'
+def col(t,items): return f'<div><b>{e(t)}</b>{"".join(items)}</div>'
+RECUR=[('leer',('Aprender','Learn','Lernen','Leren','Apprendre'),['blog','guia','videos']),('probar',('Probar','Try','Ausprobieren','Proberen','Essayer'),['cta','herramientas','demo']),
+       ('ia',('Entender la IA','Understand AI','KI verstehen','AI begrijpen','Comprendre l’IA'),['chatgpt','agencia-ia','ia-lux','ia-resp']),('eleg',('Elegir','Choose','Auswählen','Kiezen','Choisir'),['planes','soluciones','metodo'])]
+REC_URL={'blog':'/blog/','guia':'/guia-gratis/','videos':'/videos/','cta':'/analizar/','herramientas':'/herramientas/','demo':'/demo-asistente-ia/','chatgpt':'/visibilidad-chatgpt-ia/','agencia-ia':'/agencia-ia-marbella/','ia-lux':'/ia-en-luxera/','ia-resp':'/uso-responsable-ia/','planes':'/planes/','soluciones':'/soluciones/','metodo':'/como-trabajamos/'}
+def cabecera(es,l):
+    i=ix(l); act=lambda p:' aria-current=page' if es==p else ''
+    ms=''.join(col(f[0][i],[m1(ns(k,l),rs(k,l)) for k in f[2]]) for f in FAM)
+    ks=list(SECT); mc=col(u('sectores',l),[m1(nc(k,l),rc(k,l)) for k in ks[:4]])+col(' ',[m1(nc(k,l),rc(k,l)) for k in ks[4:]]+[m1(u('todos-sect',l),r('/sectores/',l))])
+    z=[m1(n,r(f'/zonas/{k}/',l)) for k,n in ZONAS]; mc+=col(u('zonas',l),z[:5])+col(' ',z[5:])
+    mr=''.join(col(t[i],[m1(u(k,l),r(REC_URL[k],l)) for k in ks2]) for _,t,ks2 in RECUR)
+    pn=lambda k,idp:f'<button type="button" data-panel aria-expanded="false" aria-controls="{idp}">{u(k,l)}{CH}</button>'
+    mega=lambda idp,c,pie='':f'<div class="mega" id="{idp}"><div class="c4">{c}</div>{pie}</div>'
+    pie=f'<p class="pie"><span>{u("mega-serv",l)}</span>{enl(u("cta",l),r("/analizar/",l))}</p>'
+    dr=lambda k,ls:f'<li><details><summary>{u(k,l)}</summary><ul>{"".join("<li>"+x+"</li>" for x in ls)}</ul></details></li>'
+    al=lambda k,p:f'<li><a href="{r(p,l)}">{u(k,l)}</a></li>'
+    caj=(dr('servicios',[m1(ns(k,l),rs(k,l)) for f in FAM for k in f[2]])+dr('sectores',[m1(nc(k,l),rc(k,l)) for k in ks]+[m1(u('todos-sect',l),r('/sectores/',l))])
+         +al('proyectos','/proyectos/')+al('metodo','/como-trabajamos/')+al('sobre','/sobre-nosotros/')
+         +dr('recursos',[m1(u(k,l),r(REC_URL[k],l)) for k in('blog','guia','herramientas','demo','videos','chatgpt','planes','soluciones')])+dr('zonas',z)+al('contacto','/contacto/'))
+    return (f'<a class="salto" href="#main">{u("saltar",l)}</a><header class="bar" data-z="cabecera"><div class="w"><a class="lg" href="{r("/",l)}"><img src="/assets/v3/logo.webp" width="480" height="137" alt="LuXera Digital"></a>'
+      f'<nav class="nav" aria-label="{u("principal",l)}">{pn("servicios","m-s")}{pn("sectores","m-c")}<a href="{r("/proyectos/",l)}"{act("/proyectos/")}>{u("proyectos",l)}</a><a href="{r("/como-trabajamos/",l)}"{act("/como-trabajamos/")}>{u("metodo",l)}</a><a href="{r("/sobre-nosotros/",l)}"{act("/sobre-nosotros/")}>{u("sobre",l)}</a>{pn("recursos","m-r")}<a class="x" href="{r("/contacto/",l)}"{act("/contacto/")}>{u("contacto",l)}</a></nav>'
+      f'<div class="fin">{idiomas(es,l)}<a class="b peq" href="{r("/analizar/",l)}" data-ev="cta_diagnostico">{u("cta",l)}</a><button type="button" class="ham" aria-expanded="false" aria-controls="cajon" aria-label="{u("menu",l)}"><i></i><i></i></button></div>'
+      f'{mega("m-s",ms,pie)}{mega("m-c",mc)}{mega("m-r",mr)}</div></header><nav class="cajon" id="cajon" aria-label="{u("principal",l)}"><ul>{caj}</ul></nav>')
+# ---------- cierre y pie ----------
+def cierre(l,h=None,p=None,q=''):
+    v=lambda pr,t,d,bt,href,ext='':f'<a class="via vd{" pr" if pr else ""}" data-3d="5" href="{e(href)}"{ext}><b>{u(t,l)}</b><span>{u(d,l)}</span><span class="en"><span>{bt}</span>{F}</span></a>'
+    return (f'<section class="fi" data-z="cierre">{escena()}<div class="w"><h2 data-ap>{e(h or u("fin-h",l))}</h2><p class="int1" data-ap>{e(p or u("fin-p",l))}</p><div class="vias" data-ap>'
+      +v(1,'via1','via1-p',u('via1-b',l),r('/analizar/',l)+q,' data-ev=cta_diagnostico')+v(0,'via2','via2-p','+34 711 29 71 28',wa(u('wa-diag',l)),' target=_blank rel=noopener')+v(0,'via3','via3-p',u('via3-b',l),r('/contacto/',l)+'#cita',' data-ev=cta_reserva')+'</div></div></section>')
+def priv(l,k): return f'{u(k,l)} <a href="/privacidad/">{u("polpriv",l)}</a>.'
+def pie(l,es):
+    li=lambda t,h,x='':f'<li><a href="{h}"{x}>{e(t)}</a></li>'
+    c1=''.join(li(ns(k,l),rs(k,l)) for f in FAM for k in f[2]); c2=''.join(li(nc(k,l),rc(k,l)) for k in SECT)+li(u('todos-sect',l),r('/sectores/',l))
+    c3=''.join(li(n,r(f'/zonas/{k}/',l)) for k,n in ZONAS)
+    c4=''.join(li(u(k,l),r(p,l)) for k,p in(('sobre','/sobre-nosotros/'),('metodo','/como-trabajamos/'),('proyectos','/proyectos/'),('planes','/planes/'),('soluciones','/soluciones/'),('blog','/blog/'),('guia','/guia-gratis/'),('herramientas','/herramientas/'),('demo','/demo-asistente-ia/'),('videos','/videos/'),('chatgpt','/visibilidad-chatgpt-ia/'),('contacto','/contacto/')))
+    nl=(f'<div class="nl"><h2>{u("nl-h",l)}</h2><p>{u("nl-p",l)}</p><form class="fo" novalidate data-msg="{e(u("nl-msg",l))}" data-tipo="newsletter"><label class="ca"><span>{u("email",l)}</span><input type="email" name="email" autocomplete="email" required data-l="Email"></label>'
+        f'<label class="ck1"><input type="checkbox" required value="ok"><span>{priv(l,"nl-c")}</span></label><button class="b g" name="canal" value="wa">{u("nl-b",l)}</button><p class="av" role="status"></p></form></div>')
+    leg=''.join(f'<a href="{h}">{u(k,l)}</a>' for k,h in(('aviso','/aviso-legal/'),('priv','/privacidad/'),('cook','/cookies/'),('ia-resp',r('/uso-responsable-ia/',l))))
+    return (f'<footer class="pie" data-z="pie"><div class="w"><div class="g"><div><a class="lg" href="{r("/",l)}"><img src="/assets/v3/logo.webp" width="480" height="137" alt="LuXera Digital" loading="lazy"></a><p style="margin-top:1.1rem">{u("pie-p",l)}</p>'
+      f'<p><a href="tel:+34711297128">+34 711 29 71 28</a><br><a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a><br><a href="{IG}" rel="noopener" target="_blank">@luxera.digital.marketing</a></p>{nl}</div>'
+      f'<div class="cols"><div><h2>{u("servicios",l)}</h2><ul>{c1}</ul></div><div><h2>{u("sectores",l)}</h2><ul>{c2}</ul></div><div><h2>{u("zonas",l)}</h2><ul>{c3}</ul></div><div><h2>{u("agencia",l)}</h2><ul>{c4}</ul></div></div></div>'
+      f'<div class="baj"><span>© {HOY.year} LuXera Digital</span>{leg}<button type="button" data-ck-open>{u("cfg-ck",l)}</button></div></div></footer>'
+      f'<div class="mov" data-z="movil"><a class="b" href="{r("/analizar/",l)}" data-ev="cta_diagnostico">{u("cta",l)}</a><a class="ic" href="{e(wa(u("wa-diag",l)))}" target="_blank" rel="noopener" aria-label="WhatsApp">{I_WA}</a><a class="ic" href="tel:+34711297128" aria-label="{u("llamar",l)}">{I_TEL}</a></div>'
+      f'<button type="button" class="ori-b" data-ori data-z="orientador"><img src="/assets/v3/x.webp" width="92" height="92" alt="">{u("ori",l)}</button>')
+# ---------- datos estructurados ----------
+def negocio(l='es'):
+    i=ix(l)
+    return {'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','logo':{'@type':'ImageObject','url':DOM+'/assets/icons-site/icon-512.png','width':512,'height':512},
+      'image':DOM+'/assets/og/luxera-digital.jpg','slogan':u('claim',l),'description':u('pie-p',l),'email':'info@luxera-digital.es','telephone':'+34711297128',
+      'address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'},
+      'areaServed':[{'@type':'City','name':n} for _,n in ZONAS]+[{'@type':'AdministrativeArea','name':'Costa del Sol'}],'knowsLanguage':list(IDI),'sameAs':[IG,RES_URL],
+      'contactPoint':{'@type':'ContactPoint','contactType':'customer service','telephone':'+34711297128','email':'info@luxera-digital.es','availableLanguage':list(IDI)},
+      'founder':{'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':('Fundadora y directora creativa','Founder and creative director','Gründerin und Kreativdirektorin','Oprichter en creatief directeur','Fondatrice et directrice de création')[i],'url':DOM+r('/sobre-nosotros/',l),'image':DOM+'/assets/v3/maria.webp','worksFor':{'@id':DOM+'/#org'}}}
+def catalogo(l): return {'@type':'OfferCatalog','name':u('servicios',l),'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':ns(k,l),'url':DOM+rs(k,l),'description':SERV[k][2][ix(l)]}} for f in FAM for k in f[2]]}
+def grafo(url,l,titulo,desc,mig=None,extra=(),inicio=False,tipo='WebPage'):
+    g=[{'@type':tipo,'@id':DOM+url+'#page','url':DOM+url,'name':titulo,'description':desc,'inLanguage':l,'isPartOf':{'@id':DOM+'/#web'},'about':{'@id':DOM+'/#org'}}]
+    if inicio:
+        n=negocio(l); n['hasOfferCatalog']=catalogo(l); g=[n,{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital','inLanguage':list(IDI),'publisher':{'@id':DOM+'/#org'}}]+g
+    else: g.append({'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','telephone':'+34711297128','address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'}})
+    if mig: g.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':t,**({'item':DOM+h} if h else {'item':DOM+url})} for n,(h,t) in enumerate(mig)]})
+    return {'@context':'https://schema.org','@graph':g+list(extra)}
+def ld_faq(q): return {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':a,'acceptedAnswer':{'@type':'Answer','text':re.sub('<[^>]+>','',c)}} for a,c in q]}
+# ---------- página completa ----------
+def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css='',js='',pre='',cls='',og_tipo='website',alt=None):
+    url=url or r(es,l); a=alt if alt is not None else ALT.get(es,{})
+    hl=''.join(f'<link rel="alternate" hreflang="{k}" href="{DOM+a[k]}">' for k in IDI if k in a) if len(a)>1 else ''
+    if hl: hl+=f'<link rel="alternate" hreflang="x-default" href="{DOM+a["es"]}">'
+    og=DOM+(og or '/assets/og/luxera-digital.jpg'); loc={'es':'es_ES','en':'en_GB','de':'de_DE','nl':'nl_NL','fr':'fr_FR','ru':'ru_RU'}[l]
+    lc=l if l in IDI else 'en'
+    return (f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>document.documentElement.className="js"</script>'
+      f'<title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{"noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1"}">'
+      f'<link rel="canonical" href="{DOM+url}">{hl}<meta property="og:type" content="{og_tipo}"><meta property="og:site_name" content="LuXera Digital"><meta property="og:locale" content="{loc}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{DOM+url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+      f'<meta name="theme-color" content="#140c08"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/icons-site/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons-site/apple-touch-icon.png?v=2">'
+      f'<link rel="preload" href="/assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{pre}'
+      f'<link rel="stylesheet" href="/css/lx.css?v={V}">{css}<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(",",":")) if ld else "{}"}</script>'
+      f'<script defer src="/config.js"></script><script defer src="/js/lx.js?v={V}"></script>{js}</head>\n<body{f" class={cls}" if cls else ""}>{cabecera(es,lc)}\n<main id="main">{cuerpo}</main>\n{pie(lc,es)}</body></html>\n')
+def escribe(url,h):
+    p=RAIZ+(url+'index.html' if url.endswith('/') else url); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(h)
+# ---------- piezas de contenido ----------
+def cab(h,p='',dos=False,tag='h2',ide=''): return f'<div class="cab{" dos" if dos else ""}" data-ap><{tag}{f" id={ide}" if ide else ""}>{e(h)}</{tag}>{f"<p>{p}</p>" if p else ""}</div>'
+def faq(l,q,h=None,p=''): 
+    return f'<section class="s" data-z="faq"><div class="w fqg">{cab(h or u("faq",l),p)}<div class="fqs" data-ap>'+''.join(f'<details class="fq"><summary>{e(a)}</summary><div><p>{c}</p></div></details>' for a,c in q)+'</div></div></section>'
+def migas(l,m): return f'<nav class="mig" aria-label="{u("miga",l)}"><ol>'+''.join(f'<li><a href="{h}">{e(t)}</a></li>' if h else f'<li aria-current="page">{e(t)}</li>' for h,t in m)+'</ol></nav>'
+def cabeza(l,m,h1,lead,eb='',acc='',media='',luz=True):
+    return (f'<section class="ph{" luz n" if luz else ""}{"" if media else " sin"}" data-z="cabeza"><div class="w">{migas(l,m)}<div class="ph-g"><div class="ph-t">{f"<p class=eb>{e(eb)}</p>" if eb else ""}<h1>{e(h1)}</h1><p class="en1">{lead}</p>{f"<div class=acc>{acc}</div>" if acc else ""}</div>'
+            +(f'<div class="ph-m"><figure data-3d="7">{media}</figure></div>' if media else '')+'</div></div></section>')
+def lis(xs,c=''): return f'<ul class="lis{" "+c if c else ""}">'+''.join(f'<li>{x}</li>' for x in xs)+'</ul>'
+def chips(xs): return ''.join(f'<li><a class="chip" href="{h}">{e(t)}</a></li>' for h,t in xs)
