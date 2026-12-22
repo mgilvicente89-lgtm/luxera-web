@@ -39,11 +39,11 @@ PRU={'solar':[('sys','pjv-sys4'),('paweb','pjv-scroll')],'rest':[('r404',None)]}
 # reseñas reales de Google que se enseñan en cada sector (posición en la lista de la portada)
 RES={'villas':(0,1),'inmo':(1,2),'clinicas':(2,3),'reformas':(3,4),'consul':(4,0)}
 def comi(l): return ('«','»') if l=='es' else ('“','”') if l in('en','nl') else ('„','“') if l=='de' else ('« ',' »')
-def quejas(l,xs):
+def quejas(l,xs,p=''):
     'lo que se oye en el negocio, la respuesta y los servicios que la hacen posible'
     ab,ce=comi(l)
     f=''.join(f'<li class="do vd" data-ap><h3>{ab}{e(q)}{ce}</h3><div><p class="q">{e(h)}</p><p>{e(p)}</p><ul class="chs">{chips([(rs(s,l),ns(s,l)) for s in ks])}</ul></div></li>' for ks,q,h,p in xs)
-    return f'<section class="s m" data-z="dolores"><div class="w">{cab(t_("dol",l),e(t_("dol-p",l)),True)}<ul class="dos-l">{f}</ul></div></section>'
+    return f'<section class="s m" data-z="dolores"><div class="w">{cab(t_("dol",l),e(p or t_("dol-p",l)),True)}<ul class="dos-l">{f}</ul></div></section>'
 def dolores(l,k): return quejas(l,[(ks,*tx[l]) for ks,tx in DOL[k]])
 def hora(h,l):
     H_,M=h.split(':')

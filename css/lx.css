@@ -229,7 +229,7 @@ body.quieta{overflow:hidden}
 .ob.on[data-modo=viaje]{height:320svh}
 .ob.on .ob-e{position:sticky;top:0;height:100svh;padding:0;overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab}
 .ob.on .ob-e.tira{cursor:grabbing;user-select:none}
-.ob.on .ob-w{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(5.6rem,12svh,8.4rem) clamp(2rem,6svh,4rem);pointer-events:none}
+.ob.on .ob-w{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(6.5rem,13.5svh,8.8rem) clamp(1.8rem,5svh,4rem);pointer-events:none}
 .ob.on .ob-h{margin:0;position:relative;z-index:5}
 .ob.on .ob-h h2{--fs:clamp(1.7rem,.9rem + 2vw,2.95rem);max-width:max(13.8em,calc(var(--k,0)*1em))}
 .ob.on .ob-h p:not(.eb){font-size:1.06rem;max-width:27em}
@@ -238,10 +238,8 @@ body.quieta{overflow:hidden}
 .ob.on .ob-l li{position:absolute;left:0;top:0;width:var(--lado,560px);height:var(--lado,560px);will-change:transform}
 .ob.on .ob-l a{position:absolute;inset:14.5%;border-radius:50%;pointer-events:auto;cursor:pointer}
 .ob.on .ob-l img{position:absolute;inset:-20.4%;width:140.8%;max-width:none;height:140.8%;pointer-events:none;user-select:none}
-.ob.on .ob-l b{position:absolute;left:50%;top:103%;margin:0;transform:translateX(-50%);white-space:nowrap;font:600 1rem/1.2 var(--f-x);font-size:calc(.92rem/var(--e,1));letter-spacing:0;color:var(--mar);text-shadow:0 0 .8em rgba(26,16,11,.95),0 0 .3em rgba(26,16,11,.85);opacity:0;transition:opacity .3s}
+.ob.on .ob-l b{position:absolute;left:50%;top:103%;margin:0;transform:translateX(-50%);width:max-content;max-width:9.6em;text-align:center;text-wrap:balance;font:600 1rem/1.2 var(--f-x);font-size:calc(.92rem/var(--e,1));letter-spacing:0;color:var(--mar);text-shadow:0 0 .8em rgba(26,16,11,.95),0 0 .3em rgba(26,16,11,.85);opacity:0;transition:opacity .3s}
 .ob.on .ob-l :is(.iz,.de) b,.ob.on[data-modo=orbita] .ob-l li:not(.ya) a:hover b{opacity:1}
-.ob.on .ob-l .iz b{left:auto;right:18%;transform:none}
-.ob.on .ob-l .de b{left:18%;transform:none}
 .ob.on .ob-l span,.ob.on .ob-l .ya b,.ob.on[data-modo=viaje] .ob-l b{opacity:0}
 .ob.on .ob-l a:focus-visible{outline-width:6px;outline-offset:8px;border-radius:50%}
 .ob-r{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none}
@@ -555,6 +553,14 @@ h2.sub{--fs:var(--t-3);margin:clamp(3.4rem,2.4rem + 3vw,6rem) 0 1.6rem}
 .prb .vb h3{font-size:var(--t-4);margin-bottom:1.2rem}
 .prb .vb .lis{font-size:1.08rem}
 @media (min-width:900px){.lis.d2{grid-template-columns:repeat(2,1fr);gap:1rem 3rem;font-size:1.12rem}}
+.cif{display:grid;gap:1.6rem;align-items:center}
+.cif b{display:block;font:800 clamp(4.2rem,1.4rem + 10.4vw,11.4rem)/.86 var(--f-t);letter-spacing:-.05em;white-space:nowrap;background:linear-gradient(172deg,#fffaf0 8%,#f0d9b0 46%,#c79a68 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 14px 40px rgba(20,12,8,.55))}
+.cif p:not(.nota){font:700 clamp(1.3rem,1rem + 1.25vw,2.1rem)/1.22 var(--f-t);letter-spacing:-.022em;color:var(--mar);text-shadow:0 2px 26px rgba(26,16,11,.6)}
+.cif .nota{margin-top:1.2rem;color:rgba(246,240,230,.88)}
+@media (min-width:900px){.cif{grid-template-columns:auto minmax(18rem,31rem);gap:clamp(2rem,4.4vw,5rem);justify-content:start}}
+.map1{padding-block:clamp(1rem,2vw,1.8rem)}.map1 .w{padding-inline:clamp(1rem,2vw,1.8rem);max-width:none}
+.map1 .mapa{border-radius:calc(var(--r-h) - .6rem)}
+@media (min-width:900px){.mns.tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2.4rem}.mns.tr li{grid-column:auto!important}}
 .col2.sinp>*{padding:0}
 .col2.sinp{gap:3rem}
 .pes .pe>picture>img{border-radius:50%}
@@ -773,6 +779,7 @@ h2.sub{--fs:var(--t-3);margin:clamp(3.4rem,2.4rem + 3vw,6rem) 0 1.6rem}
 .msg form{padding:clamp(1.3rem,.8rem + 2vw,2.8rem)}
 @media (min-width:980px){.msg{grid-template-columns:.85fr 1.15fr;gap:5rem}}
 .don{display:grid;gap:2.4rem;align-items:center}
+.don h2{--fs:clamp(1.7rem,1.15rem + 1.7vw,2.9rem)}
 .don p{margin-top:1.3rem;max-width:34em}
 .chs{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
 @media (min-width:980px){.don{grid-template-columns:.8fr 1.4fr;gap:4rem}}
