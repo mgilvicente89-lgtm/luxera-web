@@ -171,8 +171,10 @@ def cab(h,p='',dos=False,tag='h2',ide=''): return f'<div class="cab{" dos" if do
 def faq(l,q,h=None,p=''): 
     return f'<section class="s" data-z="faq"><div class="w fqg">{cab(h or u("faq",l),p)}<div class="fqs" data-ap>'+''.join(f'<details class="fq"><summary>{e(a)}</summary><div><p>{c}</p></div></details>' for a,c in q)+'</div></div></section>'
 def migas(l,m): return f'<nav class="mig" aria-label="{u("miga",l)}"><ol>'+''.join(f'<li><a href="{h}">{e(t)}</a></li>' if h else f'<li aria-current="page">{e(t)}</li>' for h,t in m)+'</ol></nav>'
-def cabeza(l,m,h1,lead,eb='',acc='',media='',luz=True):
-    return (f'<section class="ph{" luz n" if luz else ""}{"" if media else " sin"}" data-z="cabeza"><div class="w">{migas(l,m)}<div class="ph-g"><div class="ph-t">{f"<p class=eb>{e(eb)}</p>" if eb else ""}<h1>{e(h1)}</h1><p class="en1">{lead}</p>{f"<div class=acc>{acc}</div>" if acc else ""}</div>'
+def cabeza(l,m,h1,lead,eb='',acc='',media='',luz=True,cine=''):
+    tx=f'<div class="ph-t">{f"<p class=eb>{e(eb)}</p>" if eb else ""}<h1>{e(h1)}</h1><p class="en1">{lead}</p>{f"<div class=acc>{acc}</div>" if acc else ""}</div>'
+    if cine: return f'<section class="ph cin" data-z="cabeza"><div class="ph-i">{cine}</div><div class="w">{migas(l,m)}{tx}</div></section>'
+    return (f'<section class="ph{" luz n" if luz else ""}{"" if media else " sin"}" data-z="cabeza"><div class="w">{migas(l,m)}<div class="ph-g">{tx}'
             +(f'<div class="ph-m"><figure data-3d="7">{media}</figure></div>' if media else '')+'</div></div></section>')
 def lis(xs,c=''): return f'<ul class="lis{" "+c if c else ""}">'+''.join(f'<li>{x}</li>' for x in xs)+'</ul>'
 def chips(xs): return ''.join(f'<li><a class="chip" href="{h}">{e(t)}</a></li>' for h,t in xs)

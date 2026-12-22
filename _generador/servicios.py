@@ -1,0 +1,86 @@
+"""Las doce páginas de servicio y su índice."""
+from base import *
+from serv_es import S as SES
+from serv_en import S as SEN
+from serv_otros import O
+from serv_sect import SS
+from hoy import HOY_T,HAZ
+from proyectos import proy,visual
+L={
+'sect':('Qué resuelve en tu sector','What it solves in your sector','Was es in Ihrer Branche löst','Wat het oplost in jouw sector','Ce que cela règle dans votre secteur'),
+'inc':('Qué recibes','What you get','Was Sie bekommen','Wat je krijgt','Ce que vous recevez'),
+'pas':('Cómo lo hacemos','How we do it','So gehen wir vor','Zo pakken we het aan','Comment nous procédons'),
+'pru':('Un trabajo nuestro donde se ve','Our own work, where you can see it','Eine Arbeit von uns, die es zeigt','Eigen werk waarin je het ziet','Un travail à nous où cela se voit'),
+'pre':('De qué depende el precio','What the price depends on','Wovon der Preis abhängt','Waar de prijs van afhangt','De quoi dépend le prix'),
+'pre-n':('Después del diagnóstico gratuito lo recibes cerrado y por escrito.','After the free audit you get it fixed and in writing.','Nach der kostenlosen Analyse erhalten Sie ihn fest und schriftlich.','Na de gratis analyse krijg je hem vast en op papier.','Après le diagnostic gratuit, vous le recevez ferme et par écrit.'),
+'pid':('Qué necesitamos de ti','What we need from you','Was wir von Ihnen brauchen','Wat we van je nodig hebben','Ce que nous vous demandons'),
+'no':('Qué no prometemos','What we don’t promise','Was wir nicht versprechen','Wat we niet beloven','Ce que nous ne promettons pas'),
+'fu':('Fuentes','Sources','Quellen','Bronnen','Sources'),
+'ideal':('Ideal para','Ideal for','Ideal für','Ideaal voor','Idéal pour'),
+'demo-h':('Habla con uno antes de decidir','Talk to one before you decide','Sprechen Sie mit einem, bevor Sie entscheiden','Praat er eerst met één','Parlez-en à l’un d’eux avant de décider'),
+'demo-p':('En la demo conversas con el asistente de LuXera Digital. Pregúntale lo que te preguntan a ti, cámbiale de idioma y comprueba dónde se para.','In the demo you talk to LuXera Digital’s assistant. Ask it what your clients ask you, switch language and see where it stops.','In der Demo sprechen Sie mit dem Assistenten von LuXera Digital. Fragen Sie ihn, was Ihre Kunden fragen, wechseln Sie die Sprache und sehen Sie, wo er aufhört.','In de demo praat je met de assistent van LuXera Digital. Stel hem de vragen van je klanten, wissel van taal en kijk waar hij stopt.','Dans la démo, vous parlez avec l’assistant de LuXera Digital. Posez-lui les questions de vos clients, changez de langue et voyez où il s’arrête.'),
+'mide-h':('Mídela tú mismo, y mide también la nuestra','Test yours, and test ours too','Messen Sie Ihre Website, und unsere gleich mit','Meet je eigen site, en die van ons erbij','Mesurez votre site, et le nôtre aussi'),
+'mide-p':('La herramienta gratuita de Google da los mismos datos que usamos nosotros. Pon tu dirección y mira la pestaña de móvil.','Google’s free tool shows the same figures we use. Enter your address and look at the mobile tab.','Das kostenlose Werkzeug von Google zeigt dieselben Werte, mit denen wir arbeiten. Geben Sie Ihre Adresse ein und sehen Sie sich die mobile Ansicht an.','De gratis tool van Google geeft dezelfde cijfers die wij gebruiken. Vul je adres in en bekijk het tabblad voor mobiel.','L’outil gratuit de Google donne les mêmes chiffres que ceux que nous utilisons. Entrez votre adresse et regardez l’onglet mobile.'),
+'mide-b':('Medir mi web en Google','Test my site on Google','Meine Website bei Google messen','Mijn site meten bij Google','Mesurer mon site sur Google'),
+'mide-b2':('Medir la de LuXera','Test LuXera’s','Die von LuXera messen','Die van LuXera meten','Mesurer celui de LuXera'),
+'i-t':('Servicios de marketing, web e IA en Marbella | LuXera Digital','Marketing, web & AI services in Marbella | LuXera Digital','Marketing, Web und KI in Marbella | LuXera Digital','Marketing, web en AI in Marbella | LuXera Digital','Services marketing, web et IA à Marbella | LuXera Digital'),
+'i-d':('Doce servicios agrupados por lo que resuelven: que te encuentren, que te elijan, responder a tiempo y trabajar con menos esfuerzo. Diagnóstico gratuito.','Twelve services grouped by what they solve: getting found, getting chosen, replying in time and working with less effort. Start with a free audit.','Zwölf Leistungen, geordnet nach dem, was sie lösen: gefunden werden, ausgewählt werden, rechtzeitig antworten, einfacher arbeiten. Kostenlose Analyse.','Twaalf diensten, geordend naar wat ze oplossen: gevonden worden, gekozen worden, op tijd antwoorden en makkelijker werken. Begin met een gratis analyse.','Douze services classés selon ce qu’ils règlent : être trouvé, être choisi, répondre à temps et travailler plus simplement. Diagnostic gratuit.'),
+'i-h':('Doce servicios. Empieza por el que te está frenando.','Twelve services. Start with the one holding you back.','Zwölf Leistungen. Beginnen Sie mit der, die Sie gerade bremst.','Twaalf diensten. Begin met wat je nu tegenhoudt.','Douze services. Commencez par celui qui vous freine.'),
+'i-l':('No hace falta contratarlos todos. Lo normal es arreglar primero una cosa, comprobar que funciona y decidir después si merece la pena seguir.','You don’t need all of them. The usual way is to fix one thing first, check that it works and then decide whether to go on.','Sie brauchen nicht alle. Üblich ist, zuerst eine Sache zu lösen, zu prüfen, ob sie wirkt, und dann über den nächsten Schritt zu entscheiden.','Je hebt ze niet allemaal nodig. Meestal pakken we eerst één ding aan, kijken of het werkt en beslissen dan of je verder wilt.','Vous n’avez pas besoin de tous. En général, on règle d’abord une chose, on vérifie que cela marche, puis on décide de la suite.'),
+'i-q':('¿No sabes cuál es el tuyo?','Not sure which one is yours?','Sie wissen nicht, welche passt?','Weet je niet welke bij je past?','Vous ne savez pas lequel choisir ?'),
+'i-qp':('Contesta diez preguntas y te ordenamos tres prioridades. Lo ves en pantalla, sin dejar tus datos.','Answer ten questions and we put three priorities in order. You see them on screen, without leaving your details.','Beantworten Sie zehn Fragen, und wir ordnen drei Prioritäten. Sie sehen sie am Bildschirm, ohne Ihre Daten anzugeben.','Beantwoord tien vragen en we zetten drie prioriteiten op een rij. Je ziet ze op het scherm, zonder je gegevens achter te laten.','Répondez à dix questions et nous classons trois priorités. Vous les voyez à l’écran, sans laisser vos coordonnées.'),
+}
+def t_(k,l): return L[k][ix(l)]
+# servicio -> (proyecto, vídeo que lo demuestra)
+PRU={'web':[('paweb','pjv-scroll'),('paev','pjv-stand')],'redes':[('sys','pjv-sys1'),('r404',None)],'video':[('sys','pjv-sys3')],'apps':[('lia','pjv-lia')],'integraciones':[('lia','pjv-lia')],'tienda':[('paweb','pjv-bike')]}
+REL={k:v['rel'] for k,v in SES.items()}
+def prueba(l,k):
+    if k in('asistentes','voz'):
+        return (f'<section class="s m" data-z="prueba"><div class="w demo2"><div data-ap><h2>{e(t_("demo-h",l))}</h2><p class="g1">{e(t_("demo-p",l))}</p><div class="acc">{b(u("demo",l),r("/demo-asistente-ia/",l))}</div></div>{visual("lia","pjv-lia",sizes="(max-width:900px) 92vw, 46vw")}</div></section>')
+    if k=='auditoria':
+        q='https://pagespeed.web.dev/analysis?form_factor=mobile&url='
+        return (f'<section class="s m" data-z="prueba"><div class="w vel"><div data-ap><h2>{e(t_("mide-h",l))}</h2><p>{e(t_("mide-p",l))}</p></div><div class="acc">{b(t_("mide-b",l),"https://pagespeed.web.dev/",ext=True)}{b(t_("mide-b2",l),q+"https%3A%2F%2Fluxera-digital.es%2F","g",ext=True)}</div></div></section>')
+    if k not in PRU: return ''
+    P=proy(l); o=''
+    for pj,v in PRU[k]:
+        x=P[pj]; pv=dict(x['v']).get(v,'')
+        o+=(f'<article class="pj" data-ap>{visual(pj,v,pv,alt=x["t"])}<div><p class="pj-c">{e(x["cat"])}</p><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p>{f"<p class=nota>{e(pv)}.</p>" if pv else ""}<div class="acc">{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+pj)}</div></div></article>')
+    return f'<section class="s m" data-z="prueba"><div class="w">{cab(t_("pru",l))}<div class="pjs">{o}</div></div></section>'
+def sectores(l,k):
+    o=''.join(f'<li class="dl"><h3><a href="{rc(c,l)}">{e(nc(c,l))}</a></h3><p>{e(SS[k][c][ix(l)])}</p></li>' for c in SECT)
+    return f'<section class="s n" data-z="sectores"><div class="w">{cab(t_("sect",l))}<ul class="dls d2" data-ap>{o}</ul></div></section>'
+def haz(l,k): return f'<aside class="haz vd" data-ap><b>{e(HOY_T[ix(l)])}</b><p>{e(HAZ[k][ix(l)])}</p></aside>'
+def relac(l,ks):
+    c=''.join(f'<a class="tc vd" data-3d="6" href="{rs(k,l)}"><div class="tc-i">{obj(k)}</div><div class="tc-t"><h3>{e(ns(k,l))}</h3><p>{e(SERV[k][2][ix(l)])}</p><span class="en"><span>{u("ver",l)}</span>{F}</span></div></a>' for k in ks)
+    return f'<section class="s luz" data-z="relacionados"><div class="w">{cab(u("relac",l))}<div class="tcs desl" data-ap>{c}</div></div></section>'
+def pasos(l,ps): return '<ol class="fas" data-ap>'+''.join(f'<li class="fa"><h3>{e(a)}</h3>{f"<p>{e(c)}</p>" if c else ""}</li>' for a,c in ps)+'</ol>'
+def textos(k,l):
+    if l=='es': return SES[k]
+    if l=='en': return {**SEN[k],'rel':REL[k]}
+    t,d,h,lead,ph=O[k][l]; B=H[rs(k,l)]['b']; c=[x for x in B if x['t']=='cols'][0]['c']; q=[x for x in B if x['t']=='faq'][0]['q']
+    inc=list(c[0].get('l') or [])
+    if k=='web': inc[1]={'de':'Die Sprachen Ihrer Kunden, jede Version eigens geschrieben','nl':'De talen van je klanten, elke versie apart geschreven','fr':'Les langues de vos clients, chaque version écrite pour elles'}[l]
+    return {'t':t,'d':d,'h':h,'l':lead,'ph':ph,'pp':[[x for x in B if x['t']=='int'][0]['p']],'inc':[(x,'') for x in inc],'ideal':c[1].get('l') or [],'pas':[(x,'') for x in (c[2].get('o') or c[2].get('l'))],'q':[tuple(x) for x in q[:2]],'rel':REL[k]}
+def servicio(k,l):
+    x=textos(k,l); url=rs(k,l); m=[(r('/',l),u('inicio',l)),(r('/servicios/',l),u('servicios',l)),(None,ns(k,l))]
+    he=cabeza(l,m,x['h'],e(x['l']),'',bdiag(l)+bwa(l,u('wa-hola',l)+ns(k,l)+'.'),cine=obj(k,'(max-width:899px) 100vw, 68vw',True))
+    pr=f'<section class="s m" data-z="problema"><div class="w prb"><h2 data-ap>{e(x["ph"])}</h2><div data-ap>{"".join(f"<p>{e(p)}</p>" for p in x["pp"])}{haz(l,k)}</div></div></section>'
+    if x['inc'][0][1]: ent='<ul class="ent" data-ap>'+''.join(f'<li class="vd"><h3>{e(a)}</h3><p>{e(c)}</p></li>' for a,c in x['inc'])+'</ul>'
+    else: ent=f'<div class="col2" data-ap><div class="vd">{lis([e(a) for a,_ in x["inc"]])}</div><div class="vd"><h3>{e(t_("ideal",l))}</h3>{lis([e(a) for a in x["ideal"]])}</div></div>'
+    inc=f'<section class="s luz" data-z="recibes"><div class="w">{cab(t_("inc",l))}{ent}<h2 class="sub" data-ap>{e(t_("pas",l))}</h2>{pasos(l,x["pas"])}</div></section>'
+    ex=''
+    if 'sab' in x:
+        fu=f'<p class="nota fue">{e(t_("fu",l))}: '+' · '.join(f'<a href="{e(h)}" target="_blank" rel="noopener">{e(a)}</a>' for a,h in x['fu'])+'</p>' if x.get('fu') else ''
+        ex=(f'<section class="s m m2" data-z="saber"><div class="w">{cab(x["sh"])}<div class="sab">'+''.join(f'<article data-ap><h3>{e(a)}</h3><p>{e(c)}</p></article>' for a,c in x['sab'])+f'</div>{fu}</div></section>'
+            f'<section class="s n" data-z="precio"><div class="w col3" data-ap>'+''.join(f'<div class="vd"><h2>{e(t_(a,l))}</h2>{lis([e(y) for y in x[a]],c)}{f"<p class=nota>{e(t_(chr(112)+chr(114)+chr(101)+chr(45)+chr(110),l))}</p>" if a=="pre" else ""}</div>' for a,c in(('pre',''),('pid',''),('no','no')))+'</div></section>')
+    q=[(a,e(c)) for a,c in x['q']]
+    c=he+pr+sectores(l,k)+inc+prueba(l,k)+ex+faq(l,q)+relac(l,x['rel'])+cierre(l)
+    sv={'@type':'Service','@id':DOM+url+'#service','name':ns(k,l),'serviceType':ns(k,l),'description':x['d'],'url':DOM+url,'provider':{'@id':DOM+'/#org'},'areaServed':[{'@type':'City','name':n} for _,n in ZONAS]+[{'@type':'AdministrativeArea','name':'Costa del Sol'}],'audience':{'@type':'BusinessAudience','audienceType':', '.join(nc(s,l) for s in SECT)}}
+    return pagina('/servicios/'+SERV[k][0]+'/',l,x['t'],x['d'],c,ld=grafo(url,l,x['t'],x['d'],m,[sv,ld_faq(x['q'])]))
+def indice(l):
+    from portada import familias
+    m=[(r('/',l),u('inicio',l)),(None,u('servicios',l))]; t,d=t_('i-t',l),t_('i-d',l); url=r('/servicios/',l)
+    he=cabeza(l,m,t_('i-h',l),e(t_('i-l',l)),'',bdiag(l)+bwa(l,u('wa-diag',l)),cine=obj('integraciones','(max-width:899px) 100vw, 68vw',True))
+    q=f'<section class="s m" data-z="duda"><div class="w vel"><div data-ap><h2>{e(t_("i-q",l))}</h2><p>{e(t_("i-qp",l))}</p></div><div class="acc">{bdiag(l)}<button type="button" class="b g" data-ori>{u("ori",l)}</button></div></div></section>'
+    li={'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':n+1,'url':DOM+rs(k,l),'name':ns(k,l)} for n,k in enumerate(k for f in FAM for k in f[2])]}
+    return pagina('/servicios/',l,t,d,he+familias(l,'','')+q+cierre(l),ld=grafo(url,l,t,d,m,[li],tipo='CollectionPage'))
