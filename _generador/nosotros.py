@@ -1,4 +1,6 @@
 """Sobre LuXera y Proyectos."""
+from media_txt import M as MT
+NL={'es':'Español','en':'English','de':'Deutsch','nl':'Nederlands','fr':'Français'}
 from base import *
 from bs4 import BeautifulSoup as BS
 from nosotros_txt import NT,AREAS
@@ -25,7 +27,8 @@ def sobre(l):
         rs_+=f'<li class="vd rol">{esfp(k)}<h3>{e(n)}</h3><ul class="chs">{ch}</ul></li>'
     cr=W.find(class_='who-cred'); ci=[tx(z) for z in cr.find_all('li')]; mv=W.find(class_='who-media'); al=[i['alt'].replace("'",'’') for i in mv.find_all('img')]; cap=tx(mv.find('figcaption')); av=mv.video['aria-label']
     ga=[f'<li><img src="/assets/autoridad/{k}-w600.webp" srcset="/assets/autoridad/{k}-w600.webp 600w,/assets/autoridad/{k}.webp {w}w" sizes="(max-width:899px) 62vw, 21vw" width="{w}" height="{h}" alt="{e(a)}" loading="lazy" decoding="async"></li>' for (k,w,h),a in zip(MIA,al)]
-    vi=f'<li class="gal-v"><video controls playsinline preload="none" poster="/assets/autoridad/video-poster.webp" width="478" height="850" aria-label="{e(av)}"><source src="/assets/autoridad/masterclass-miami.mp4" type="video/mp4"></video></li>'
+    pis=''.join(f'<track kind="{"captions" if z=="es" else "subtitles"}" srclang="{z}" label="{NL[z]}" src="/assets/videos/subs/miami-{z}.vtt"{" default" if z==l!="es" else ""}>' for z in dict.fromkeys((l,'es')))
+    vi=f'<li class="gal-v"><video controls playsinline preload="none" poster="/assets/autoridad/video-poster.webp" width="478" height="850" aria-label="{e(av)}"><source src="/assets/autoridad/masterclass-miami.mp4" type="video/mp4">{pis}</video><p>{e(MT["v-mi"][ix(l)])}</p></li>'
     S=B[3]; no=[tx(z) for z in S.find(class_='no').find_all('li')]; ye=[tx(z) for z in S.find(class_='yes').find_all('li')]
     ar=W.find(class_='sp-tr').find_all(class_='sp-g'); q=[(a,e(z)) for a,z in n_('so-q',l)]
     ac=''.join(f'<details class="fq"><summary>{e(AREAS[l][i] if l in AREAS else tx(g.h4))}</summary><div>{lis([e(tx(z).rstrip(".")) for z in g.find_all("li")])}</div></details>' for i,g in enumerate(ar))

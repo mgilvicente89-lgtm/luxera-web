@@ -2,7 +2,7 @@
 """Genera la web. Uso: python3 construir.py [ruta ES, o principio de ruta acabado en *]"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from base import *
-import portada,analizar,contacto,orientador,servicios,sectores,zonas,paginas as pg,nosotros as no,herr
+import portada,analizar,contacto,orientador,servicios,sectores,zonas,paginas as pg,nosotros as no,herr,media
 f=sys.argv[1] if len(sys.argv)>1 else ''
 n=0
 def pon(es,l,fn):
@@ -33,5 +33,8 @@ for l in IDI:
     pon('/herramientas/',l,herr.indice)
     for k in herr.ORD: pon(herr.HERR[k][0],l,lambda l,k=k:herr.herramienta(k,l))
     for s in pg.EX: pon(f'/servicios/{s}/',l,lambda l,s=s:pg.extra(s,l))
+    pon('/videos/',l,media.videos)
+    pon('/demo-asistente-ia/',l,media.demo)
+    pon('/guia-gratis/',l,media.guia)
     orientador.datos(l)
 print(n,'páginas')

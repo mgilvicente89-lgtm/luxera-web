@@ -1,0 +1,542 @@
+{
+"01": {
+"t": {
+"es": "Mide lo que de verdad funciona",
+"en": "Measure what actually works",
+"de": "Messen, was wirklich wirkt",
+"nl": "Meet wat echt werkt",
+"fr": "Mesurez ce qui fonctionne vraiment"
+},
+"p": {
+"es": "Deja de publicar por publicar: qué datos mirar para saber qué atrae clientes y dónde rinde tu inversión.",
+"en": "Stop posting for the sake of it: the data that shows what attracts clients and where your budget pays off.",
+"de": "Nicht einfach posten: welche Daten zeigen, was Kunden bringt und wo sich Ihr Budget lohnt.",
+"nl": "Stop met posten om het posten: welke data laten zien wat klanten oplevert en waar je budget rendeert.",
+"fr": "Arrêtez de publier pour publier : les données qui montrent ce qui attire des clients et où votre budget rapporte."
+},
+"l": "en",
+"s": 10
+},
+"02": {
+"t": {
+"es": "Todo tu negocio conectado",
+"en": "Your whole business, connected",
+"de": "Ihr ganzes Unternehmen vernetzt",
+"nl": "Je hele bedrijf verbonden",
+"fr": "Toute votre entreprise connectée"
+},
+"p": {
+"es": "Une web, CRM, agenda y ventas en un solo sistema y automatiza el trabajo repetitivo.",
+"en": "Bring website, CRM, calendar and sales into one system and automate repetitive work.",
+"de": "Website, CRM, Kalender und Vertrieb in einem System verbinden und Routinearbeit automatisieren.",
+"nl": "Website, CRM, agenda en verkoop in één systeem en repetitief werk automatiseren.",
+"fr": "Site, CRM, agenda et ventes dans un seul système, avec le travail répétitif automatisé."
+},
+"l": "en",
+"s": 15
+},
+"03": {
+"t": {
+"es": "El lujo está en los detalles",
+"en": "Luxury is in the details",
+"de": "Luxus steckt im Detail",
+"nl": "Luxe zit in de details",
+"fr": "Le luxe est dans les détails"
+},
+"p": {
+"es": "Por qué una marca premium se nota en cada interacción, no solo en el logotipo.",
+"en": "Why a premium brand shows in every interaction, not just in the logo.",
+"de": "Warum sich eine Premium-Marke in jeder Interaktion zeigt, nicht nur im Logo.",
+"nl": "Waarom een premium merk in elk contactmoment zichtbaar is, niet alleen in het logo.",
+"fr": "Pourquoi une marque premium se voit dans chaque interaction, pas seulement dans le logo."
+},
+"l": "en",
+"s": 13
+},
+"04": {
+"t": {
+"es": "Tu web habla antes que tú",
+"en": "Your website speaks before you do",
+"de": "Ihre Website spricht zuerst",
+"nl": "Je website spreekt eerst",
+"fr": "Votre site parle avant vous"
+},
+"p": {
+"es": "La primera impresión es tu web: cómo diseñarla para generar confianza y convertir visitas en clientes.",
+"en": "Your website is the first impression: how to design it to build trust and turn visitors into clients.",
+"de": "Ihre Website ist der erste Eindruck: so gestalten Sie sie für Vertrauen und neue Kunden.",
+"nl": "Je website is de eerste indruk: zo ontwerp je hem voor vertrouwen en nieuwe klanten.",
+"fr": "Votre site est la première impression : comment le concevoir pour inspirer confiance et convertir."
+},
+"l": "en",
+"s": 13
+},
+"05": {
+"t": {
+"es": "Tu negocio, abierto 24/7",
+"en": "Your business, open 24/7",
+"de": "Ihr Unternehmen, rund um die Uhr",
+"nl": "Je bedrijf, 24/7 open",
+"fr": "Votre entreprise ouverte 24 h/24"
+},
+"p": {
+"es": "Un agente de IA responde y agenda citas fuera de horario mientras tú te centras en lo importante.",
+"en": "An AI agent answers and books appointments after hours while you focus on what matters.",
+"de": "Ein KI-Agent antwortet und bucht Termine auch nach Feierabend.",
+"nl": "Een AI-agent antwoordt en plant afspraken buiten kantooruren.",
+"fr": "Un agent IA répond et prend des rendez-vous en dehors des horaires."
+},
+"l": "en",
+"s": 12
+},
+"06": {
+"t": {
+"es": "De foto normal a campaña con IA",
+"en": "From plain photo to AI campaign",
+"de": "Vom einfachen Foto zur KI-Kampagne",
+"nl": "Van gewone foto naar AI-campagne",
+"fr": "D’une photo simple à une campagne IA"
+},
+"p": {
+"es": "Cómo convertir una foto sencilla de producto en una imagen de campaña publicitaria con IA.",
+"en": "How to turn a simple product photo into an advertising campaign image with AI.",
+"de": "Wie aus einem einfachen Produktfoto mit KI ein Kampagnenbild wird.",
+"nl": "Hoe je met AI van een simpele productfoto een campagnebeeld maakt.",
+"fr": "Comment transformer une simple photo produit en visuel de campagne avec l’IA."
+},
+"l": "es",
+"s": 9
+},
+"07": {
+"t": {
+"es": "ChatGPT: 4 claves para mejores respuestas",
+"en": "ChatGPT: 4 keys to better answers",
+"de": "ChatGPT: 4 Schlüssel für bessere Antworten",
+"nl": "ChatGPT: 4 sleutels voor betere antwoorden",
+"fr": "ChatGPT : 4 clés pour de meilleures réponses"
+},
+"p": {
+"es": "Contexto, objetivo, público y formato: la estructura de prompt para sacar el máximo a ChatGPT.",
+"en": "Context, goal, audience and format: the prompt structure to get the most out of ChatGPT.",
+"de": "Kontext, Ziel, Zielgruppe und Format: die Prompt-Struktur für bessere Ergebnisse.",
+"nl": "Context, doel, publiek en formaat: de promptstructuur voor betere resultaten.",
+"fr": "Contexte, objectif, public et format : la structure de prompt qui fait la différence."
+},
+"l": "es",
+"s": 12
+},
+"08": {
+"t": {
+"es": "Premium no es decoración",
+"en": "Premium is not decoration",
+"de": "Premium ist keine Dekoration",
+"nl": "Premium is geen decoratie",
+"fr": "Premium n’est pas décoration"
+},
+"p": {
+"es": "La percepción de marca de lujo no está en poner dorado, sino en cómo comunicas, te presentas y te perciben.",
+"en": "A luxury brand is not about adding gold, but about how you communicate, present yourself and are perceived.",
+"de": "Eine Luxusmarke entsteht nicht durch Gold, sondern durch Kommunikation, Auftritt und Wahrnehmung.",
+"nl": "Een luxemerk draait niet om goud, maar om hoe je communiceert, je presenteert en wordt gezien.",
+"fr": "Une marque de luxe ne tient pas à la dorure mais à votre communication, présentation et perception."
+},
+"l": "es",
+"s": 27
+},
+"09": {
+"t": {
+"es": "Inmobiliaria: más que fotografías",
+"en": "Real estate: more than photos",
+"de": "Immobilien: mehr als Fotos",
+"nl": "Vastgoed: meer dan foto’s",
+"fr": "Immobilier : plus que des photos"
+},
+"p": {
+"es": "Una propiedad extraordinaria merece una web y un contenido visual a su altura para atraer compradores internacionales.",
+"en": "An extraordinary property deserves a website and visuals to match, to attract international buyers.",
+"de": "Eine besondere Immobilie verdient Website und Bilder auf ihrem Niveau, für internationale Käufer.",
+"nl": "Een bijzondere woning verdient een website en beelden op niveau, voor internationale kopers.",
+"fr": "Une propriété d’exception mérite un site et des visuels à sa hauteur pour séduire les acheteurs internationaux."
+},
+"l": "es",
+"s": 19
+},
+"10": {
+"t": {
+"es": "Una marca con alma",
+"en": "A brand with soul",
+"de": "Eine Marke mit Seele",
+"nl": "Een merk met ziel",
+"fr": "Une marque qui a une âme"
+},
+"p": {
+"es": "Texturas, calma y detalle: cómo construimos una identidad de marca que se siente, no solo se ve.",
+"en": "Texture, calm and detail: how we build a brand identity that is felt, not just seen.",
+"de": "Texturen, Ruhe und Details: so entsteht eine Markenidentität, die man spürt.",
+"nl": "Textuur, rust en detail: zo bouwen we een merkidentiteit die je voelt.",
+"fr": "Textures, calme et détail : une identité de marque que l’on ressent."
+},
+"l": "en",
+"s": 47
+},
+"11": {
+"t": {
+"es": "Visibilidad en las respuestas de IA",
+"en": "Visibility in AI answers",
+"de": "Sichtbar in KI-Antworten",
+"nl": "Zichtbaar in AI-antwoorden",
+"fr": "Visible dans les réponses de l’IA"
+},
+"p": {
+"es": "La gente ya pregunta a ChatGPT y Google IA: cómo hacer que tu marca aparezca en esas respuestas.",
+"en": "People now ask ChatGPT and Google AI: how to make your brand show up in those answers.",
+"de": "Menschen fragen jetzt ChatGPT und Google-KI: so erscheint Ihre Marke in den Antworten.",
+"nl": "Mensen vragen nu ChatGPT en Google AI: zo verschijnt je merk in die antwoorden.",
+"fr": "On demande désormais à ChatGPT et à l’IA de Google : comment y faire apparaître votre marque."
+},
+"l": "en",
+"s": 13
+},
+"12": {
+"t": {
+"es": "Una web bonita no basta",
+"en": "A beautiful website is not enough",
+"de": "Schön allein reicht nicht",
+"nl": "Mooi alleen is niet genoeg",
+"fr": "Un beau site ne suffit pas"
+},
+"p": {
+"es": "Tu web debe convertir visitas en clientes: diseño con propósito y estrategia para crecer.",
+"en": "Your website should turn visitors into clients: design with purpose, grow with strategy.",
+"de": "Ihre Website soll Besucher zu Kunden machen: Design mit Ziel, Wachstum mit Strategie.",
+"nl": "Je website moet bezoekers klant maken: design met doel, groei met strategie.",
+"fr": "Votre site doit convertir : un design qui a un but et une stratégie pour grandir."
+},
+"l": "en",
+"s": 13
+},
+"13": {
+"t": {
+"es": "Tu negocio, más inteligente",
+"en": "A smarter business",
+"de": "Ein smarteres Unternehmen",
+"nl": "Een slimmer bedrijf",
+"fr": "Une entreprise plus intelligente"
+},
+"p": {
+"es": "Cómo la IA responde al instante, agenda citas, registra clientes en el CRM y sincroniza procesos.",
+"en": "How AI replies instantly, books appointments, logs clients in your CRM and syncs processes.",
+"de": "Wie KI sofort antwortet, Termine bucht, Kunden im CRM erfasst und Abläufe synchronisiert.",
+"nl": "Hoe AI direct antwoordt, afspraken plant, klanten in het CRM zet en processen synchroniseert.",
+"fr": "Comment l’IA répond, prend rendez-vous, enregistre les clients dans le CRM et synchronise les processus."
+},
+"l": "es",
+"s": 12
+},
+"14": {
+"t": {
+"es": "Llegar a clientes internacionales",
+"en": "Reaching international clients",
+"de": "Internationale Kunden erreichen",
+"nl": "Internationale klanten bereiken",
+"fr": "Toucher des clients internationaux"
+},
+"p": {
+"es": "Traducir no basta: hay que comunicar, posicionarse y generar confianza en cada mercado.",
+"en": "Translating is not enough: you need to communicate, position and build trust in each market.",
+"de": "Übersetzen reicht nicht: Kommunikation, Positionierung und Vertrauen in jedem Markt.",
+"nl": "Vertalen is niet genoeg: communiceren, positioneren en vertrouwen opbouwen per markt.",
+"fr": "Traduire ne suffit pas : il faut communiquer, se positionner et inspirer confiance sur chaque marché."
+},
+"l": "es",
+"s": 13
+},
+"15": {
+"t": {
+"es": "La fuga silenciosa",
+"en": "The silent leak",
+"de": "Das stille Leck",
+"nl": "Het stille lek",
+"fr": "La fuite silencieuse"
+},
+"p": {
+"es": "Una web confusa o lenta te hace perder clientes sin que te des cuenta. Cada interacción cuenta.",
+"en": "A confusing or slow website loses clients without you noticing. Every interaction matters.",
+"de": "Eine unklare oder langsame Website kostet unbemerkt Kunden. Jede Interaktion zählt.",
+"nl": "Een onduidelijke of trage website kost ongemerkt klanten. Elk contact telt.",
+"fr": "Un site confus ou lent fait perdre des clients sans que vous le voyiez. Chaque interaction compte."
+},
+"l": "en",
+"s": 13
+},
+"16": {
+"t": {
+"es": "Tu negocio no es una plantilla",
+"en": "Your business is not a template",
+"de": "Ihr Unternehmen ist keine Vorlage",
+"nl": "Je bedrijf is geen template",
+"fr": "Votre entreprise n’est pas un modèle"
+},
+"p": {
+"es": "Soluciones digitales inteligentes diseñadas alrededor de tus objetivos, no plantillas genéricas.",
+"en": "Smart digital solutions designed around your goals, not generic templates.",
+"de": "Digitale Lösungen rund um Ihre Ziele statt Standardvorlagen.",
+"nl": "Slimme digitale oplossingen rond jouw doelen, geen standaardtemplates.",
+"fr": "Des solutions digitales pensées autour de vos objectifs, pas des modèles génériques."
+},
+"l": "en",
+"s": 13
+},
+"17": {
+"t": {
+"es": "Estar online no es suficiente",
+"en": "Being online is not enough",
+"de": "Online sein reicht nicht",
+"nl": "Online zijn is niet genoeg",
+"fr": "Être en ligne ne suffit pas"
+},
+"p": {
+"es": "Tu marca necesita una identidad distintiva para que la recuerden y sea imposible de ignorar.",
+"en": "Your brand needs a distinctive identity to be remembered and impossible to ignore.",
+"de": "Ihre Marke braucht eine unverwechselbare Identität, um in Erinnerung zu bleiben.",
+"nl": "Je merk heeft een eigen identiteit nodig om onthouden te worden.",
+"fr": "Votre marque a besoin d’une identité distinctive pour qu’on s’en souvienne."
+},
+"l": "en",
+"s": 7
+},
+"19": {
+"t": {
+"es": "Tecnología que se adapta a ti",
+"en": "Technology that adapts to you",
+"de": "Technik, die sich anpasst",
+"nl": "Technologie die zich aanpast",
+"fr": "Une technologie qui s’adapte"
+},
+"p": {
+"es": "Tu negocio no es genérico, tu tecnología tampoco debería serlo.",
+"en": "Your business is not generic, and your technology should not be either.",
+"de": "Ihr Unternehmen ist nicht generisch, Ihre Technik sollte es auch nicht sein.",
+"nl": "Je bedrijf is niet standaard, je technologie hoort dat ook niet te zijn.",
+"fr": "Votre entreprise n’est pas générique, votre technologie non plus."
+},
+"l": "en",
+"s": 10
+},
+"20": {
+"t": {
+"es": "Leads no es igual a clientes",
+"en": "Leads are not clients",
+"de": "Leads sind keine Kunden",
+"nl": "Leads zijn geen klanten",
+"fr": "Un lead n’est pas un client"
+},
+"p": {
+"es": "Seguimientos inteligentes y sistemas conectados para convertir contactos en clientes.",
+"en": "Smart follow-ups and connected systems to turn enquiries into clients.",
+"de": "Intelligentes Nachfassen und vernetzte Systeme machen Anfragen zu Kunden.",
+"nl": "Slimme opvolging en verbonden systemen maken van aanvragen klanten.",
+"fr": "Relances intelligentes et systèmes connectés pour convertir les demandes en clients."
+},
+"l": "en",
+"s": 13
+},
+"21": {
+"t": {
+"es": "Formación en Miami",
+"en": "Training in Miami",
+"de": "Weiterbildung in Miami",
+"nl": "Opleiding in Miami",
+"fr": "Formation à Miami"
+},
+"p": {
+"es": "Crecer rodeándote de los mejores: nuevas perspectivas y metas más grandes.",
+"en": "Growing by surrounding yourself with the best: new perspectives, bigger goals.",
+"de": "Wachsen mit den Besten: neue Perspektiven und größere Ziele.",
+"nl": "Groeien tussen de besten: nieuwe perspectieven en grotere doelen.",
+"fr": "Grandir entouré des meilleurs : nouvelles perspectives, objectifs plus grands."
+},
+"l": "en",
+"s": 10
+},
+"22": {
+"t": {
+"es": "Estás usando mal la IA",
+"en": "You are using AI wrong",
+"de": "Sie nutzen KI falsch",
+"nl": "Je gebruikt AI verkeerd",
+"fr": "Vous utilisez mal l’IA"
+},
+"p": {
+"es": "Rol, contexto, tarea y formato: la plantilla de prompt para que la IA trabaje de verdad para ti.",
+"en": "Role, context, task and format: the prompt template that makes AI really work for you.",
+"de": "Rolle, Kontext, Aufgabe und Format: die Prompt-Vorlage für echte Ergebnisse.",
+"nl": "Rol, context, taak en formaat: het promptsjabloon dat AI echt laat werken.",
+"fr": "Rôle, contexte, tâche et format : le modèle de prompt qui fait vraiment travailler l’IA."
+},
+"l": "en",
+"s": 13
+},
+"23": {
+"t": {
+"es": "¿Tu Instagram no te trae clientes?",
+"en": "Is Instagram not bringing clients?",
+"de": "Bringt Instagram keine Kunden?",
+"nl": "Levert Instagram geen klanten op?",
+"fr": "Instagram ne vous amène pas de clients ?"
+},
+"p": {
+"es": "Sube una captura a ChatGPT y pídele que analice tu bio, tu contenido y tu capacidad de conversión.",
+"en": "Upload a screenshot to ChatGPT and ask it to review your bio, content and conversion.",
+"de": "Screenshot in ChatGPT hochladen und Bio, Inhalte und Conversion prüfen lassen.",
+"nl": "Upload een screenshot in ChatGPT en laat je bio, content en conversie analyseren.",
+"fr": "Envoyez une capture à ChatGPT pour analyser votre bio, votre contenu et votre conversion."
+},
+"l": "es",
+"s": 8
+},
+"24": {
+"t": {
+"es": "Atrae a los clientes adecuados",
+"en": "Attract the right clients",
+"de": "Die richtigen Kunden gewinnen",
+"nl": "Trek de juiste klanten aan",
+"fr": "Attirer les bons clients"
+},
+"p": {
+"es": "No todos los clientes son tu cliente: posicionamiento de alto valor para atraer a quien sí invierte.",
+"en": "Not every client is your client: high-value positioning to attract those willing to invest.",
+"de": "Nicht jeder Kunde passt: Premium-Positionierung für Kunden, die investieren.",
+"nl": "Niet elke klant is jouw klant: positionering die klanten trekt die willen investeren.",
+"fr": "Tous les clients ne sont pas les vôtres : un positionnement haut de gamme pour ceux qui investissent."
+},
+"l": "en",
+"s": 10
+},
+"25": {
+"t": {
+"es": "Organiza tu cabeza con ChatGPT",
+"en": "Organise your mind with ChatGPT",
+"de": "Gedanken ordnen mit ChatGPT",
+"nl": "Orden je hoofd met ChatGPT",
+"fr": "Organisez vos idées avec ChatGPT"
+},
+"p": {
+"es": "Cuéntale todo por nota de voz y pídele que lo convierta en tareas, prioridades y un plan.",
+"en": "Tell it everything in a voice note and ask it to turn it into tasks, priorities and a plan.",
+"de": "Per Sprachnachricht alles erzählen und daraus Aufgaben, Prioritäten und einen Plan machen.",
+"nl": "Vertel alles in een spraakbericht en laat er taken, prioriteiten en een plan van maken.",
+"fr": "Dictez tout en note vocale et demandez-lui des tâches, des priorités et un plan."
+},
+"l": "es",
+"s": 9
+},
+"26": {
+"t": {
+"es": "Una foto, una campaña entera",
+"en": "One photo, a whole campaign",
+"de": "Ein Foto, eine ganze Kampagne",
+"nl": "Eén foto, een hele campagne",
+"fr": "Une photo, toute une campagne"
+},
+"p": {
+"es": "Cómo una simple foto de producto se convierte en una campaña editorial de lujo con IA.",
+"en": "How a simple product photo becomes a luxury editorial campaign with AI.",
+"de": "Wie aus einem einfachen Produktfoto mit KI eine Luxus-Kampagne wird.",
+"nl": "Hoe één productfoto met AI een luxe editorial campagne wordt.",
+"fr": "Comment une simple photo produit devient une campagne éditoriale de luxe grâce à l’IA."
+},
+"l": "en",
+"s": 8
+},
+"27": {
+"t": {
+"es": "La IA debe trabajar para ti",
+"en": "AI should work for you",
+"de": "KI soll für Sie arbeiten",
+"nl": "AI moet voor jou werken",
+"fr": "L’IA doit travailler pour vous"
+},
+"p": {
+"es": "Procesos automatizados y mejores experiencias de cliente para dejar atrás el trabajo manual.",
+"en": "Automated processes and better client experiences, leaving manual work behind.",
+"de": "Automatisierte Abläufe und bessere Kundenerlebnisse statt Handarbeit.",
+"nl": "Geautomatiseerde processen en betere klantervaringen in plaats van handwerk.",
+"fr": "Processus automatisés et meilleure expérience client, sans tâches manuelles."
+},
+"l": "en",
+"s": 17
+},
+"28": {
+"t": {
+"es": "Si no te encuentran, no te eligen",
+"en": "If they cannot find you, they cannot choose you",
+"de": "Wer Sie nicht findet, wählt Sie nicht",
+"nl": "Niet gevonden, niet gekozen",
+"fr": "Introuvable, donc pas choisi"
+},
+"p": {
+"es": "Visibilidad local en Marbella: aparecer cuando los clientes buscan servicios premium cerca.",
+"en": "Local visibility in Marbella: showing up when clients search for premium services nearby.",
+"de": "Lokale Sichtbarkeit in Marbella, wenn Kunden Premium-Dienste in der Nähe suchen.",
+"nl": "Lokale zichtbaarheid in Marbella wanneer klanten premium diensten in de buurt zoeken.",
+"fr": "Visibilité locale à Marbella quand les clients cherchent des services premium."
+},
+"l": "en",
+"s": 13
+},
+"29": {
+"t": {
+"es": "Visibilidad no es crecimiento",
+"en": "Visibility is not growth",
+"de": "Sichtbarkeit ist kein Wachstum",
+"nl": "Zichtbaarheid is geen groei",
+"fr": "Visibilité n’est pas croissance"
+},
+"p": {
+"es": "Miles de visitas no sirven si no se convierten en contactos cualificados, citas y clientes fieles.",
+"en": "Thousands of views mean little unless they become qualified leads, bookings and loyal clients.",
+"de": "Tausende Aufrufe zählen nur, wenn daraus Anfragen, Termine und Stammkunden werden.",
+"nl": "Duizenden views tellen pas als ze leads, afspraken en vaste klanten opleveren.",
+"fr": "Des milliers de vues ne servent à rien sans demandes qualifiées, rendez-vous et clients fidèles."
+},
+"l": "en",
+"s": 13
+},
+"30": {
+"t": {
+"es": "Automatiza el proceso, no la relación",
+"en": "Automate the process, not the relationship",
+"de": "Prozesse automatisieren, nicht Beziehungen",
+"nl": "Automatiseer het proces, niet de relatie",
+"fr": "Automatiser le processus, pas la relation"
+},
+"p": {
+"es": "Deja que la tecnología haga lo repetitivo y céntrate en relaciones cercanas con tus clientes.",
+"en": "Let technology handle the repetitive work and focus on meaningful client relationships.",
+"de": "Technik übernimmt Routine, Sie pflegen echte Kundenbeziehungen.",
+"nl": "Laat technologie het herhaalwerk doen en focus op echte klantrelaties.",
+"fr": "La technologie gère le répétitif, vous vous concentrez sur la relation client."
+},
+"l": "en",
+"s": 10
+},
+"31": {
+"t": {
+"es": "Tu mercado es más grande que tu idioma",
+"en": "Your market is bigger than your language",
+"de": "Ihr Markt ist größer als Ihre Sprache",
+"nl": "Je markt is groter dan je taal",
+"fr": "Votre marché dépasse votre langue"
+},
+"p": {
+"es": "Atiende a cada cliente en su idioma y ofrece una experiencia fluida, vengan de donde vengan.",
+"en": "Serve every client in their language and give a seamless experience, wherever they come from.",
+"de": "Jeden Kunden in seiner Sprache betreuen, egal woher er kommt.",
+"nl": "Help elke klant in zijn eigen taal, waar hij ook vandaan komt.",
+"fr": "Servez chaque client dans sa langue, d’où qu’il vienne."
+},
+"l": "en",
+"s": 11
+}
+}
