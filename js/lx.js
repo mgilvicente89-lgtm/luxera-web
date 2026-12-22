@@ -13,10 +13,11 @@ function script(src,cb){var s=D.createElement('script');s.src=src;s.async=true;i
 /* ---------- textos de la interfaz ---------- */
 var T={
  es:{ck:'Usamos cookies de analítica y marketing para mejorar la web y medir nuestros anuncios. Solo se activan si las aceptas.',si:'Aceptar',no:'Rechazar',pol:'Política de cookies',mal:'Revisa los campos marcados: falta algún dato o la casilla de privacidad.',ok:'Recibido. Te responderemos lo antes posible.',ko:'No se ha podido enviar. Escríbenos por WhatsApp o a info@luxera-digital.es y lo vemos.',abre:'Se ha abierto tu aplicación con el mensaje preparado. Solo queda pulsar enviar.',cop:'Copiado'},
- en:{ck:'We use analytics and marketing cookies to improve this website and measure our ads. They are only switched on if you accept them.',si:'Accept',no:'Reject',pol:'Cookie policy (Spanish)',mal:'Please check the form: a detail or the privacy box is missing.',ok:'Received. We will reply as soon as we can.',ko:'It could not be sent. Message us on WhatsApp or at info@luxera-digital.es and we will sort it out.',abre:'Your app has opened with the message ready. All you have to do is press send.',cop:'Copied'},
- de:{ck:'Wir verwenden Analyse- und Marketing-Cookies, um die Website zu verbessern und unsere Anzeigen zu messen. Sie werden nur mit Ihrer Zustimmung aktiviert.',si:'Akzeptieren',no:'Ablehnen',pol:'Cookie-Richtlinie (Spanisch)',mal:'Bitte prüfen Sie das Formular: Es fehlt eine Angabe oder die Datenschutz-Einwilligung.',ok:'Erhalten. Wir antworten so schnell wie möglich.',ko:'Das Senden hat nicht geklappt. Schreiben Sie uns per WhatsApp oder an info@luxera-digital.es.',abre:'Ihre App wurde mit der vorbereiteten Nachricht geöffnet. Sie müssen nur noch auf Senden tippen.',cop:'Kopiert'},
- nl:{ck:'We gebruiken analytische en marketingcookies om de website te verbeteren en onze advertenties te meten. Ze worden alleen ingeschakeld als je ze accepteert.',si:'Accepteren',no:'Weigeren',pol:'Cookiebeleid (Spaans)',mal:'Controleer het formulier: er ontbreekt een gegeven of het privacyvakje.',ok:'Ontvangen. We antwoorden zo snel mogelijk.',ko:'Verzenden is niet gelukt. Stuur ons een bericht via WhatsApp of naar info@luxera-digital.es.',abre:'Je app is geopend met het bericht klaar. Je hoeft alleen nog op verzenden te tikken.',cop:'Gekopieerd'},
- fr:{ck:'Nous utilisons des cookies d’analyse et de marketing pour améliorer le site et mesurer nos publicités. Ils ne s’activent que si vous les acceptez.',si:'Accepter',no:'Refuser',pol:'Politique de cookies (en espagnol)',mal:'Vérifiez le formulaire : il manque une information ou la case de confidentialité.',ok:'Bien reçu. Nous vous répondrons dès que possible.',ko:'L’envoi n’a pas abouti. Écrivez-nous sur WhatsApp ou à info@luxera-digital.es.',abre:'Votre application s’est ouverte avec le message prêt. Il ne reste plus qu’à envoyer.',cop:'Copié'}
+ en:{ck:'We use analytics and marketing cookies to improve this website and measure our ads. They are only switched on if you accept them.',si:'Accept',no:'Reject',pol:'Cookie policy',mal:'Please check the form: a detail or the privacy box is missing.',ok:'Received. We will reply as soon as we can.',ko:'It could not be sent. Message us on WhatsApp or at info@luxera-digital.es and we will sort it out.',abre:'Your app has opened with the message ready. All you have to do is press send.',cop:'Copied'},
+ de:{ck:'Wir verwenden Analyse- und Marketing-Cookies, um die Website zu verbessern und unsere Anzeigen zu messen. Sie werden nur mit Ihrer Zustimmung aktiviert.',si:'Akzeptieren',no:'Ablehnen',pol:'Cookie-Richtlinie',mal:'Bitte prüfen Sie das Formular: Es fehlt eine Angabe oder die Datenschutz-Einwilligung.',ok:'Erhalten. Wir antworten so schnell wie möglich.',ko:'Das Senden hat nicht geklappt. Schreiben Sie uns per WhatsApp oder an info@luxera-digital.es.',abre:'Ihre App wurde mit der vorbereiteten Nachricht geöffnet. Sie müssen nur noch auf Senden tippen.',cop:'Kopiert'},
+ nl:{ck:'We gebruiken analytische en marketingcookies om de website te verbeteren en onze advertenties te meten. Ze worden alleen ingeschakeld als je ze accepteert.',si:'Accepteren',no:'Weigeren',pol:'Cookiebeleid',mal:'Controleer het formulier: er ontbreekt een gegeven of het privacyvakje.',ok:'Ontvangen. We antwoorden zo snel mogelijk.',ko:'Verzenden is niet gelukt. Stuur ons een bericht via WhatsApp of naar info@luxera-digital.es.',abre:'Je app is geopend met het bericht klaar. Je hoeft alleen nog op verzenden te tikken.',cop:'Gekopieerd'},
+ fr:{ck:'Nous utilisons des cookies d’analyse et de marketing pour améliorer le site et mesurer nos publicités. Ils ne s’activent que si vous les acceptez.',si:'Accepter',no:'Refuser',pol:'Politique de cookies',mal:'Vérifiez le formulaire : il manque une information ou la case de confidentialité.',ok:'Bien reçu. Nous vous répondrons dès que possible.',ko:'L’envoi n’a pas abouti. Écrivez-nous sur WhatsApp ou à info@luxera-digital.es.',abre:'Votre application s’est ouverte avec le message prêt. Il ne reste plus qu’à envoyer.',cop:'Copié'},
+ ru:{ck:'Мы используем cookie для аналитики и рекламы, чтобы улучшать сайт и оценивать нашу рекламу. Они включаются только с вашего согласия.',si:'Принять',no:'Отклонить',pol:'Политика cookie (на испанском)',mal:'',ok:'',ko:'',abre:'',cop:'Скопировано'}
 }[L]||null;
 if(!T)T={ck:'We use analytics and marketing cookies. They are only switched on if you accept them.',si:'Accept',no:'Reject',pol:'Cookie policy',mal:'',ok:'',ko:'',abre:'',cop:''};
 
@@ -29,7 +30,7 @@ function track(n,p){p=p||{};try{
   if(n==='generate_lead'&&C.adsId&&C.adsLeadLabel&&W.gtag)gtag('event','conversion',{send_to:C.adsId+'/'+C.adsLeadLabel});
 }catch(e){}}
 W.luxeraTrack=track;
-var K='luxera-consent';
+var K='luxera-consent',DOS=63072e6;   // el permiso vale 24 meses; después se vuelve a preguntar
 function lee(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
 function guarda(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
 function mide(c){
@@ -39,18 +40,22 @@ function mide(c){
   if(c.a&&C.clarity){W.clarity=W.clarity||function(){(W.clarity.q=W.clarity.q||[]).push(arguments)};script('https://www.clarity.ms/tag/'+C.clarity)}
   if(c.m&&C.metaPixel&&!W.fbq){var n=W.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};W._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];script('https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.metaPixel);fbq('track','PageView')}
 }
-function aviso(){if($('.ck'))return;var d=D.createElement('div');d.className='ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
+/* quien retira el permiso: se borran las cookies de medición de esta web y la página se recarga sin ellas */
+function limpia(){var h=location.hostname.replace(/^www\./,'');D.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_(ga|gid|gat|gcl|clck|clsk|fbp|fbc)/.test(n))['','; domain='+h,'; domain=.'+h].forEach(function(x){D.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+x})})}
+function aviso(desde){if($('.ck'))return;var d=D.createElement('div');d.className='ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
   d.innerHTML='<p></p><div><button type="button" data-c="0"></button><button type="button" data-c="1"></button></div>';
-  var p=$('p',d),a=D.createElement('a');p.textContent=T.ck+' ';a.href='/cookies/';a.textContent=T.pol;p.appendChild(a);
+  var p=$('p',d),a=D.createElement('a');p.textContent=T.ck+' ';a.href='/cookies/'+(/^(en|de|nl|fr)$/.test(L)?'#'+L:'');a.textContent=T.pol;p.appendChild(a);
   $('[data-c="0"]',d).textContent=T.no;$('[data-c="1"]',d).textContent=T.si;
-  d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=+b.dataset.c,v={v:1,a:s,m:s};guarda(v);d.remove();H.classList.remove('con-ck');if(s)mide(v)});
-  D.body.appendChild(d);H.classList.add('con-ck')}
-var c0=lee();if(c0&&c0.v===1)cuandoLibre(function(){mide(c0)});else if(C.ga4||C.gtm||C.clarity||C.metaPixel)setTimeout(aviso,1200);
+  d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=+b.dataset.c,v={v:1,a:s,m:s,t:Date.now()},habia=W.gtag||W.clarity||W.fbq;guarda(v);d.remove();H.classList.remove('con-ck');D.dispatchEvent(new CustomEvent('lx:ck'));if(desde)desde.focus();
+    if(s){if(!habia)mide(v)}else{limpia();if(habia)location.reload()}});
+  D.body.appendChild(d);H.classList.add('con-ck');if(desde)$('button',d).focus()}
+var c0=lee();if(c0&&c0.v===1&&!c0.t){c0.t=Date.now();guarda(c0)}
+if(c0&&c0.v===1&&Date.now()-c0.t<DOS)cuandoLibre(function(){mide(c0)});else if(C.ga4||C.gtm||C.clarity||C.metaPixel)setTimeout(aviso,1200);
 
 /* ---------- clics que importan ---------- */
 D.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
-  if(a.hasAttribute('data-ck-open')){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}aviso();return}
+  if(a.hasAttribute('data-ck-open')){e.preventDefault();aviso(a);return}
   var h=a.getAttribute('href')||'',z=a.closest('[data-z]'),lugar=z?z.dataset.z:'';
   if(h.indexOf('wa.me')>-1)track('click_whatsapp',{lugar:lugar});
   else if(h.indexOf('tel:')===0)track('click_phone',{lugar:lugar});

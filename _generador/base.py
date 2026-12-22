@@ -95,10 +95,10 @@ def cinta(r):
     return (f'<div class="cine" aria-hidden="true" data-r="{a},{z}"><picture><source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="/assets/v3/cine/m-{n}.avif"><source type="image/avif" srcset="/assets/v3/cine/n-{n}.avif">'
             f'<img src="/assets/cine/f-{2*a+1:03d}.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async" style="object-position:{foco(a)*100:.0f}% 50%"></picture><canvas></canvas></div>')
 # ---------- cabecera ----------
-def idiomas(es,l,ru=False):
+def idiomas(es,l):
     a=ALT.get(es,{}) if es else {}
-    o=''.join(f'<li><a href="{a.get(k) or r("/",k)}" lang="{k}" hreflang="{k}"{" aria-current=true" if k==l else ""}>{NOMBRE_IDI[k]}</a></li>' for k in IDI)
-    return f'<div class="idi"><button type="button" data-panel aria-expanded="false" aria-controls="idi"><span class="oculto">{u("idioma",l)}: </span>{l.upper()}{CH}</button><ul id="idi">{o}</ul></div>'
+    o=''.join(f'<li><a href="{a.get(k) or r("/",k)}" lang="{k}" hreflang="{k}"{" aria-current=true" if k==l else ""}>{NOMBRE_IDI[k]}</a></li>' for k in IDI)+f'<li><a href="/ru/" lang="ru" hreflang="ru"{" aria-current=true" if l=="ru" else ""}>Русский</a></li>'
+    return f'<div class="idi"><button type="button" data-panel aria-expanded="false" aria-controls="idi"><span class="oculto">{"Язык" if l=="ru" else u("idioma",l)}: </span>{l.upper()}{CH}</button><ul id="idi">{o}</ul></div>'
 def m1(txt,href,small=''): return f'<a href="{href}">{e(txt)}{f"<small>{e(small)}</small>" if small else ""}</a>'
 def col(t,items): return f'<div><b>{e(t)}</b>{"".join(items)}</div>'
 RECUR=[('leer',('Aprender','Learn','Lernen','Leren','Apprendre'),['blog','guia','videos']),('probar',('Probar','Try','Ausprobieren','Proberen','Essayer'),['cta','herramientas','demo']),
@@ -131,7 +131,8 @@ def cierre(l,h=None,p=None,q=''):
     v=lambda pr,t,d,bt,href,ext='':f'<a class="via vd vb{" pr" if pr else ""}" data-3d="5" href="{e(href)}"{ext}><b>{u(t,l)}</b><span>{u(d,l)}</span><span class="en"><span>{bt}</span>{F}</span></a>'
     return (f'<section class="fi" data-z="cierre"><div class="w"><div class="fi-x" data-equis></div><h2 data-ap>{e(h or u("fin-h",l))}</h2><p class="int1" data-ap>{e(p or u("fin-p",l))}</p><div class="vias" data-ap>'
       +v(1,'via1','via1-p',u('via1-b',l),r('/analizar/',l)+q,' data-ev=cta_diagnostico')+v(0,'via2','via2-p','+34 711 29 71 28',wa(u('wa-diag',l)),' target=_blank rel=noopener')+v(0,'via3','via3-p',u('via3-b',l),r('/contacto/',l)+'#cita',' data-ev=cta_reserva')+'</div></div></section>')
-def priv(l,k): return f'{u(k,l)} <a href="/privacidad/">{u("polpriv",l)}</a>.'
+def leg_(p,l): return p+('' if l=='es' else '#'+l)   # los legales están en español, con un resumen en cada idioma
+def priv(l,k): return f'{u(k,l)} <a href="{leg_("/privacidad/",l)}">{u("polpriv",l)}</a>.'
 def pie(l,es):
     li=lambda t,h,x='':f'<li><a href="{h}"{x}>{e(t)}</a></li>'
     c1=''.join(li(ns(k,l),rs(k,l)) for f in FAM for k in f[2]); c2=''.join(li(nc(k,l),rc(k,l)) for k in SECT)+li(u('todos-sect',l),r('/sectores/',l))
@@ -139,7 +140,7 @@ def pie(l,es):
     c4=''.join(li(u(k,l),r(p,l)) for k,p in(('sobre','/sobre-nosotros/'),('metodo','/como-trabajamos/'),('proyectos','/proyectos/'),('planes','/planes/'),('soluciones','/soluciones/'),('blog','/blog/'),('guia','/guia-gratis/'),('herramientas','/herramientas/'),('demo','/demo-asistente-ia/'),('videos','/videos/'),('chatgpt','/visibilidad-chatgpt-ia/'),('contacto','/contacto/')))
     nl=(f'<div class="nl"><h2>{u("nl-h",l)}</h2><p>{u("nl-p",l)}</p><form class="fo" novalidate data-msg="{e(u("nl-msg",l))}" data-tipo="newsletter"><label class="ca"><span>{u("email",l)}</span><input type="email" name="email" autocomplete="email" required data-l="Email"></label>'
         f'<label class="ck1"><input type="checkbox" required value="ok"><span>{priv(l,"nl-c")}</span></label><button class="b g" name="canal" value="wa">{u("nl-b",l)}</button><p class="av" role="status"></p></form></div>')
-    leg=''.join(f'<a href="{h}">{u(k,l)}</a>' for k,h in(('aviso','/aviso-legal/'),('priv','/privacidad/'),('cook','/cookies/'),('ia-resp',r('/uso-responsable-ia/',l))))
+    leg=''.join(f'<a href="{h}">{u(k,l)}</a>' for k,h in(('aviso',leg_('/aviso-legal/',l)),('priv',leg_('/privacidad/',l)),('cook',leg_('/cookies/',l)),('ia-resp',r('/uso-responsable-ia/',l))))
     return (f'<footer class="pie" data-z="pie"><div class="w"><div class="g"><div><a class="lg" href="{r("/",l)}"><img src="/assets/v3/logo.webp" width="480" height="137" alt="LuXera Digital" loading="lazy"></a><p style="margin-top:1.1rem">{u("pie-p",l)}</p>'
       f'<p><a href="tel:+34711297128">+34 711 29 71 28</a><br><a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a><br><a href="{IG}" rel="noopener" target="_blank">@luxera.digital.marketing</a></p>{nl}</div>'
       f'<div class="cols"><div><h2>{u("servicios",l)}</h2><ul>{c1}</ul></div><div><h2>{u("sectores",l)}</h2><ul>{c2}</ul></div><div><h2>{u("zonas",l)}</h2><ul>{c3}</ul></div><div><h2>{u("agencia",l)}</h2><ul>{c4}</ul></div></div></div>'
@@ -166,7 +167,7 @@ def grafo(url,l,titulo,desc,mig=None,extra=(),inicio=False,tipo='WebPage'):
 def ld_faq(q): return {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':a,'acceptedAnswer':{'@type':'Answer','text':re.sub('<[^>]+>','',c)}} for a,c in q]}
 # ---------- página completa ----------
 ENTRA='try{var h=document.documentElement;if(!sessionStorage.lxu&&!matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("entra");setTimeout(function(){h.classList.remove("entra")},7000)}sessionStorage.lxu=1}catch(e){}'
-def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css='',js='',pre='',cls='',og_tipo='website',alt=None,cine=(0,40),entra=False):
+def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css='',js='',pre='',cls='',og_tipo='website',alt=None,cine=(0,40),entra=False,cab_='',pie_=''):
     url=url or r(es,l); a=alt if alt is not None else ALT.get(es,{})
     hl=''.join(f'<link rel="alternate" hreflang="{k}" href="{DOM+a[k]}">' for k in IDI if k in a) if len(a)>1 else ''
     if hl: hl+=f'<link rel="alternate" hreflang="x-default" href="{DOM+a["es"]}">'
@@ -178,7 +179,7 @@ def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css=''
       f'<meta name="theme-color" content="#2a1d15"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/icons-site/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons-site/apple-touch-icon.png?v=2">'
       f'<link rel="preload" href="/assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{pre}'
       f'<link rel="stylesheet" href="/css/lx.css?v={V}">{css}<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(",",":")) if ld else "{}"}</script>'
-      f'<script defer src="/config.js"></script><script defer src="/js/lx.js?v={V}"></script>{js}<script defer src="/js/universo.js?v={V}"></script></head>\n<body{f" class={cls}" if cls else ""}{f' data-vid="{e(u("vid",lc))}"' if "data-v=" in cuerpo else ""}>{cinta(cine)}{cabecera(es,lc)}\n<main id="main">{cuerpo}</main>\n{pie(lc,es)}</body></html>\n')
+      f'<script defer src="/config.js"></script><script defer src="/js/lx.js?v={V}"></script>{js}<script defer src="/js/universo.js?v={V}"></script></head>\n<body{f" class={cls}" if cls else ""}{f' data-vid="{e(u("vid",lc))}"' if "data-v=" in cuerpo else ""}>{cinta(cine)}{cab_ or cabecera(es,lc)}\n<main id="main">{cuerpo}</main>\n{pie_ or pie(lc,es)}</body></html>\n')
 # ---------- titulares que nunca se cortan: ancho de la palabra más larga, en veces el cuerpo de letra ----------
 ANCHO=json.load(open(AQUI+'/contenido/anchos.json',encoding='utf-8'))['800']
 def ancho(t):

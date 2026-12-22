@@ -95,7 +95,11 @@ if(G&&gu){
   cero.addEventListener('click',function(){cs.forEach(function(c){c.checked=false});try{localStorage.removeItem('luxera-guia')}catch(e){}cuenta();cs[0].focus()});
   cuenta();
 }
-/* índice que marca por dónde vas (guía y artículos) */
+/* ---------- cookies: qué has elegido, siempre al día ---------- */
+var ce=$('[data-ck-estado]');
+if(ce){var cp=function(){var v=null;try{v=JSON.parse(localStorage.getItem('luxera-consent')||'null')}catch(e){}ce.textContent=v?(v.a||v.m?ce.dataset.si:ce.dataset.no):ce.dataset.nada;$('[data-ck-open]',ce.parentNode).textContent=v?ce.dataset.bot:ce.dataset.elige};cp();d.addEventListener('lx:ck',cp)}
+
+/* índice que marca por dónde vas (guía, artículos y legales) */
 var ind=$$('.gi a[href^="#"]');
 if(ind.length&&W.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;ind.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-22% 0px -62% 0px'});
   ind.forEach(function(a){var x=d.getElementById(a.getAttribute('href').slice(1));if(x)io.observe(x)})}

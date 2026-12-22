@@ -7,6 +7,12 @@
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-cyrillic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-cyrillic-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* ruso: Syne no tiene letras cirílicas, así que los titulares van en la Inter de la marca, en su peso más fuerte */
+@font-face{font-family:"Inter ru";src:url(/assets/fonts/inter-latin-800-normal.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Inter ru";src:url(/assets/fonts/inter-cyrillic-800-normal.woff2) format("woff2");font-weight:700 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Syne aj";src:local("Arial Black"),local("Arial Bold");size-adjust:92%;ascent-override:100%;descent-override:28%}
 @font-face{font-family:"Inter aj";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%}
 
@@ -408,7 +414,7 @@ body.quieta{overflow:hidden}
 .fas{position:relative;display:grid;counter-reset:f}
 .fas::before{content:"";position:absolute;left:1.5rem;top:2.6rem;bottom:2.6rem;width:1px;background:linear-gradient(var(--oro-c),rgba(227,200,156,.15))}
 .fa{position:relative;display:grid;gap:.5rem;padding:1.35rem 0 1.35rem 4.6rem;counter-increment:f}
-.fa::before{content:counter(f);position:absolute;left:0;top:1.05rem;width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;border:1.5px solid #e3c89c;background:radial-gradient(circle at 32% 26%,rgba(255,240,218,.55),rgba(176,141,118,.35) 34%,rgba(74,53,41,.95) 72%);box-shadow:0 0 0 7px rgba(227,200,156,.10),0 10px 26px -8px rgba(20,12,8,.8);font:700 1.15rem/1 var(--f-x);color:#fff;text-shadow:0 1px 6px rgba(26,16,11,.9)}
+.fa::before{content:counter(f);position:absolute;left:0;top:1.05rem;width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;border:1.5px solid #e3c89c;background:radial-gradient(circle at 32% 26%,rgba(255,240,218,.55),rgba(176,141,118,.35) 34%,rgba(74,53,41,.95) 72%),#4a3529;box-shadow:0 0 0 7px rgba(227,200,156,.10),0 10px 26px -8px rgba(20,12,8,.8);font:700 1.15rem/1 var(--f-x);color:#fff;text-shadow:0 1px 6px rgba(26,16,11,.9)}
 .fa h3{font-size:var(--t-3)}
 @media (min-width:900px){.fas::before{left:1.75rem}.fa{grid-template-columns:1fr 1.25fr;gap:3rem;padding:1.7rem 0 1.7rem 5.6rem;align-items:baseline}.fa::before{width:3.5rem;height:3.5rem;top:1.45rem}}
 /* pasos de una sola frase: en fila, sobre la misma órbita */
@@ -1083,6 +1089,7 @@ html:has(dialog[open]){overflow:hidden}
 .bl-tx{font-size:1.125rem;line-height:1.7}
 .bl-tx h2{scroll-margin-top:7rem}
 .bl-tx .lis li{line-height:1.6}
+.bl-tx .lg-i a{text-decoration:none}
 .bl-tx p a{color:var(--fo);font-weight:600;text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:.25em}
 .bl-k{margin-bottom:2.2rem;padding:clamp(1.3rem,1rem + 1.4vw,2.1rem);border-radius:20px;border-left:4px solid var(--oro);background:rgba(255,255,255,.72);box-shadow:0 26px 60px -40px rgba(74,50,30,.55)}
 .bl-k p+p{margin-top:.6rem;font-size:clamp(1.15rem,1.05rem + .5vw,1.4rem);font-weight:500;line-height:1.5;color:var(--fo)}
@@ -1110,6 +1117,41 @@ html:has(dialog[open]){overflow:hidden}
 .bl-t{margin-top:2rem}
 @media (min-width:980px){.bl-h{grid-template-columns:1fr 1fr;align-items:start}.bl-s{grid-template-columns:1.15fr 1fr;gap:4rem;align-items:center}.bl-u{grid-template-columns:.78fr 1fr}.bl-u .cielo{height:100%}}
 @media (hover:hover){.bl-u:hover{text-decoration:none;border-color:var(--oro)}}
+/* ---------- legales ---------- */
+.lg-x h2{--fs:clamp(1.35rem,1.1rem + .9vw,1.85rem);margin-top:3.2rem}
+.lg-x h2+*{margin-top:1rem}
+.lg-x mark{padding:.08em .34em;border-radius:.3em;background:#f3d9a4;color:#3a2412;font-weight:600;overflow-wrap:anywhere}
+.lg-b{padding:1.2rem 1.4rem;border:1px dashed var(--oro-o);border-radius:var(--r);background:rgba(243,217,164,.34);line-height:1.55}
+.lg-b b{color:var(--fo)}
+.lg-b p{margin-top:.3rem;font-size:1rem}
+.lg-i{display:flex;flex-wrap:wrap;gap:.6rem}
+.lg-u{list-style:none!important;padding:0!important;gap:0!important}
+.lg-u li{padding:1.05rem 0;border-top:1px solid var(--li)}
+.lg-u li:last-child{border-bottom:1px solid var(--li)}
+.lg-u li b{color:var(--fo)}
+.lg-t{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5}
+.lg-t :is(th,td){padding:.95rem 1.1rem .95rem 0;border-bottom:1px solid var(--li);text-align:left;vertical-align:top}
+.lg-t thead th{padding-block:.6rem;font:600 .94rem/1.4 var(--f-x);color:var(--oro-o)}
+.lg-t tbody th{width:32%;font-weight:600;color:var(--fo);overflow-wrap:anywhere}
+.lg-t td:last-child{width:28%;padding-right:0}
+.lg-c{display:grid;gap:1.1rem;justify-items:start;padding:1.6rem 1.7rem}
+.lg-c p{font-size:1.12rem;font-weight:500;color:var(--fo)}
+.lg-r{display:grid;gap:var(--hu)}
+.lg-r article{padding:clamp(1.5rem,3vw,2.4rem);scroll-margin-top:7rem}
+.lg-r h2{--fs:var(--t-4);margin-bottom:1.1rem}
+.lg-r .nota{margin-top:1.2rem}
+.lg-f{display:grid;gap:1rem;justify-items:start}
+.lg-f .lg-i{margin-top:1rem}
+@media (min-width:900px){.lg-r{grid-template-columns:1fr 1fr}}
+@media (max-width:699px){.lg-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lg-t tr{display:block;padding:1rem 0;border-bottom:1px solid var(--li)}.lg-t :is(tbody th,td,td:last-child){display:block;width:auto;padding:0;border:0}.lg-t td{margin-top:.35rem}.lg-t td::before{content:attr(data-c) ": ";font-weight:600;color:var(--oro-o)}}
+/* ---------- 404 y ruso ---------- */
+html:lang(ru){--f-t:"Inter ru",Inter,system-ui,sans-serif}
+.idi li [lang=ru]{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.e4 .ph-t{position:relative}
+.e4-n{margin:0 0 .4rem;font:800 clamp(1.1rem,1rem + .5vw,1.4rem)/1 var(--f-t);letter-spacing:.16em;color:var(--oro-c)}
+.e4-s{--fs:var(--t-4);margin-top:2.6rem;text-shadow:0 0 18px rgba(26,16,11,.8)}
+.e4 .pes{margin-top:1rem}
+html.otra :is(.nav,.ham,.cajon,.pie,.ori-b,.mega){display:none}
 @media print{.vdl,.vfs,.bv,.gi,.gl-a,.bl-f,.bl-x .acc{display:none!important}}
 @media print{.bar,.mov,.ori-b,.ori,.ck,.pie,.cajon{display:none!important}body,.s,.ph,.fi{background:#fff!important;color:#2a1d15!important}*{--tx:#2a1d15;--fo:#2a1d15;--tx-2:#5a4636}.js [data-ap]{opacity:1!important;transform:none!important}}
 
