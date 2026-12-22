@@ -1178,8 +1178,17 @@ html:lang(ru){--f-t:"Inter ru",Inter,system-ui,sans-serif}
 .e4-s{--fs:var(--t-4);margin-top:2.6rem;text-shadow:0 0 18px rgba(26,16,11,.8)}
 .e4 .pes{margin-top:1rem}
 html.otra :is(.nav,.ham,.cajon,.pie,.ori-b,.mega){display:none}
-@media print{.vdl,.vfs,.bv,.gi,.gl-a,.bl-f,.bl-x .acc{display:none!important}}
-@media print{.bar,.mov,.ori-b,.ori,.ck,.pie,.cajon{display:none!important}body,.s,.ph,.fi{background:#fff!important;color:#2a1d15!important}*{--tx:#2a1d15;--fo:#2a1d15;--tx-2:#5a4636}.js [data-ap]{opacity:1!important;transform:none!important}}
+/* imprimir o guardar en PDF: tinta sobre blanco, sin película ni botones flotantes, con las respuestas abiertas */
+@media print{
+@page{margin:16mm 14mm}
+.bar,.mov,.ori-b,.ori,.ck,.pie,.cajon,.salto,.cine,.cielo,.ph-e,.vdl,.vfs,.bv,.gi,.gl-a,.bl-f,.bl-x .acc,video,canvas{display:none!important}
+html,body{background:#fff!important}
+main,main *,main ::before,main ::after{background:none!important;color:#2a1d15!important;-webkit-text-fill-color:currentColor!important;border-color:#cbb99f!important;box-shadow:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask:none!important;mask:none!important}
+.js [data-ap]{opacity:1!important;transform:none!important}
+main section{min-height:0!important;padding-block:1.1rem!important}main .cls,main .vias{break-inside:avoid}
+main h1,main h2,main h3{break-after:avoid;break-inside:avoid}main li,main figure{break-inside:avoid}
+details::details-content{content-visibility:visible!important;block-size:auto!important}
+}
 
 /* ---------- diagnóstico: cada respuesta adelanta la película y enciende las esferas ---------- */
 .an{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}

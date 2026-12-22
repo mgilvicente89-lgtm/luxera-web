@@ -23,6 +23,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 | Misma tipografía: Syne en titulares, Inter en texto. Un solo sistema de colores: espresso `#2a1d15`, marfil `#f6f0e6`, dorado `#b08d57` y rosados. | La imagen ya está en redes y no debe variar. |
 | Fondo de lectura detrás de los textos. | El contraste sobre la película se midió y en algunos fotogramas no bastaba. |
 | Barra de desplazamiento con los colores de la marca. | En Windows salía blanca sobre la web oscura. |
+| Al imprimir o guardar en PDF, tinta sobre blanco y preguntas abiertas. | Los títulos salían oscuros sobre fondo oscuro. |
 
 ### Páginas
 
