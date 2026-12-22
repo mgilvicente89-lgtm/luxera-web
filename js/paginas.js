@@ -67,7 +67,20 @@ if(P&&caja){
     var tope=setTimeout(falla,9000),s=d.createElement('script');s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;s.onerror=function(){clearTimeout(tope);falla()};d.head.appendChild(s);
     customElements.whenDefined('elevenlabs-convai').then(function(){clearTimeout(tope);puesto='si';H.classList.add('con-luxy');d.body.appendChild(w);bo.disabled=false;es_.textContent=P.ya})});
 }
-$$('[data-copia]').forEach(function(b){b.addEventListener('click',function(){var o=$('.dm-c');navigator.clipboard.writeText(b.textContent.trim()).then(function(){o.textContent='';setTimeout(function(){o.textContent=o.dataset.ok},40)},function(){var r=d.createRange();r.selectNodeContents(b);var s=getSelection();s.removeAllRanges();s.addRange(r)})})});
+$$('[data-copia]').forEach(function(b){b.addEventListener('click',function(){var o=$('.dm-c'),f=b.dataset.copia?$(b.dataset.copia):b;track('texto_copiado',{pagina:location.pathname});navigator.clipboard.writeText(f.textContent.trim()).then(function(){o.textContent='';setTimeout(function(){o.textContent=o.dataset.ok},40)},function(){var r=d.createRange();r.selectNodeContents(f);var s=getSelection();s.removeAllRanges();s.addRange(r)})})});
+
+/* ---------- blog: cada artículo aparece solo cuando llega su fecha, y filtro por tema ---------- */
+var ah=new Date(),hoy=ah.getFullYear()+'-'+('0'+(ah.getMonth()+1)).slice(-2)+'-'+('0'+ah.getDate()).slice(-2);
+$$('[data-pub]').forEach(function(x){if(x.dataset.pub<=hoy){x.hidden=false;x.removeAttribute('data-pub')}});
+var bg=$('[data-blog]');
+if(bg){
+  var bf=$('.bl-f',bg),bc=$$('[data-tema]',bg).filter(function(x){return !x.dataset.pub}),bn=$('.vcu',bg);
+  var criba=function(){var t=bf.elements.tema.value,n=0;bc.forEach(function(x){var si=!t||x.dataset.tema===t;x.hidden=!si;if(si)n++});bn.textContent=n===1?bn.dataset[1]:bn.dataset.n.replace('{n}',n);$$('[data-cero]',bg).forEach(function(x){x.hidden=n>0||x.dataset.cero!==t})};
+  bf.addEventListener('change',function(){criba();track('blog_filtro',{tema:bf.elements.tema.value||'todos'})});
+  bf.addEventListener('submit',function(e){e.preventDefault()});
+  $$('[data-ir]').forEach(function(b){b.addEventListener('click',function(){bf.elements.tema.value=b.dataset.ir;criba();hasta($('#articulos'))})});
+  criba();
+}
 
 /* ---------- guía: lista de diez puntos, guardada solo en este navegador ---------- */
 var G=dato('d-gu'),gu=$('[data-guia]');
