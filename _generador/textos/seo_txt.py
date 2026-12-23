@@ -79,4 +79,4 @@ DES={
 }
 # la página neerlandesa de bienestar estaba en español
 HER={'/nl/sectoren/wellness-spas-retreats/':dict(h1='Digitale marketing voor wellness, spa’s en retreats in Marbella',lead='Websites en online boekingen voor spa’s, wellnesscentra, yoga en retreats in Marbella: inspirerende content, internationale campagnes en een assistent die dag en nacht antwoordt.')}
-CAMBIA=(('Produktionsfirmas','Produktionsfirmen'),('gestoires','gestorías'))
+CAMBIA=(('Web de flota con fichas, condiciones y reserva','Web de flota con la ficha de cada vehículo, condiciones y reserva'),('Produktionsfirmas','Produktionsfirmen'),('gestoires','gestorías'))
