@@ -11,7 +11,7 @@ def boton(): return f'<div class="lg-c vd"><p data-ck-estado data-si="{e(CK["si"
 def legal(es):
     t,h1,lead,d,bola,cine,B=LEG[es]; m=[(r('/','es'),u('inicio','es')),(None,h1)]
     pend=sum(str(x).count('class="ph"') for x in B)
-    c=cabeza('es',m,h1,e(lead),esfera=esf(bola,'(max-width:899px) 72vw, 38vw',True),extra=f'<p class="bl-m"><span>Última actualización</span><span>{FECHA}</span></p>')
+    c=cabeza('es',m,h1,e(lead),esfera=esf(bola,'(max-width:899px) 72vw, 38vw',True),extra=f'<p class="bl-m"><span>Última actualización</span><span>{FECHA[es]}</span></p>')
     ind=''; o=''; n=0
     for b_ in B:
         if b_[0]=='h': n+=1; ind+=f'<li><a href="#p{n}"><i>{n}</i>{e(b_[1])}</a></li>'; o+=f'<h2 id="p{n}">{n}. {e(b_[1])}</h2>'

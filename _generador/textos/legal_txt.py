@@ -1,14 +1,15 @@
 # Textos legales. Borrador: lo que va entre [CORCHETES] lo completa María y lo revisa un profesional jurídico.
 # Cada bloque: ('h',título) · ('p',html) · ('ul',[html]) · ('t',[cabeceras],[filas]) · ('ck',) estado y botón de cookies
-FECHA='22 de diciembre de 2026'
+# Fecha de cada página: se cambia solo la de la que cambie
+FECHA={'/aviso-legal/':'23 de diciembre de 2026','/privacidad/':'23 de diciembre de 2026','/cookies/':'22 de diciembre de 2026'}
 P=lambda t:f'<mark class="ph">[{t}]</mark>'
 MAIL='<a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a>'
 AEPD='<a href="https://www.aepd.es" rel="noopener" target="_blank">www.aepd.es</a>'
-TITULAR=f'{P("NOMBRE Y APELLIDOS O RAZÓN SOCIAL")}, con NIF {P("NIF")} y domicilio en {P("DIRECCIÓN POSTAL COMPLETA")}'
+TITULAR=f'María Gil Vicente, con NIF {P("NIF")} y domicilio en {P("DIRECCIÓN POSTAL COMPLETA")}'
 
 AVISO=[
 ('h','Titular del sitio web'),
-('p',f'En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que el titular de luxera-digital.es es {TITULAR}. {P("DATOS DE INSCRIPCIÓN EN EL REGISTRO MERCANTIL, solo si procede")}'),
+('p',f'En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que la titular de luxera-digital.es es {TITULAR}. {P("DATOS DE INSCRIPCIÓN EN EL REGISTRO MERCANTIL, solo si procede")}'),
 ('p',f'Nombre comercial: LuXera Digital. Correo electrónico: {MAIL}. Teléfono y WhatsApp: <a href="tel:+34711297128">+34 711 29 71 28</a>.'),
 ('h','Objeto y condiciones de uso'),
 ('p','Este sitio web presenta los servicios de LuXera Digital: diseño web, marketing digital, contenido, publicidad y soluciones de inteligencia artificial para empresas. El acceso es gratuito y supone la aceptación de este aviso. Quien lo usa se compromete a hacerlo de forma lícita y a no realizar acciones que puedan dañarlo o impedir su funcionamiento.'),
