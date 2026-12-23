@@ -5,6 +5,29 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-23 · Película de fondo: fluidez
+
+56. **Dos juegos de imágenes.** En marcha, `q` (640 × 1000, móvil) y `r` (1600 × 900, resto); al parar entra la grande (`p`, `o`
+    o `g`) con un fundido de medio segundo. Pasar una grande a la tarjeta gráfica bloqueaba la página entre 20 y 45 ms en la prueba.
+57. **Las imágenes se preparan en obreros** (Web Workers, dos o tres): bajar, abrir y pasar a puntos. A la tarjeta gráfica se
+    le entregan puntos sueltos (`Uint8Array`), ocho veces más barato que entregar la imagen. Si el navegador falsea la lectura del
+    lienzo (protección contra el rastreo), se detecta con un color de prueba y se sigue sin mapa de movimiento. Sin
+    obreros, todo se hace en la página.
+58. **Mapa de movimiento empaquetado:** movimiento en x, en y, y dos profundidades en los cuatro canales de una sola textura.
+    Una lectura por punto en vez de cuatro.
+59. **Regulador (`ritmo`).** Empieza con la ampliación normal. Con tres tramos buenos entra poco a poco la fina, que es lo primero que
+    se quita. Con dos tramos malos seguidos baja la resolución un 22 %; si no mejora un 12 %, la devuelve y no
+    insiste (ahorro de batería: 30 por segundo pase lo que pase). Con diez buenos, la recupera. No guarda nada en el
+    navegador: la página de cookies enumera todo lo que se guarda.
+60. **Orden de descarga según la red.** Se mide cada cuánto llega un archivo y cuánto tarda; con mala cobertura pide uno de cada
+    cuatro u ocho, y por delante del punto en el que se va.
+61. **Encima de la película, nada que obligue a recalcular.** En móvil y tableta, sin `backdrop-filter`. Las órbitas solo escriben
+    `transform` y `opacity`; el orden y los rótulos, cuando cambian. Las animaciones continuas llevan la clase `pz` fuera de
+    pantalla. La foto inicial se quita con `tapada` en `<html>`. Antes de poner una clase en `<html>`, buscar que no exista en
+    `css/lx.css`: `lis` ya era la de las listas y llenó el pie de marcas.
+62. **Cómo se mide.** Trabajo del hilo principal por cuadro con el procesador frenado cuatro veces, y consumo del proceso gráfico para
+    comparar versiones. Los tiempos absolutos de aquí no valen: la gráfica la imita el procesador.
+
 ## 2026-12-23 · Película de fondo: nitidez y movimiento
 
 Sustituye a las decisiones 6 y 8. Las 7, 9, 31, 32 y 42 siguen igual.

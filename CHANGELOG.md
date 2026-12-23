@@ -5,6 +5,34 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-23 · Película de fondo: sin tirones
+
+- **Estado:** sin publicar. Preparado en la rama de trabajo; en directo sigue `f4b6e05`.
+- **Pedido por:** María, 23-12-2026: «Película a tirones», al probarla en su móvil.
+- **Por qué daba tirones:** cada imagen grande paraba la página mientras pasaba a la tarjeta gráfica; en el móvil se
+  dibujaban casi tres veces más puntos que antes; y las esferas y la barra de arriba obligaban a recalcular la página en
+  cada cuadro.
+- **Película:** en marcha usa una versión ligera de cada imagen y, al parar, entra la grande de siempre. Las imágenes se
+  bajan, se abren y se preparan en segundo plano.
+- **Ajuste a cada equipo:** en el móvil dibuja a dos puntos por píxel. Si el equipo va sobrado, afina más la imagen en
+  movimiento; si va justo, baja un poco la resolución y la recupera cuando puede.
+- **Mala cobertura:** pide las imágenes más separadas y por delante de donde se va.
+- **Esferas, barra y animaciones:** las esferas ya no recalculan la página al moverse; en móvil y tableta la barra de arriba
+  es opaca; las animaciones se paran mientras no se ven; la foto del principio se retira cuando la película la tapa.
+- **Medido aquí, con un móvil simulado cuatro veces más lento que este ordenador:** cuadros por encima de 16 ms, del
+  34 % al 4 %; el peor, de 125 a 36 ms. Dibujar la escena cuesta unas cuatro veces menos. Son comparaciones entre versiones, no
+  lo que tardará un móvil concreto.
+- **Primera visita con mala cobertura (3 Mbps):** cuadros muy retrasados, del 85 % al 5 %.
+- **Peso en el móvil:** 2,4 MB sin tocar el scroll (antes, 3,2) y 5,6 MB recorrida entera de seguido (antes, 10,5 en la
+  misma prueba). En el ordenador, 3,1 MB (antes, 4,7) y 9,4 MB (antes, 12,9).
+- **No cambia:** la nitidez al parar, los colores, los textos ni el diseño. Comparadas pantalla a pantalla con la publicada
+  24 páginas (226 capturas): solo varía el color de la barra de arriba en el móvil, ahora del todo opaca.
+- **Comprobado en local:** contraste de 467 renglones, ninguno por debajo de lo exigido; accesibilidad sin avisos; velocidad
+  de la portada en móvil 97 de 100 (la publicada, 96); y la película en navegadores sin trabajo en segundo plano, con
+  protección contra el rastreo, sin tarjeta gráfica y con «reducir movimiento».
+- **Sin comprobar:** la fluidez en un móvil real. Aquí no hay tarjeta gráfica.
+- **Archivos:** se añaden las imágenes ligeras (`q` móvil, `r` resto) y se quitan `m`, `n`, `h` y `mov.avif`, que ya no usa nadie.
+
 ## 2026-12-23 · Película de fondo: nítida, con mejor movimiento y otros cambios de escena
 
 - **Estado:** publicado el 23-12-2026. Versión `f4b6e05` en `main`; la anterior queda en `dff9ebb`.
@@ -31,7 +59,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   giro de pantalla, cambio de tamaño, diagnóstico y calculadora sin errores.
 - **Comprobado en directo:** las 540 páginas y los 687 archivos que cambian son iguales a lo aprobado; siete páginas en móvil,
   tableta y ordenador sin errores; en móvil, 99 de 100 en velocidad y 100 en accesibilidad, buenas prácticas y SEO.
-- **Sin comprobar:** la fluidez en un móvil real. Aquí no hay tarjeta gráfica.
+- **Después de publicar:** María la prueba en su móvil y va a tirones. El arreglo está en la entrada de arriba.
 - **Archivos antiguos:** los fotogramas `m`, `n`, `h` y `mov.avif` se quedan una versión más, para quien tenga guardada la
   página anterior.
 
