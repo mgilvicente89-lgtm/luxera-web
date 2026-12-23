@@ -26,7 +26,7 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     El dibujo ocupa como mucho 510 px de ancho y va centrado, y los fondos no tienen figuras partidas por ese borde.
     Lo hace `_generador/compartir.js`.
 38. **Al cambiar las imágenes se sube `VOG`** en `_generador/base.py`. Añade `?v=…` a su dirección, para que las redes
-    no enseñen la que tenían guardada.
+    no enseñen la que tenían guardada. La luz de estas imágenes es la misma que `--dia`: si cambia, se rehacen.
 
 ## 2026-12-23 · Publicación
 

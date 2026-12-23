@@ -5,6 +5,16 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-23 · Imágenes para compartir, en el tono intermedio
+
+- **Estado:** publicado el 23-12-2026. Versión `7188ccb` en `main`; la anterior queda en `a0efcf2`.
+- **Qué:** las 67 imágenes que salen al enviar un enlace llevan la misma luz que la web.
+- **Por qué:** seguían con el tono claro anterior.
+- **Aprobado por:** María, 23-12-2026: «Publica las imágenes», después de ver una muestra.
+- **No cambia:** ningún texto ni nada de lo que se ve dentro de la web.
+- **Comprobado en directo:** 540 páginas y 67 imágenes coinciden con lo aprobado. Ninguna sale cortada en el
+  cuadrado que enseña WhatsApp.
+
 ## 2026-12-23 · Titulares con dos tamaños y tono intermedio
 
 - **Estado:** publicado el 23-12-2026. Versión `a0efcf2` en `main`; la anterior queda en `4a1fb72`.
