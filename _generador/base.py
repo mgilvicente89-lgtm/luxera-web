@@ -4,7 +4,7 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='2'; HOY=datetime.date(2026,12,23)
+DOM='https://luxera-digital.es'; V='3'; HOY=datetime.date(2026,12,23)
 VOG='3'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
@@ -91,15 +91,16 @@ def mun(img,sizes='(max-width:700px) 74vw, 24vw',ya=False,alt=''):
             f'<img src="{n}.webp" width="640" height="640" alt="{e(alt)}"{"" if ya else " loading=lazy"} decoding="async"></picture>')
 def pes(xs): return '<ul class="pes">'+''.join(f'<li><a class="pe" href="{h}">{esfp(k)}{e(t)}</a></li>' for k,h,t in xs)+'</ul>'
 # ---------- la película de fondo: tramo de fotogramas (0 a 141) que recorre cada página ----------
-FOCO=(0,.80,6,.74,12,.55,18,.61,24,.71,30,.62,36,.55,42,.78,48,.76,54,.60,60,.73,66,.76,72,.79,78,.80,84,.79,90,.75,96,.74,102,.68,108,.72,114,.74,120,.74,126,.68,132,.61,141,.62)
+# el recorte del móvil está hecho con esta tabla, que es la misma de js/universo.js
+FOCO=(0,.815,6,.76,9,.60,12,.55,18,.61,21,.68,24,.71,30,.62,36,.55,42,.78,48,.76,54,.60,60,.80,78,.80,84,.79,90,.76,96,.76,102,.68,105,.67,109,.745,114,.755,120,.755,126,.68,132,.61,141,.62)
 def foco(k):
     for i in range(0,len(FOCO)-2,2):
         if k<=FOCO[i+2]: t=(k-FOCO[i])/(FOCO[i+2]-FOCO[i]); return FOCO[i+1]+(FOCO[i+3]-FOCO[i+1])*t
     return .62
 def cinta(r):
-    a,z=r; n=f'{a:03d}'
-    return (f'<div class="cine" aria-hidden="true" data-r="{a},{z}"><picture><source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="/assets/v3/cine/m-{n}.avif"><source type="image/avif" srcset="/assets/v3/cine/n-{n}.avif">'
-            f'<img src="/assets/cine/f-{2*a+1:03d}.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async" style="object-position:{foco(a)*100:.0f}% 50%"></picture><canvas></canvas></div>')
+    a,z=r; n=f'{2*a:03d}'
+    return (f'<div class="cine" aria-hidden="true" data-r="{a},{z}"><picture><source media="(max-aspect-ratio: 7/10) and (max-width: 700px)" type="image/avif" srcset="/assets/v3/cine/p-{n}.avif"><source type="image/avif" srcset="/assets/v3/cine/o-{n}.avif">'
+            f'<img src="/assets/cine/f-{2*a+1:03d}.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async" style="--f:{foco(a):.2f}"></picture><canvas></canvas></div>')
 # ---------- cabecera ----------
 def idiomas(es,l):
     a=ALT.get(es,{}) if es else {}

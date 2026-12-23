@@ -5,6 +5,38 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-23 · Película de fondo: nitidez y movimiento
+
+Sustituye a las decisiones 6 y 8. Las 7, 9, 31, 32 y 42 siguen igual.
+
+48. **Se usan los 283 fotogramas y se enseña uno solo cada vez.** Antes se usaba uno de cada dos y entre ellos se
+    mezclaban dos imágenes: a mitad de camino quedaba cerca de un tercio del detalle. Ahora cada fotograma se desplaza según el
+    movimiento medido hasta el siguiente y el cambio es corto. Al parar, la película termina siempre en un fotograma entero.
+49. **Tamaños.** `p` para el móvil (1152 × 1800, un recorte del 36 % del ancho), `o` para el resto (2560 × 1440) y
+    `g` en 4K, solo en pantallas muy grandes y con el scroll parado. `p` se usa si la pantalla es más estrecha que
+    7:10 y mide hasta 700 px de ancho; las tabletas usan `o`. Las dos cifras están en `base.py`, `css/lx.css` y
+    `js/universo.js`: hay que cambiarlas en los tres. `o` y `p` se guardan en AVIF con calidad 46 (los fotogramas
+    impares, 41) y `g` con calidad 44.
+50. **El recorte del móvil sigue a la escena.** La tabla `FOCO` es la misma en `js/universo.js`, en `base.py` y en
+    los fotogramas `p`. Si se cambia, hay que volver a generar los `p`.
+51. **Dónde va la escena.** En el móvil ocupa el 76 % del alto y debajo está su reflejo: así se amplía un 27 % menos y
+    se ve completa. En el resto empieza debajo de la barra de arriba, que antes tapaba parte de la imagen. Las
+    cifras están en `ALTO`, `BARRA` y `SUBE` (`js/universo.js`) y en `.cine picture` y `.cine img` (`css/lx.css`).
+    Lo que queda fuera del cuadro se rellena con la propia imagen reflejada y desenfocada.
+52. **Pasos por una esfera de cristal.** El vídeo original fundía dos escenas en dos sitios (fotogramas 181 a 185 y
+    229 a 235). Esos fotogramas ya no se usan: se abre una esfera y se entra por ella en la escena siguiente (`PASO`).
+53. **La resolución solo baja si sirve de algo.** Un navegador con ahorro de batería dibuja a 30 por segundo aunque al
+    equipo le sobre fuerza. Antes se tomaba por lentitud y la película perdía dos tercios de sus puntos. Ahora se
+    prueba a bajarla una vez y, si no mejora, se devuelve.
+54. **Detrás de las letras cambia la luz, no la nitidez.** El velo claro cubría la película entera de niebla. Ahora
+    `js/universo.js` busca, renglón a renglón, dónde hay letras puestas sobre la película (`escritos()` y `letras()`).
+    Ahí sube el tono de fondo y suaviza el contraste detrás de la letra pequeña; el dibujo y las líneas de luz siguen
+    nítidos. La versión sencilla hace lo mismo con su lienzo. El velo de CSS se queda solo para la versión fija, algo
+    más fuerte en ordenador. En `/analizar/` y en las pruebas se vuelve a mirar cada vez que cambia la pregunta.
+55. **El arranque no para la página.** La tarjeta gráfica prepara los programas por su cuenta y se mira cada poco si ya
+    están (`prepara()` y `monta()`). Mientras tanto se ve la primera imagen y van bajando los fotogramas. La versión
+    sencilla solo vuelve a pintar si ha cambiado algo.
+
 ## 2026-12-23 · Titulares con dos tamaños y tono intermedio
 
 39. **El corte de cada titular lo decide el generador.** `dos()`, en `_generador/base.py`, separa la parte grande de

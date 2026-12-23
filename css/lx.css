@@ -90,15 +90,23 @@ button{cursor:pointer}
 /* ---------- la película, detrás de todo ---------- */
 .cine{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#a99180;pointer-events:none}
 .cine img,.cine canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cine img{object-position:78% 50%;transform:scale(1.0526);filter:var(--dia)}
+.cine picture{display:block;position:absolute;inset:78px 0 0;overflow:hidden}
+.cine img{object-position:50% 40%;transform:scale(1.0153);transform-origin:50% 40%;filter:var(--dia)}
+/* en pantallas menos anchas que la escena, el recorte va a lo importante (--f, de FOCO) */
+@media (max-aspect-ratio:79/50){.cine img{object-position:clamp(0%,calc(50% + (var(--f,.6) - .5)*600%),100%) 40%}}
+@media (max-aspect-ratio:1/1){.cine img{object-position:clamp(0%,calc(50% + (var(--f,.6) - .5)*172%),100%) 40%}}
+/* la escena empieza bajo la barra de arriba, para que no la tape. En el móvil se ve entera y debajo va su reflejo en el agua.
+   Los 78px, el 40% y el 76% son BARRA, SUBE y ALTO de js/universo.js, y 1.0153 es 1/.985 */
+@media (max-aspect-ratio:7/10) and (max-width:700px){.cine picture{inset:0 0 auto;height:76%;-webkit-box-reflect:below 0 linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.9))}.cine img{object-position:50% 50%;transform-origin:50% 50%}}
+@supports not (-webkit-box-reflect:below){@media (max-aspect-ratio:7/10) and (max-width:700px){.cine picture{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}}
 /* luz de día: los mismos números que usa la película en js/universo.js */
 .cine::after{content:"";position:absolute;inset:0;background:rgba(216,199,187,.1)}
-.cine picture{transition:opacity .9s}
 .cine canvas{z-index:1;opacity:0;transition:opacity .5s}
 .cine canvas.on{opacity:1}
 .entra .cine{background:#d9c5b9}
-.entra .cine picture{opacity:0}
 .uni .cine img{visibility:hidden;transition:visibility 0s .6s}
+/* cuando la película ya se mueve, js/universo.js aclara solo las sombras detrás de las letras (.nt) y este respaldo puede ser mucho más fino */
+.nt::before,.nt.pn .w::before{transition:opacity .6s}:is(.uni,.sua) .nt::before,:is(.uni,.sua) .nt.pn .w::before{opacity:.15}
 /* respaldo del texto que va directamente sobre la película: niebla clara de día, sombra de noche (--ve) */
 .po,.ph,.pn,.ob-e,.fi,.an,.cto{position:relative;isolation:isolate}
 /* el sujeto de la película va a la derecha, así que se aclara el lado del texto y el otro queda limpio */
@@ -107,6 +115,7 @@ button{cursor:pointer}
 :is(.po,.ph,.cto)::before{bottom:-7rem;-webkit-mask-image:linear-gradient(#000 calc(100% - 9rem),transparent);mask-image:linear-gradient(#000 calc(100% - 9rem),transparent)}
 .po::before{background:linear-gradient(0deg,rgba(var(--ve),.46) 0,rgba(var(--ve),.40) 11rem,transparent 21rem),linear-gradient(90deg,rgba(var(--ve),.66) 0,rgba(var(--ve),.52) 34%,rgba(var(--ve),.26) 50%,transparent 66%)}
 .ob.on .ob-e::before{-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 95%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 95%,transparent)}
+@media (min-width:900px){.fija .po::before{background:linear-gradient(0deg,rgba(var(--ve),.60) 0,rgba(var(--ve),.52) 12rem,transparent 22rem),linear-gradient(90deg,rgba(var(--ve),.76) 0,rgba(var(--ve),.74) 40%,rgba(var(--ve),.60) 54%,transparent 74%)}}
 @media (max-width:899px){
 .po::before{background:linear-gradient(0deg,rgba(var(--ve),.90) 0,rgba(var(--ve),.82) 44%,rgba(var(--ve),.70) 59%,rgba(var(--ve),.56) 70%,rgba(var(--ve),.42) 81%,rgba(var(--ve),.10) 90%,transparent 96%)}
 .ph::before{background:linear-gradient(180deg,rgba(var(--ve),.68) 0,rgba(var(--ve),.60) 9rem,transparent 16rem),linear-gradient(0deg,rgba(var(--ve),.90) 0,rgba(var(--ve),.80) 46%,rgba(var(--ve),.52) 62%,rgba(var(--ve),.08) 80%,transparent 90%)}

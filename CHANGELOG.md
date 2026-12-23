@@ -5,6 +5,30 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-23 · Película de fondo: nítida, con mejor movimiento y otros cambios de escena
+
+- **Estado:** preparado en la rama de trabajo, sin publicar. Espera el sí de María.
+- **Pedido por:** María, 23-12-2026: «Mejorar la calidad del scroll de atrás. Tanto el movimiento como el cambio de
+  imágenes y sobre todo la calidad. Es que no se ve nítido, se ve borroso».
+- **Por qué se veía borrosa:** en el móvil se dibujaba con un tercio de los puntos de la pantalla; entre dos imágenes
+  se mezclaban las dos; al bajar se añadía un desenfoque; el encuadre del móvil ampliaba la escena un 27 % de más; y un
+  velo claro la cubría entera detrás de los textos.
+- **Nitidez:** fotogramas nuevos a 2560 × 1440, con un juego propio para el móvil y otro en 4K para pantallas grandes. En
+  el móvil se dibuja con todos los puntos de la pantalla: de 683 × 1477 a 1170 × 2532 en uno de 390 × 844.
+- **Movimiento:** se usan los 283 fotogramas en vez de la mitad, y entre uno y otro se calcula el movimiento real. La
+  película sigue al scroll y frena sin rebotar, y al parar termina siempre en un fotograma entero.
+- **Cambio de imágenes:** nunca se ven dos a la vez. Donde el vídeo original fundía dos escenas, ahora se abre una esfera de
+  cristal y se entra por ella en la siguiente.
+- **Textos:** la luz solo cambia detrás de las letras, renglón a renglón. El resto de la película queda limpio.
+- **Móvil:** se ve la escena completa y, debajo, su reflejo.
+- **Peso:** la portada pesa lo mismo al abrirla (2,3 MB en el móvil). Recorrida entera en el móvil baja 7 MB; antes, 3,2 MB.
+- **Comprobado en local:** 540 páginas; contraste de más de 2.000 renglones en móvil, tableta y ordenador, ninguno
+  por debajo de lo exigido; accesibilidad sin avisos en seis páginas; velocidad en móvil 98 de 100, igual que la publicada;
+  giro de pantalla, cambio de tamaño, diagnóstico y calculadora sin errores.
+- **Sin comprobar:** la fluidez en un móvil real. Aquí no hay tarjeta gráfica.
+- **Archivos antiguos:** los fotogramas `m`, `n`, `h` y `mov.avif` se quedan una versión más, para quien tenga guardada la
+  página anterior.
+
 ## 2026-12-23 · Textos legales: palabras aclaradas
 
 - **Estado:** publicado el 23-12-2026. Versión `dff9ebb` en `main`; la anterior queda en `bbd99cc`.
