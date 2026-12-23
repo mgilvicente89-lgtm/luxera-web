@@ -1,6 +1,7 @@
 /* LuXera Digital · Universo LuXera
    La película avanza con el scroll. Entre un fotograma y el siguiente se calcula el movimiento real, así que no va a saltos;
    tiene profundidad (se mueve con el cursor), polvo de estrellas que forma la X de LuXera y esferas de cristal que la refractan.
+   Toda la página es de día, con luz clara. Al llegar al cierre anochece, y las estrellas dibujan la X.
    Sin WebGL2 va la versión sencilla, fotograma a fotograma. Con ahorro de datos o "reducir movimiento", una imagen fija. */
 (function(){
 'use strict';
@@ -44,11 +45,14 @@ function avanza(n){var dt=Math.min(.05,Math.max(.001,(n-ant)/1000)),y=W.scrollY,
 
 /* ================= versión completa: WebGL2 ================= */
 var VS='#version 300 es\nin vec2 q;out vec2 v;void main(){v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}';
-var FS='#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform sampler2D A,B,M,G;uniform vec4 C,Q,P,E;uniform vec3 F;uniform vec2 X;uniform vec4 L[14],K;uniform int N;uniform float ra,lod;'+
+var FS='#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform sampler2D A,B,M,G;uniform vec4 C,Q,P,E;uniform vec3 F;uniform vec2 X,Y;uniform vec4 L[14],K;uniform int N;uniform float ra,lod;'+
 'float tr(float x){x=(x*255.-128.)/127.;return sign(x)*x*x*.2;}'+
 'float ba(vec2 u,float n){vec2 q=clamp(u,vec2(.006,.011),vec2(.994,.989));return textureLod(M,(vec2(mod(n,21.),floor(n/21.))+q)/21.,0.).r;}'+
 'vec3 peli(vec2 u,vec2 f,float t,float l){vec2 a=u-t*f,b=u+(1.-t)*f;a.x=(a.x-Q.x)/Q.z+.5;b.x=(b.x-Q.y)/Q.z+.5;vec3 c=textureLod(A,a,l).rgb;return t<.001?c:mix(c,textureLod(B,b,l).rgb,t);}'+
-'float az(vec2 s){return fract(sin(dot(s,vec2(12.9898,78.233)))*43758.5453);}'+
+'float az(vec2 s){vec3 q=fract(vec3(s.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}'+
+/* luz de día: la misma cuenta que --dia y .cine::after en css/lx.css, para que la foto y la película casen */
+'vec3 dia(vec3 c){return mix(clamp(mat3(0.8416,0.0736,0.1807,0.3848,1.0133,0.2202,-0.0764,0.0630,0.7491)*c,0.,1.),vec3(.969,.933,.910),.24);}'+
+'vec3 noche(vec3 c){c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.25);return c*c*vec3(.50,.43,.41)+c*vec3(.10,.080,.073)+vec3(.060,.042,.034);}'+
 'void main(){vec2 s=v;float le=0.,bo=0.,so=0.;'+
 'for(int i=0;i<N;i++){vec4 l=L[i];vec2 d=(v-l.xy)*vec2(ra,1.);float r=length(d)/l.z;if(r<1.){float r2=r*r;vec2 n=l.xy+(v-l.xy)*(.60+.62*r2*r2);s=mix(s,n,l.w);le=l.w;bo=pow(r,5.)*l.w;so=(d.y/l.z*.5+.5)*l.w;}else if(r<1.5)so+=.0;}'+
 'vec2 u=C.zw+s*C.xy,f=vec2(0.);float t=F.y,k=F.x*3.;'+
@@ -56,24 +60,28 @@ var FS='#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform samp
 'vec3 c=vec3(0.);float w=abs(E.x);'+
 'if(w>.05){vec2 ce=C.zw+vec2(.5,.46)*C.xy;float s1=0.,j=az(gl_FragCoord.xy);for(int i=0;i<6;i++){float q=(float(i)+j)/6.,h=1.-q*.6;c+=peli(mix(u,ce,q*E.x*.10),f,t,lod+q*w*1.5)*h;s1+=h;}c/=s1;}'+
 'else{c=peli(u,f,t,lod+le*.6);if(Q.w>.001){vec2 g=vec2((u.x-Q.x)/Q.z+.5,u.y);c=mix(c,textureLod(G,g,max(0.,lod+F.z*0.+X.y)).rgb,Q.w);}}'+
-'vec3 g=peli(u,f,t,5.5);c+=max(g-.50,0.)*vec3(.62,.50,.40);'+
-'float dl=length((v-P.zw)*vec2(ra,1.));c+=c*vec3(1.,.84,.66)*exp(-dl*dl*9.)*.34*E.w;'+
-'float mx=max(c.r,max(c.g,c.b));if(mx>.78){float y=.78+.22*(1.-exp(-(mx-.78)*3.6));c*=y/mx;c*=mix(vec3(1.),vec3(1.,.935,.83),smoothstep(.76,.97,y));}'+
-'c*=1.-le*.13;c+=vec3(1.,.80,.62)*bo*.26+vec3(1.,.93,.84)*le*pow(1.-so,3.)*.12;'+
-'vec2 vi=v-.5;c*=1.-dot(vi,vi)*.42;'+
-'if(K.w>.001){vec2 kd=(v-K.xy)*vec2(ra,1.)/K.z;c=mix(c,c*vec3(.26,.20,.17),K.w*exp(-dot(kd,kd)));}'+
-'if(E.z<1.){float d=length((v-K.xy)*vec2(ra,1.)),r=E.z*E.z*(ra+1.3)*.72;float a=1.-smoothstep(r*.72,r+.001,d);c=mix(vec3(.082,.053,.036)+vec3(.20,.125,.085)*exp(-d*d*4.5),c,a);c+=vec3(1.,.72,.45)*exp(-pow((d-r*.9)*9.,2.))*.5*smoothstep(0.,.12,E.z)*(1.-E.z);}'+
-'c+=(az(gl_FragCoord.xy+E.y)-.5)*.014;o=vec4(c,1.);}';
-var VP='#version 300 es\nin vec2 q;in vec4 s;in vec3 h;uniform vec2 R,P;uniform float T,Z,V;uniform vec4 X;out vec2 c;out vec4 k;'+
+/* n: 0 de día, 1 de noche; Y es la altura del horizonte y lo que tarda en anochecer */
+'float n=smoothstep(Y.x,Y.x+Y.y,v.y);vec3 g=peli(u,f,t,5.5);c=n<.001?dia(c):n>.999?noche(c):mix(dia(c),noche(c),n);c+=max(g-.55,0.)*mix(vec3(.12),vec3(.26,.22,.205),n);'+
+'float hz=(v.y-Y.x-Y.y*.42)/(Y.y*.55);c+=vec3(.15,.090,.088)*exp(-hz*hz)*.6;'+
+'float dl=length((v-P.zw)*vec2(ra,1.));c+=mix(vec3(.10,.096,.092),c*vec3(.42,.36,.34),n)*exp(-dl*dl*9.)*E.w;'+
+'float mx=max(c.r,max(c.g,c.b));if(mx>.93){float y=.93+.07*(1.-exp(-(mx-.93)*10.));c*=y/mx;}'+
+'c*=1.-le*mix(.02,.13,n);c+=vec3(1.,.94,.91)*bo*.24+vec3(1.,.97,.95)*le*pow(1.-so,3.)*.12;'+
+'vec2 vi=v-.5;c*=1.-dot(vi,vi)*mix(.05,.42,n);'+
+'if(K.w>.001){vec2 kd=(v-K.xy)*vec2(ra,1.)/K.z;c=mix(c,mix(mix(c,vec3(.965,.930,.908),.66),c*vec3(.30,.25,.23),n),K.w*exp(-dot(kd,kd)));}'+
+'if(E.z<1.){float d=length((v-K.xy)*vec2(ra,1.)),r=E.z*E.z*(ra+1.3)*.72;float a=1.-smoothstep(r*.72,r+.001,d);c=mix(vec3(.937,.902,.878)+vec3(.045,.060,.068)*exp(-d*d*4.5),c,a);c+=vec3(1.)*exp(-pow((d-r*.9)*9.,2.))*.30*smoothstep(0.,.12,E.z)*(1.-E.z);}'+
+'c+=(az(gl_FragCoord.xy+fract(E.y)*61.)-.5)*.010;o=vec4(c,1.);}';
+var VP='#version 300 es\nin vec2 q;in vec4 s;in vec3 h;uniform vec2 R,P,Y;uniform float T,Z,V;uniform vec4 X;out vec2 c;out vec4 k;out float w;'+
 'void main(){float z=fract(s.z-Z*(.6+.8*s.w));vec2 a=s.xy*(.36/(.10+z*.9));a+=P*vec2(-.10,.08)*(1.-z);float al=smoothstep(1.,.72,z)*smoothstep(0.,.10,z);float ta=mix(.8,2.5,s.w*s.w*s.w)*(.55+.75*(1.-z));'+
 'float m=smoothstep(h.z*.45,h.z*.45+.55,X.w);vec2 b=X.xy+h.xy*X.z*vec2(R.y/R.x,1.);b+=vec2(sin(T*1.1+s.z*40.),cos(T*.9+s.w*40.))*.004;vec2 pos=mix(a,b,m);pos.y=mix(a.y,b.y,m);'+
 'float bri=.55+.45*sin(T*(.6+s.w*1.8)+s.z*60.);al=mix(al*bri*(.30+.45*min(1.,abs(V)*7.)),.55+.45*bri,m);ta=mix(ta,mix(.9,2.2,s.w),m);'+
 'vec2 dn=normalize(a*vec2(R.x/R.y,1.)+1e-4);float es=1.+abs(V)*34.*(1.-z)*(1.-m);vec2 g=q*ta*3.;g.x*=es;vec2 of=dn*g.x+vec2(-dn.y,dn.x)*g.y;'+
-'c=q;k=vec4(s.w>.64?vec3(1.,.76,.66):s.w>.14?vec3(1.,.82,.54):vec3(1.,.94,.84),al/(1.+abs(V)*3.));gl_Position=vec4(pos+of*2./R,0.,1.);}';
-var FP='#version 300 es\nprecision mediump float;in vec2 c;in vec4 k;out vec4 o;void main(){float d=dot(c,c);if(d>1.)discard;float a=exp(-d*9.)+exp(-d*2.6)*.16*(1.-d);o=vec4(k.rgb*a*k.a,1.);}';
+/* de noche brillan (suman luz); de día son polvo de nácar y de espresso, que se ve sobre claro */
+'float ny=smoothstep(Y.x,Y.x+Y.y,.5-pos.y*.5);vec3 kn=s.w>.64?vec3(1.,.83,.77):s.w>.14?vec3(1.,.91,.86):vec3(1.,.97,.94),kd=mix(s.w>.42?vec3(1.,.99,.98):vec3(.52,.37,.30),vec3(.20,.125,.09),m);'+
+'w=1.-ny;c=q;k=vec4(mix(kd,kn,ny),al/(1.+abs(V)*3.));gl_Position=vec4(pos+of*2./R,0.,1.);}';
+var FP='#version 300 es\nprecision mediump float;in vec2 c;in vec4 k;in float w;out vec4 o;void main(){float d=dot(c,c);if(d>1.)discard;float a=min(1.,(exp(-d*9.)+exp(-d*2.6)*.16*(1.-d))*k.a);o=vec4(k.rgb*a,a*w);}';
 /* los dos trazos de la X del logotipo: x, y, grosor */
 var EQ=[-.915,-.297,0,-.832,-.361,.011,-.73,-.405,.022,-.632,-.422,.034,-.523,-.416,.049,-.427,-.388,.063,-.337,-.342,.076,-.246,-.277,.087,-.171,-.208,.095,-.101,-.134,.099,-.028,-.049,.1,.038,.032,.099,.112,.12,.097,.183,.197,.093,.258,.268,.086,.345,.334,.077,.432,.382,.066,.526,.413,.053,.634,.425,.037,.733,.412,.023,.836,.369,.011,.92,.302,0,-1.076,.306,0,-.987,.373,.01,-.878,.419,.02,-.773,.437,.031,-.657,.431,.042,-.556,.404,.052,-.459,.36,.061,-.359,.297,.07,-.273,.228,.076,-.192,.154,.081,-.109,.068,.083,-.035,-.012,.084,.044,-.101,.082,.116,-.183,.079,.19,-.262,.074,.275,-.346,.067,.357,-.417,.059,.445,-.479,.049,.549,-.532,.037,.651,-.563,.026,.767,-.572,.013,.878,-.554,0];
-var gl,pF,pP,uF={},uP={},T={},libres=[],haciendo={},pend=[],TF,atlas=0,fija={k:-1,m:0,t:null,pide:-1},w=1,h=1,R=1,esc=1,lodB=0,lodG=0,nP=0,vaF,vaP,X={m:0,t:0,x:0,y:0,s:.5},entrada=1,tE=0,lentes=[],med=[],eqs=[],fw,fh;
+var gl,pF,pP,uF={},uP={},T={},libres=[],haciendo={},pend=[],TF,atlas=0,fija={k:-1,m:0,t:null,pide:-1},w=1,h=1,R=1,esc=1,lodB=0,lodG=0,nP=0,vaF,vaP,X={m:0,t:0,x:0,y:0,s:.5},entrada=1,tE=0,lentes=[],med=[],eqs=[],fw,fh,cierre=D.querySelector('.fi:not(.cto)');
 function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x}
 function prog(a,b,u,n){var r=gl.createProgram();gl.attachShader(r,sh(gl.VERTEX_SHADER,a));gl.attachShader(r,sh(gl.FRAGMENT_SHADER,b));gl.linkProgram(r);if(!gl.getProgramParameter(r,gl.LINK_STATUS)){if(W.LXdebug)console.error(gl.getProgramInfoLog(r),gl.getShaderInfoLog(gl.getAttachedShaders(r)[0]),gl.getShaderInfoLog(gl.getAttachedShaders(r)[1]));return null}n.split(' ').forEach(function(x){u[x]=gl.getUniformLocation(r,x)});return r}
 function textura(a,b){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(a)gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(a,b)))+1,gl.RGBA8,a,b);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,a?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);return t}
@@ -83,7 +91,7 @@ function prepara(){try{gl=cv.getContext('webgl2',{alpha:false,antialias:false,de
   if(!gl||!W.createImageBitmap||!avif)return false;
   /* sin tarjeta gráfica (la imita el procesador) la versión completa bloquearía la página */
   var ri=gl.getExtension('WEBGL_debug_renderer_info');if(!W.LXdebug&&/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(ri?ri.UNMASKED_RENDERER_WEBGL:gl.RENDERER)))return false;
-  pF=prog(VS,FS,uF,'A B M G C Q P E F X L K N ra lod');pP=prog(VP,FP,uP,'R P T Z V X');if(!pF||!pP)return false;
+  pF=prog(VS,FS,uF,'A B M G C Q P E F X Y L K N ra lod');pP=prog(VP,FP,uP,'R P Y T Z V X');if(!pF||!pP)return false;
   var bq=gl.createBuffer();vaF=gl.createVertexArray();gl.bindVertexArray(vaF);gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(pF,'q');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
   /* estrellas */
   var x=7;function az(){x=(x*16807)%2147483647;return x/2147483647}
@@ -115,10 +123,10 @@ function pinta(n,dt){var a=Math.floor(p+1e-4),t=p-a;if(t<.002)t=0;quiero(a,1);if
   quieta(n,dt);var tm=(n-t0)/1000;
   gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.useProgram(pF);gl.bindVertexArray(vaF);
   [T[i0],T[i1],TF,fija.t||T[i0]].forEach(function(x,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x)});
-  gl.uniform4f(uF.C,sx,sy,cx-sx/2,.5-sy/2);gl.uniform4f(uF.Q,movil?fA:.5,movil?fB:.5,cw,fija.k===i0&&!t?fija.m:0);gl.uniform4f(uF.P,pun[0],pun[1],luz[0],luz[1]);gl.uniform4f(uF.E,vel,tm%97,entrada,fLuz);gl.uniform3f(uF.F,i0,t,atlas);gl.uniform2f(uF.X,0,lodG);gl.uniform1f(uF.ra,a2);gl.uniform1f(uF.lod,lodB);
+  gl.uniform4f(uF.C,sx,sy,cx-sx/2,.5-sy/2);gl.uniform4f(uF.Q,movil?fA:.5,movil?fB:.5,cw,fija.k===i0&&!t?fija.m:0);gl.uniform4f(uF.P,pun[0],pun[1],luz[0],luz[1]);gl.uniform4f(uF.E,vel,tm%97,entrada,fLuz);gl.uniform3f(uF.F,i0,t,atlas);gl.uniform2f(uF.X,0,lodG);var hy=cierre?cierre.getBoundingClientRect().top/cine.clientHeight:9,hf=Math.min(.24,190/cine.clientHeight);gl.uniform2f(uF.Y,hy,hf);gl.uniform1f(uF.ra,a2);gl.uniform1f(uF.lod,lodB);
   var ls=U.lentes.concat(lentes),nl=Math.min(14,ls.length),fl=new Float32Array(56),ch=cine.clientHeight,cwi=cine.clientWidth,fv=1-Math.min(1,Math.abs(vel)*5);for(var i=0;i<nl;i++){fl[i*4]=ls[i][0]/cwi;fl[i*4+1]=ls[i][1]/ch;fl[i*4+2]=ls[i][2]/ch;fl[i*4+3]=ls[i][3]*(ls[i][4]?1:fv)}gl.uniform4fv(uF.L,fl);gl.uniform1i(uF.N,nl);gl.uniform4f(uF.K,X.x*.5+.5,.5-X.y*.5,Math.max(.05,X.s*.62),entrada<1?0:X.m*.92);
   gl.drawArrays(gl.TRIANGLES,0,3);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(pP);gl.bindVertexArray(vaP);gl.uniform2f(uP.R,w/R,h/R);gl.uniform2f(uP.P,pun[0],pun[1]);gl.uniform1f(uP.T,tm);gl.uniform1f(uP.Z,Z%1000);gl.uniform1f(uP.V,vel+(entrada<1?Math.sin(Math.PI*Math.min(1,entrada*1.15))*.75:0));gl.uniform4f(uP.X,X.x,X.y,X.s,X.m);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nP);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(pP);gl.bindVertexArray(vaP);gl.uniform2f(uP.Y,hy,hf);gl.uniform2f(uP.R,w/R,h/R);gl.uniform2f(uP.P,pun[0],pun[1]);gl.uniform1f(uP.T,tm);gl.uniform1f(uP.Z,Z%1000);gl.uniform1f(uP.V,vel+(entrada<1?Math.sin(Math.PI*Math.min(1,entrada*1.15))*.75:0));gl.uniform4f(uP.X,X.x,X.y,X.s,X.m);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nP);
   return true}
 /* la X de estrellas: al entrar por primera vez y en el cierre de cada página */
 function equis(dt,n){var i,r,q=null,v=0;if(entrada<1){tE+=dt;entrada=tE<.55?0:Math.min(1,(tE-.55)/1.25);X.x=movil?0:.40;X.y=movil?.46:.10;X.s=movil?.42:.62;X.m=tE<.5?Math.min(1,.35+tE*1.6):Math.max(0,1-(tE-.5)/.55);return}
@@ -141,10 +149,10 @@ function bucle(n){raf=0;if(D.hidden)return;var act=n-ultimo<900||p!==meta||vel||
   raf=requestAnimationFrame(bucle)}
 
 /* ================= versión sencilla: un fotograma cada vez ================= */
-var cx,dibujado=-1,imgs={};
+var cx,dibujado=-1,imgs={},DIA='saturate(.64) hue-rotate(-9deg) brightness(1.15)';   // los de --dia en css/lx.css
 function dibuja2d(){if(gl===null&&!cx){var c=D.createElement('canvas');cv.replaceWith(c);cv=c}if(!cx){cx=cv.getContext('2d',{alpha:false});talla2d()}
   var k=Math.round(p),b=-1;for(var i=0;i<=K1-K0;i++){if(blob[k-i]){b=k-i;break}if(blob[k+i]){b=k+i;break}}if(b<0||b===dibujado)return;
-  if(imgs[b]){var g=imgs[b];if(g===1)return;var iw=g.naturalWidth,ih=g.naturalHeight,W2=cv.width,H2=cv.height,e=Math.max(W2/iw,H2/ih),dw=iw*e,dh=ih*e,fx=movil?.5:foco(b),ox=Math.min(0,Math.max(W2-dw,W2/2-dw*fx));cx.drawImage(g,ox,(H2-dh)/2,dw,dh);dibujado=b;if(!cv.classList.contains('on')){cv.classList.add('on');abre()}return}
+  if(imgs[b]){var g=imgs[b];if(g===1)return;var iw=g.naturalWidth,ih=g.naturalHeight,W2=cv.width,H2=cv.height,e=Math.max(W2/iw,H2/ih),dw=iw*e,dh=ih*e,fx=movil?.5:foco(b),ox=Math.min(0,Math.max(W2-dw,W2/2-dw*fx));if('filter' in cx)cx.filter=DIA;else cv.style.filter=DIA;cx.drawImage(g,ox,(H2-dh)/2,dw,dh);if('filter' in cx)cx.filter='none';cx.fillStyle='rgba(247,238,232,.24)';cx.fillRect(0,0,W2,H2);dibujado=b;if(!cv.classList.contains('on')){cv.classList.add('on');abre()}return}
   imgs[b]=1;var x=new Image();x.src=URL.createObjectURL(blob[b]);x.decode().then(function(){imgs[b]=x;var ks=Object.keys(imgs);if(ks.length>14){var l=ks.sort(function(a,c){return Math.abs(c-p)-Math.abs(a-p)})[0];if(imgs[l]!==1){URL.revokeObjectURL(imgs[l].src);delete imgs[l]}}despierta()},function(){delete imgs[b]})}
 function talla2d(){var r=Math.min(W.devicePixelRatio||1,1.5);cv.width=Math.round(cine.clientWidth*r);cv.height=Math.round(cine.clientHeight*r);dibujado=-1}
 

@@ -16,7 +16,7 @@ def curva(ps):
     return o
 def mapa(l,act='marbella',enlaces=True):
     c=curva([xy(*p) for p in COSTA]); tierra=c+f'L{AN+40} -40L-40 -40L-40 {AL+40}Z'
-    olas=''.join(f'<path d="{c}" transform="translate({d*.62:.0f} {d})" stroke-opacity="{.34-.045*n:.2f}"/>' for n,d in enumerate((16,36,62,96,138,190,252)))
+    olas=''.join(f'<path d="{c}" transform="translate({d*.62:.0f} {d})" stroke-opacity="{.85-.105*n:.2f}"/>' for n,d in enumerate((16,36,62,96,138,190,252)))
     o=''
     for k,n in ZONAS:
         la,lo,dx,dy,al=PU[k]; x,y=xy(la,lo); si=k==act
@@ -24,6 +24,6 @@ def mapa(l,act='marbella',enlaces=True):
            f'<text x="{x+dx*(1.3 if si else 1):.0f}" y="{y+dy*(1.15 if si else 1):.0f}"{"" if al=="s" else " text-anchor=middle" if al=="m" else " text-anchor=end"}>{e(n)}</text>')
         o+=(f'<a href="{r(f"/zonas/{k}/",l)}" class="{"si" if si else ""}"{" aria-current=page" if si and enlaces==2 else ""}>{t}</a>' if enlaces else f'<g class="{"si" if si else ""}">{t}</g>')
     ax,ay=xy(*PU[act][:2])
-    return (f'<div class="mapa" style="--mx:{ax/AN:.3f};--my:{ay/AL:.3f}"><svg viewBox="0 0 {AN} {AL}" role="group" aria-label="{e(("Mapa orientativo de la Costa del Sol","Approximate map of the Costa del Sol","Übersichtskarte der Costa del Sol","Overzichtskaart van de Costa del Sol","Carte indicative de la Costa del Sol")[ix(l)])}">'
-            f'<defs><linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3e2a"/><stop offset=".55" stop-color="#3a2619"/><stop offset="1" stop-color="#2a1a11"/></linearGradient><radialGradient id="ms" cx="{ax/AN:.2f}" cy="{min(ay/AL+.12,1):.2f}" r=".7"><stop offset="0" stop-color="#7a5534"/><stop offset=".45" stop-color="#2b1a10"/><stop offset="1" stop-color="#120a06"/></radialGradient></defs>'
-            f'<rect width="{AN}" height="{AL}" fill="url(#ms)"/><g fill="none" stroke="#dcc093" stroke-width="1.4">{olas}</g><path d="{tierra}" fill="url(#mt)"/><path d="{c}" fill="none" stroke="#dcc093" stroke-width="2.6"/>{o}</svg></div>')
+    return (f'<div class="mapa" style="--mx:{ax/AN:.3f};--my:{ay/AL:.3f}"><svg viewBox="0 0 {AN} {AL}" preserveAspectRatio="xMidYMid slice" role="group" aria-label="{e(("Mapa orientativo de la Costa del Sol","Approximate map of the Costa del Sol","Übersichtskarte der Costa del Sol","Overzichtskaart van de Costa del Sol","Carte indicative de la Costa del Sol")[ix(l)])}">'
+            f'<defs><linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf6"/><stop offset=".55" stop-color="#f3e7df"/><stop offset="1" stop-color="#e8d6cb"/></linearGradient><radialGradient id="ms" cx="{ax/AN:.2f}" cy="{min(ay/AL+.12,1):.2f}" r=".7"><stop offset="0" stop-color="#efe3dc"/><stop offset=".45" stop-color="#d3bfb4"/><stop offset="1" stop-color="#bda59a"/></radialGradient></defs>'
+            f'<rect width="{AN}" height="{AL}" fill="url(#ms)"/><g fill="none" stroke="#fff" stroke-width="1.6">{olas}</g><path d="{tierra}" fill="url(#mt)"/><path d="{c}" fill="none" stroke="#8d6453" stroke-width="2.4"/>{o}</svg></div>')

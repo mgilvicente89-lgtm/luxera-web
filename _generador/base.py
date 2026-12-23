@@ -213,9 +213,20 @@ def frances(h):
         if i%2: tr[i]=t(x) if re.match(r'<script[^>]*type="application/(?:ld\+)?json"',x) else x
         else: tr[i]=re.sub(r'(<h[123][^>]*>)([\s\S]*?)(</h[123]>)',tit,re.sub(r'(>)([^<]+)',lambda m:m.group(1)+t(m.group(2)),x))
     return ''.join(tr)
+# ---------- palabras muy largas (alemán y neerlandés): si no caben en su línea, se parten por donde toca ----------
+LARGAS={'de':'Angebots|anfrage Angebots|anfragen Anreise|informationen Antwort|geschwindigkeit automati|sieren Besichtigungs|termin Buchungs|bestätigung Eigentümer|bericht Eigentümer|berichte Ferien|vermietung Ferien|wohnungen Gesundheits|daten Immobilien|agenturen Immobilien|marketing Immobilien|verwaltung Innen|architektur Kampagnen|qualität Kauf|interessenten Marken|positionierung Maß|geschneidertes meist|verkauften meist|verkauftes Produktions|firmen Reservierungs|anrufe Reservierungs|assistent Sichtbarkeits|karte Sprach|assistent Sprach|assistentin Telefon|assistent unbe|antwortet Unternehmens|profil Urteils|vermögen Verantwortungs|volle Verantwortungs|voller veröffentlichungs|fertig Veröffent|lichung wahr|genommen Vertriebs|automatisierung Villen|renovierung',
+ 'nl':'aankomst|informatie advocaten|kantoren automati|seren beschikbaar|heid besparings|calculator campagne|kwaliteit content|verbeteringen eigenaars|rapport gezondheids|gegevens interieur|ontwerp Merk|positionering offerte|aanvraag onbe|antwoord oordeels|vermogen premium|sectoren productie|bedrijven Reactie|snelheid reserverings|assistent spraak|assistent stem|assistent Tandarts|praktijken telefoon|assistent vaccinatie|herinneringen vakantie|appartementen vakantie|verhuur Vastgoed|beheer Vastgoed|marketing zichtbaarheids|kaart'}
+def largas(h,l):
+    d={w.replace('|','').lower():w.index('|') for w in LARGAS[l].split()}
+    r=re.compile(r'(?<![\w-])((?:[A-Za-zÀ-ÿ]+-)?)('+'|'.join(sorted(d,key=len,reverse=True))+r')([.,:;?!]*)(?![\w-])',re.I)
+    def p(m): i=d[m.group(2).lower()]; return f'<span class="pl">{m.group(1)}{m.group(2)[:i]}&shy;{m.group(2)[i:]}{m.group(3)}</span>'
+    def t(m): return m.group(1)+re.sub(r'(>|^)([^<]+)',lambda n:n.group(1)+r.sub(p,n.group(2)),m.group(2))+m.group(3)
+    tr=re.split(r'(<(?:script|style)\b[\s\S]*?</(?:script|style)>)',h)
+    return ''.join(x if i%2 else re.sub(r'(<h[1-4]\b[^>]*>)([\s\S]*?)(</h[1-4]>)',t,x) for i,x in enumerate(tr))
 def escribe(url,h):
     if url.startswith('/fr/'): h=frances(h)
     h=encaja(h)
+    if url[:4] in ('/de/','/nl/'): h=largas(h,url[1:3])
     p=RAIZ+(url+'index.html' if url.endswith('/') else url); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(h)
 # ---------- piezas de contenido ----------
 def cab(h,p='',dos=False,tag='h2',ide=''): return f'<div class="cab{" dos" if dos else ""}" data-ap><{tag}{f" id={ide}" if ide else ""}>{e(h)}</{tag}>{f"<p>{p}</p>" if p else ""}</div>'
