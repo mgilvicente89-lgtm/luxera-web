@@ -158,6 +158,8 @@ button{cursor:pointer}
 .b.peq{min-height:2.75rem;padding:.55rem 1.2rem;font-size:.75rem;letter-spacing:.11em}
 .b[disabled]{opacity:.45;cursor:not-allowed}
 .acc{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+/* el botón de empezar guarda su sitio mientras cargan las funciones: al aparecer no empuja el texto */
+.acc>[data-an][hidden]{display:inline-flex!important;visibility:hidden}
 .en{display:inline-flex;align-items:center;gap:.5em;min-height:2.75rem;font-weight:600;color:var(--fo);text-decoration:none}
 .en span{background:linear-gradient(var(--oro),var(--oro)) 0 100%/100% 1px no-repeat;padding-bottom:.15em;transition:background-size .3s var(--ease)}
 .en:hover span{background-size:0 1px}
