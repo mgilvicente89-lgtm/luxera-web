@@ -5,9 +5,11 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
-## 2026-12-23 · Propuesta: titulares con dos tamaños y tono intermedio
+## 2026-12-23 · Titulares con dos tamaños y tono intermedio
 
-- **Estado:** SIN PUBLICAR. Está en la rama de trabajo, pendiente del sí de María.
+- **Estado:** publicado el 23-12-2026. Versión `a0efcf2` en `main`; la anterior queda en `4a1fb72`.
+- **Aprobado por:** María, 23-12-2026: «Publica los cambios», después de ver tres imágenes con la web de antes, la
+  publicada y la propuesta.
 - **Por qué:** María, 23-12-2026: los titulares «todo en el mismo tamaño» y el color «demasiado claro», sin
   «término medio».
 - **No cambia:** ninguna palabra. Se han comparado las 540 páginas con la web publicada: 0 textos distintos.
@@ -24,8 +26,11 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 **Comprobado en local:** 540 páginas en 10 anchos de pantalla, de 320 a 1920 píxeles: ningún titular se sale y
 ninguna página es más ancha que la pantalla. Contraste en 24 plantillas, en ordenador y en móvil. 0 avisos de
-accesibilidad. Sin errores de navegador en 19 páginas. Lighthouse móvil de la portada: 97, 100, 100 y 100.
-Sin probar en móviles reales.
+accesibilidad. Sin errores de navegador en 19 páginas. Sin probar en móviles reales.
+
+**Comprobado en directo:** 540 de 540 páginas y 19 de 19 archivos de estilo y programa coinciden con lo aprobado.
+Portada recorrida entera en móvil y en ordenador, sin errores y sin llamar a terceros antes de aceptar cookies.
+Lighthouse móvil de la portada: 100 en velocidad, accesibilidad, buenas prácticas y SEO.
 
 ## 2026-12-23 · Imagen al enviar un enlace
 

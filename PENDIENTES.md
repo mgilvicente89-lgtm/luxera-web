@@ -18,7 +18,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 5 | Permiso de los clientes que aparecen con nombre en Proyectos: dado por bueno por María al publicar. Falta el de las personas que salen en fotos y vídeos. | [POR CONFIRMAR] |
 | 6 | Borrar los archivos de la web antigua que ya no se usan (CSS y JS de la raíz, tipografías e imágenes). Siguen en línea y ninguna página los carga. | [POR CONFIRMAR] |
 | 7 | Limpiar el historial de la rama de trabajo. | [POR CONFIRMAR] |
-| 34 | Publicar los titulares con dos tamaños y el tono intermedio. Está terminado en la rama de trabajo. | Bloqueado: falta el sí de María |
+| 34 | Publicar los titulares con dos tamaños y el tono intermedio. | Hecho el 23-12-2026 |
 
 ## Mensaje, servicios y proyectos
 
@@ -71,7 +71,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 32 | Search Console: mapa del sitio reenviado el 23-12-2026 con el sí de María. Queda vigilar posiciones e indexación las primeras semanas. | Pendiente: revisar a mediados de enero |
 | 33 | Abrir una vez la prueba del asistente en luxera-digital.es: desde el entorno de trabajo no se puede cargar ElevenLabs. | Pendiente |
 | 35 | Correo del dominio: completar los registros SPF, DKIM y DMARC en el proveedor del dominio. No depende de la web. | Pendiente |
-| 36 | Si se aprueba el tono intermedio: rehacer las imágenes para compartir con ese tono y subir `VOG`. | Pendiente |
+| 36 | Imágenes para compartir: siguen con el tono claro anterior. Rehacerlas con el tono intermedio y subir `VOG`. | [POR CONFIRMAR] |
 
 ## Hecho en esta revisión (2026-12-22)
 

@@ -5,7 +5,7 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
-## 2026-12-23 · Titulares con dos tamaños y tono intermedio (propuesta, sin publicar)
+## 2026-12-23 · Titulares con dos tamaños y tono intermedio
 
 39. **El corte de cada titular lo decide el generador.** `dos()`, en `_generador/base.py`, separa la parte grande de
     la pequeña por la puntuación y por el sentido. Donde no acierta, manda `_generador/contenido/titulares.json`:
