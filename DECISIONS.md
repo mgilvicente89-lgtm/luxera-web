@@ -19,6 +19,12 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     al pasar de un modo a otro.
 43. **Mapa de zonas.** `mapa.py` calcula lo que ocupa cada etiqueta. En el móvil centra la zona de la página y quita
     las vecinas que no caben enteras.
+44. **El hueco grande del blog cambia solo.** Los artículos que faltan por salir van en `<template data-gr="fecha">`:
+    el navegador no los pinta ni descarga sus imágenes. `js/paginas.js` pone el más reciente al llegar su fecha y
+    devuelve el anterior a la lista, donde espera escondido con `data-pub="9"`. Funciona aunque el navegador tenga
+    guardada la versión anterior de la página o del archivo, así que no hace falta subir `V`.
+45. **Lo que aparece con JavaScript reserva su sitio.** `.acc>[data-an][hidden]` no se ve ni se puede pulsar, pero
+    ocupa lo mismo. Así el texto no se mueve cuando el botón queda listo.
 
 ## 2026-12-23 · Imágenes para compartir
 

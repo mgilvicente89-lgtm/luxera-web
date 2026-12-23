@@ -42,20 +42,25 @@ def minutos(s,l):
     return max(2,math.ceil(n/210)),n
 def bola(s,sizes,ya=False):
     v=BM[s][1]; return mun(v[2:],sizes,ya) if v.startswith('m:') else esf(v,sizes,ya)
-def fecha_(s,l):
-    f=cuando(s); return f'<time datetime="{f}"{"" if sale(s) else f" data-pub={f} hidden"}>{dia(f,l)}</time>'
-def meta(s,l): return f'<p class="bl-m"><span>{e(b_("t-"+BM[s][0],l))}</span>{fecha_(s,l)}<span>{e(b_("min",l).replace("{n}",str(minutos(s,l)[0])))}</span></p>'
+def fecha_(s,l,ya=False):
+    f=cuando(s); return f'<time datetime="{f}"{"" if ya or sale(s) else f" data-pub={f} hidden"}>{dia(f,l)}</time>'
+def meta(s,l,ya=False): return f'<p class="bl-m"><span>{e(b_("t-"+BM[s][0],l))}</span>{fecha_(s,l,ya)}<span>{e(b_("min",l).replace("{n}",str(minutos(s,l)[0])))}</span></p>'
 SV_={'buscar':'seo','ia':'asistentes','web':'web','clientes':'publicidad'}   # tema -> servicio, para el tema que aún no tiene artículos publicados
 def vacio(l): return ''.join(f'<div class="bl-0 vd" data-cero="{k}" hidden><p>{e(b_("cero",l))}</p>{enl(ns(SV_[k],l),rs(SV_[k],l))}</div>' for k,_ in TEM if not any(sale(s) and BM[s][0]==k for s in POST))
-def ficha(s,l,tag='h3'):
-    f=cuando(s); return f'<li class="bl-c" data-tema="{BM[s][0]}"{"" if sale(s) else f" data-pub={f} hidden"}><a class="tc vd" data-3d="6" href="{r(ruta(s),l)}"><div class="tc-i cielo">{bola(s,"(max-width:699px) 84vw, 27vw")}</div><div class="tc-t">{meta(s,l)}<{tag}>{e(h1(s,l))}</{tag}><p>{e(desc(s,l))}</p></div></a></li>'
+def ficha(s,l,tag='h3',grande_=False):
+    'la del hueco grande también va en la lista, escondida con la marca 9: paginas.js la enseña cuando otro ocupa su sitio'
+    f='9' if grande_ else cuando(s); return f'<li class="bl-c" data-tema="{BM[s][0]}"{"" if sale(s) and not grande_ else f" data-pub={f} hidden"}><a class="tc vd" data-3d="6" href="{r(ruta(s),l)}"><div class="tc-i cielo">{bola(s,"(max-width:699px) 84vw, 27vw")}</div><div class="tc-t">{meta(s,l)}<{tag}>{e(h1(s,l))}</{tag}><p>{e(desc(s,l))}</p></div></a></li>'
+def grande(s,l):
+    'el hueco grande de arriba, para el artículo más reciente'
+    return f'<a class="bl-d vd vb" data-3d="3" data-tema="{BM[s][0]}" href="{r(ruta(s),l)}"><div class="bl-dt">{meta(s,l,True)}<h2>{e(h1(s,l))}</h2><p>{e(BP[s]["k"][ix(l)])}</p><span class="en"><span>{e(b_("leer",l))}</span>{F}</span></div><div class="bl-di">{bola(s,"(max-width:899px) 74vw, 34vw",True)}</div></a>'
 def indice(l):
     es='/blog/'; url=r(es,l); m=camino(l,(None,u('blog',l))); d0=H[url]; t,d=lim(d0['title'],l),lim(d0['desc'],l); ya=[s for s in POST if sale(s)]; g=ya[0]
     orb=f'<div class="bv bl-o"><div data-lente=".7">{esf("pluma","(max-width:899px) 78vw, 40vw",True)}</div><ul class="bv-t">'+''.join(f'<li><button type="button" data-ir="{k}">{esfp(ic)}<span>{e(b_("t-"+k,l))}</span></button></li>' for k,ic in TEM)+'</ul></div>'
     c=cabeza(l,m,b_('b-h',l),e(b_('b-l',l)),acc=b(b_('leer',l),r(ruta(g),l))+bdiag(l,cls='g'),mundo=orb)
     f=f'<form class="vfs bl-f" data-ap><fieldset class="vf"><legend>{e(b_("b-g",l))}</legend>'+''.join(f'<label class="op"><input type="radio" name="tema" value="{k}"{" checked" if not k else ""}><span>{e(b_("t-"+(k or "todo"),l))}</span></label>' for k in ('',)+tuple(k for k,_ in TEM))+'</fieldset></form>'
-    dest=f'<a class="bl-d vd vb" data-3d="3" data-tema="{BM[g][0]}" href="{r(ruta(g),l)}"><div class="bl-dt">{meta(g,l)}<h2>{e(h1(g,l))}</h2><p>{e(BP[g]["k"][ix(l)])}</p><span class="en"><span>{e(b_("leer",l))}</span>{F}</span></div><div class="bl-di">{bola(g,"(max-width:899px) 74vw, 34vw",True)}</div></a>'
-    c+=(f'<section class="s a" id="articulos" data-z="articulos"><div class="w" data-blog>{f}<p class="vcu" role="status" data-n="{e(b_("n",l))}" data-1="{e(b_("n1",l))}"></p>{vacio(l)}{dest}<ul class="tcs bl-g">'+''.join(ficha(s,l) for s in POST if s!=g)+'</ul></div></section>')
+    # los que faltan por salir esperan en <template>, que el navegador no pinta ni descarga; paginas.js pone el que toca al llegar su fecha
+    dest=grande(g,l)+''.join(f'<template data-gr="{cuando(s)}">{grande(s,l)}</template>' for s in POST if not sale(s))
+    c+=(f'<section class="s a" id="articulos" data-z="articulos"><div class="w" data-blog>{f}<p class="vcu" role="status" data-n="{e(b_("n",l))}" data-1="{e(b_("n1",l))}"></p>{vacio(l)}{dest}<ul class="tcs bl-g">'+''.join(ficha(s,l,grande_=s==g) for s in POST)+'</ul></div></section>')
     c+=cierre(l)
     ld=[{'@type':'Blog','@id':DOM+url+'#blog','name':t.split(' | ')[0],'url':DOM+url,'inLanguage':l,'publisher':{'@id':DOM+'/#org'},'blogPost':[{'@type':'BlogPosting','headline':h1(s,l),'url':DOM+r(ruta(s),l),'datePublished':cuando(s)} for s in ya]}]
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,ld,tipo='CollectionPage'),js=js_paginas(),cine=(100,141))
