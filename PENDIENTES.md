@@ -1,7 +1,7 @@
 # PENDIENTES · luxera-digital.es
 
 Estado: **Hecho** · **Bloqueado** (falta un dato o una decisión de María) · **[POR CONFIRMAR]**.
-Última revisión: 2026-12-22. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
+Última revisión: 2026-12-23. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
 
 María tiene estas preguntas, con opciones para responder, en su página privada (pestaña «Decisiones»).
 
@@ -12,7 +12,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | # | Pendiente | Estado |
 |---|---|---|
 | 1 | Aprobación expresa de María para publicar. | Bloqueado |
-| 2 | Tono de la web y titulares nuevos de casi todas las páginas. | [POR CONFIRMAR] |
+| 2 | Visto bueno a los colores claros (23-12-2026) y a los titulares nuevos de casi todas las páginas. | [POR CONFIRMAR] |
 | 3 | Páginas legales: titular o empresa, NIF, dirección, registro, juzgados, proveedor de correo y plazos de conservación. Después, revisión de un profesional. | Bloqueado: faltan datos |
 | 4 | Destino de los formularios: WhatsApp y correo (así está) o HubSpot. | [POR CONFIRMAR] |
 | 5 | Permiso de los clientes que aparecen con nombre en Proyectos y de las personas que salen en fotos y vídeos. | [POR CONFIRMAR] |

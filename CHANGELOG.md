@@ -5,6 +5,29 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-23 · Colores claros en la web nueva (sin publicar)
+
+- **Estado:** en la rama de trabajo. No está en luxera-digital.es.
+- **Por qué:** María prefiere los colores de la web anterior, con fondo claro y texto oscuro. Veía demasiado
+  dorado y no quiere naranja. La estructura nueva le gusta y se queda igual.
+- **Aprobado por:** la dirección de color, María (23-12-2026). El resultado y la publicación: **pendiente**.
+
+| Qué cambia | Por qué |
+|---|---|
+| Fondo claro en rosado, beige y gris en todas las páginas. Textos y botones principales en espresso. | Petición de María, con una captura de la web anterior como referencia. |
+| La película se aclara al mostrarla, sin tocar los fotogramas. Naranja fuera; el dorado queda en detalles pequeños. | Mismo scroll y mismo universo, con otra luz. |
+| La parte oscura queda solo al final de cada página, cuando las estrellas forman la X. | «Un poco de los dos», en sus palabras. |
+| 25 esferas de cristal claro con el dibujo en marrón y 42 escenas, hechas de nuevo. | Las de cristal y oro no casaban con el fondo claro. |
+| Mapa de la Costa del Sol, menús, formularios, avisos, orientador e imágenes para compartir, en claro. | Que no quede ninguna pieza de la versión oscura. |
+| Menú de ordenador: al pasar de «Servicios» a «Sectores» ya no se cierra solo. | Era un fallo. |
+| Titulares: ninguna palabra se parte en ordenador ni en móviles de 320 y 390 píxeles. En alemán y neerlandés, las palabras muy largas se dividen con guion por su sitio. | «Que te encuentren» salía cortado en Servicios, y 24 titulares en otros idiomas. |
+| Tres páginas ya no se salen por los lados en móviles de 320 píxeles. | Cifras y listas demasiado anchas. |
+| Botón del boletín centrado y cabecera de contacto con la mujer de la película, como en la web anterior. | Detalles que se vieron al revisar. |
+| Vuelven a los textos «visibilidad», «medir», «analizar» y otras palabras con las que Google ya enseña la web. | Al reescribir se habían perdido en 13 páginas. |
+
+**Comprobado en local:** contraste de más de 15.000 textos en 27 plantillas, en ordenador y en móvil; 0 avisos de
+accesibilidad en 26 plantillas; permiso de cookies, 12 de 12; impresión en blanco. Sin probar en móviles reales.
+
 ## 2026-12-22 · Web nueva (sin publicar)
 
 - **Estado:** nada de este bloque está en luxera-digital.es. Vive en la rama de trabajo

@@ -5,6 +5,19 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-23 · Colores claros
+
+30. **Dos juegos de color en el mismo CSS.** De día, fondo claro y texto espresso: es el valor general. De noche,
+    fondo espresso y texto marfil: solo en la cabecera, el cierre de cada página, el pie y dentro de los vídeos.
+    Las piezas usan variables (`--fo`, `--tx`, `--vb`…), así que cambiar un tono se hace en un sitio.
+31. **La luz se aplica al mostrar la película, no a los fotogramas.** Menos saturación, giro de tono hacia el
+    rosado y una niebla clara. Es el mismo cálculo en los tres modos. Si María quiere otro tono, se cambia
+    `--dia` en `css/lx.css` y su equivalente en `js/universo.js`, sin volver a crear 568 imágenes.
+32. **«Anochece» con el scroll.** Al llegar al cierre, el programa de la película pasa de la luz de día a la de
+    noche, y ahí se dibujan las estrellas y la X.
+33. **Guiones en palabras largas.** En alemán y neerlandés, una lista de unas 70 palabras indica por dónde partirlas
+    (`LARGAS` en `_generador/base.py`). Solo se parten si no caben en su línea.
+
 ## 2026-12-22 · Web nueva
 
 ### Cómo está hecha
@@ -40,8 +53,8 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 12. **Syne e Inter, como estaban.** El CSS antiguo declaraba otras cinco familias; ya no se descargan.
 13. **Los titulares en ruso usan Inter**, porque Syne no tiene alfabeto cirílico.
-14. **Contraste medido sobre la película**, no sobre un color de fondo: detrás de cada texto hay un velo oscuro
-    calculado para el fotograma más claro de su tramo.
+14. **Contraste medido sobre la película**, no sobre un color de fondo: detrás de cada texto hay un velo
+    del color del fondo, calculado para el peor fotograma de su tramo.
 15. **Palabras largas** (alemán y neerlandés): el generador ajusta el tamaño del titular para que quepan en móvil.
     En francés añade los espacios fijos antes de «: ; ? !».
 
