@@ -4,7 +4,7 @@ from base import *
 from portada_txt import P
 from proyectos import foto
 # ancho de la línea más larga del titular, en veces el cuerpo de letra (Syne 800)
-def linea(t): return sum(ANCHO.get(c,260) for c in t)/1000-.035*len(t)
+def linea(t): return sum(ANCHO.get(c,310) for c in t)/1000-.035*len(t)
 ESF_REC=('seo','web','asistentes','integraciones')
 TIPO_FL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>'
 def n_(k,l): return f' data-n="{e(u(k,l))}"'
@@ -68,8 +68,8 @@ def comparador(l,c):
       f'<input type="range" min="0" max="100" value="50" aria-label="{e(c["aria"])}"><i></i><b>{e(c["b1"])}</b><b>{e(c["b2"])}</b></div><p class="cmp-p">{e(c["n"])}</p></div></section>')
 def portada(l):
     p=P[l]; h=p['h1']
-    lin=''.join(f'<span class="l">{e(x)}{" " if n<len(h)-1 else ""}</span>' for n,x in enumerate(h))
-    he=(f'<section class="po" data-z="portada" data-f="0,5"{n_("inicio",l)}><div class="w"><h1 style="--k:{max(map(linea,h))+.1:.2f}"><span class="eb">{e(p["eb"])}</span> {lin}</h1><div class="po-f"><p>{e(p["p"])}</p><div class="acc">{bdiag(l)}<a class="b g" href="#selector">{e(p["b2"])}</a></div></div>'
+    lin=''.join(f'<span class="l" style="--k:{linea(x)+.1:.2f}">{e(x)}{" " if n<len(h)-1 else ""}</span>' for n,x in enumerate(h))
+    he=(f'<section class="po" data-z="portada" data-f="0,5"{n_("inicio",l)}><div class="w"><h1 class="dt"><span class="eb">{e(p["eb"])}</span> {lin}</h1><div class="po-f"><p>{e(p["p"])}</p><div class="acc">{bdiag(l)}<a class="b g" href="#selector">{e(p["b2"])}</a></div></div>'
         f'<div class="po-b"><p class="po-p">{ESTR}<a href="{RES_URL}" target="_blank" rel="noopener">{u("res-media",l)}</a></p><a class="po-u" href="#recorrido">{e(u("uni-e",l))}<i aria-hidden="true"></i></a></div></div></section>')
     re_=''.join(f'<section class="pn"><div class="w"><div class="pn-x"><h2>{e(t)}</h2><p>{e(d)}</p>{pes([(k,rs(k,l),ns(k,l)) for k in ks])}</div><div class="pn-e" data-lente=".7">{esf(ESF_REC[n],"(max-width:899px) 80vw, 46vw")}</div></div></section>' for n,(t,d,ks) in enumerate(p['rec']))
     fq=faq(l,p['faq']).replace('data-z="faq"',f'data-z="faq" data-f="134"{n_("n-faq",l)}',1); ci=cierre(l).replace('data-z="cierre"',f'data-z="cierre"{n_("n-fin",l)}',1)

@@ -4,7 +4,7 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='1'; HOY=datetime.date(2026,12,23)
+DOM='https://luxera-digital.es'; V='2'; HOY=datetime.date(2026,12,23)
 VOG='2'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
@@ -199,12 +199,76 @@ def ancho(t):
     return max([sum(ANCHO.get(c,700) for c in w)/1000-.035*len(w) for w in ws] or [1])
 def encaja(h):
     def f(m):
-        if '--k' in m.group(2): return m.group(0)
+        if '--k' in m.group(2) or 'class="dt' in m.group(2): return m.group(0)
         k=ancho(m.group(3)); st=f'--k:{k+.12:.2f}'
         if k<7: return m.group(0)
         a=m.group(2); a=a.replace('style="',f'style="{st};') if 'style="' in a else a+f' style="{st}"'
         return f'<{m.group(1)}{a}>{m.group(3)}</{m.group(1)}>'
     return re.sub(r'<(h1|h2)((?:\s[^>]*)?)>(.*?)</\1>',f,h,flags=re.S)
+# ---------- titulares con dos cuerpos: una parte abre en grande (.tg) y la otra sigue en pequeño (.tm). El texto no cambia ----------
+# palabras por las que se puede partir un titular: fuertes (que, para, sin…), suaves (artículos y pronombres), copulativas y las que nunca (de)
+PARTE={
+ 'es':('que para sin con en a al antes cuando donde si por desde hasta hechas hechos quien aunque pero mientras','el la los las un una unos unas te se me nos le lo tu tus su sus no ya más','y e o','de del'),
+ 'en':('that for without with in on at to before when where if by from until who while but so than into around which','the a an your you we our it its is are not no they them','and or','of'),
+ 'de':('für ohne mit in im an am auf bei beim vor bevor wenn wo aus bis durch wer während aber damit dass weil als zu zum zur über nach so','der die das den dem ein eine einen einem einer Ihr Ihre Ihren Ihrem Sie wir uns sich nicht es ist sind','und oder','des von vom'),
+ 'fr':('que qui pour sans avec en dans à au aux avant quand où si par depuis mais sur chez entre dès','le la les un une vous votre vos nous notre nos se ne elle il','et ou','de du des'),
+ 'nl':('die dat voor zonder met in op bij voordat wanneer waar als door vanaf tot wie maar om naar over aan uit','de het een u je uw jouw we ons zich niet is zijn','en of','van')}
+PARTE={l:[set(x.lower().split()) for x in v] for l,v in PARTE.items()}
+FIJOS=json.load(open(AQUI+'/contenido/titulares.json',encoding='utf-8'))   # los que van a mano: «uno|dos», «uno<|dos» si el grande es el segundo, «» si va entero en grande y null si va entero en mediano
+JUNTO=re.compile(r'(?:con|with|mit|avec|met) (?:l’)?(?:IA|AI|KI)\b',re.I)   # «vídeos con IA» es una sola cosa
+CANAL=re.compile(r'(?:en|on|in|at|auf|bei|sur|dans|op|bij|to) (?:Google|Instagram|ChatGPT|WhatsApp|Meta|IA|AI|KI)\b')
+LUGAR=r'(?:Marbella|Mijas|Sotogrande|Puerto Banús|Estepona|Benahavís|Fuengirola|Benalmádena|Málaga)'
+ZONA=re.compile(r'(.{6,34}) ((?:en|in|à) '+LUGAR+r'(?: ?\?)?)')        # «Lo que hacemos» en pequeño y «en Mijas» en grande
+HORA=re.compile(r'(Son las \S+|It’s \S+ pm|Es ist \S+ Uhr,|Het is \S+ uur|Il est \d+ h \d+) (.+)')
+def total(t): return sum(310 if c==' ' else ANCHO.get(c,700) for c in t)/1000-.035*len(t)
+def parte(t,l):
+    'dónde se parte: devuelve (grande, pequeño, orden) o None'
+    if FIJOS.get(t):
+        x=FIJOS[t]
+        a,b=re.split(r'<?\|',x); return (b.strip(),a.strip(),1) if '<|' in x else (a.strip(),b.strip(),0)
+    if t in FIJOS or l not in PARTE: return None
+    m=HORA.fullmatch(t)
+    if m: return (m.group(1),m.group(2),0)
+    fu,su,co,nu=PARTE[l]; fun=fu|su|co|nu; w=t.split(' '); mejor=(12,None)
+    for i in range(1,len(w)):
+        a,b=' '.join(w[:i]),' '.join(w[i:]); L,Z=len(a),w[i-1]; r=w[i].lower().strip('«¿¡"')
+        limpio=re.sub(r'[^\w’\'-]','',Z).lower() or (re.sub(r'\W','',w[i-2]).lower() if i>1 and Z in ':?!»' else '')
+        if limpio in fun or not limpio or not any(len(re.sub(r'\W','',x))>3 and x.lower() not in fun for x in w[:i]): continue
+        if re.search(r'[.?!:…]$',Z): p=100
+        elif Z.endswith(','):
+            x=b.split(' ')   # «web, redes y campañas»: una enumeración no se parte
+            if r not in co and any(y.lower() in co for y in x[1:3]) or re.search(r',.*,',a): continue
+            p=80
+        elif r in fu:
+            if JUNTO.match(b): continue
+            p=36 if CANAL.match(b) else 60
+        elif re.match(r"(?:l|qu|s|n|c)[’']",r): p=40
+        elif r in su: p=36
+        elif r in co: p=20 if ',' not in a else 0
+        else: continue
+        p-=max(0,L-24)*3+max(0,8-L)*5+max(0,8-len(b))*4+.4*abs(L-17)
+        if p>mejor[0]: mejor=(p,(a,b,0))
+    return mejor[1]
+def con_(at,c): return at.replace('class="',f'class="{c} ') if 'class="' in at else re.sub(r' class=([\w-]+)',f' class="{c} \\1"',at) if ' class=' in at else at+f' class="{c}"'
+from blog_txt import BT as _BT
+APOYO={*U['faq'],*U['relac'],*_BT['mas']}   # títulos de apoyo: siempre en pequeño
+def dos(h,l):
+    def f(m):
+        n,at,t=m.group(1),m.group(2),m.group(3).strip()
+        if '--k' in at or re.search(r'class="?(?:eb|sub|i|h3|e4-s|oculto)\b',at): return m.group(0)
+        x=html.unescape(t); 
+        if n=='h2' and len(x)>76: return m.group(0)
+        if x in APOYO: return f'<{n}{con_(at,"dp")}>{t}</{n}>'
+        v=lambda y:f'--k:{ancho(y)+.12:.2f};--t:{total(y):.1f}'
+        def con(c,st=''):
+            a=con_(at,c); return a+(f' style="{st}"' if st and 'style=' not in a else '')
+        z=ZONA.fullmatch(x) if n=='h2' else None
+        if not z and ((len(x)<=24 and x not in FIJOS) or FIJOS.get(x)=='' or re.fullmatch('Was wir in '+LUGAR+' machen',x)): return f'<{n}{con("du",v(x))}>{t}</{n}>'
+        p=(z.group(2),z.group(1),1) if z else parte(x,l)
+        if not p: return f'<{n}{con("dm",v(x))}>{t}</{n}>'
+        G,P=f'<span class="tg" style="{v(p[0])}">{e(p[0])}</span>',f'<span class="tm">{e(p[1])}</span>'
+        return f'<{n}{con("dt")}>{P+" "+G if p[2] else G+" "+P}</{n}>'
+    return re.sub(r'<(h1|h2)((?:\s[^>]*)?)>([^<]+)</\1>',f,h)
 def frances(h):
     'espacio fijo antes de : ; ? ! » y tras «, y palabras con guion que no se parten en los titulares'
     def t(x): return re.sub(r'« ','«\u00a0',re.sub(r' ([:;?!»])','\u00a0\\1',x))
@@ -225,6 +289,7 @@ def largas(h,l):
     tr=re.split(r'(<(?:script|style)\b[\s\S]*?</(?:script|style)>)',h)
     return ''.join(x if i%2 else re.sub(r'(<h[1-4]\b[^>]*>)([\s\S]*?)(</h[1-4]>)',t,x) for i,x in enumerate(tr))
 def escribe(url,h):
+    h=dos(h,url[1:3] if url[3:4]=='/' else 'es')
     if url.startswith('/fr/'): h=frances(h)
     h=encaja(h)
     if url[:4] in ('/de/','/nl/'): h=largas(h,url[1:3])
