@@ -4,7 +4,8 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='1'; HOY=datetime.date(2026,12,22)
+DOM='https://luxera-digital.es'; V='1'; HOY=datetime.date(2026,12,23)
+VOG='2'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
 for _a,_b in CAMBIA: _h=_h.replace(_a,_b)
@@ -182,7 +183,7 @@ def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css=''
     url=url or r(es,l); a=alt if alt is not None else ALT.get(es,{}); titulo=tit(TIT[url]) if url in TIT else titulo; desc=DES.get(url,desc); (NOINDEX if noindex else TODAS).add(url)
     hl=''.join(f'<link rel="alternate" hreflang="{k}" href="{DOM+a[k]}">' for k in (*IDI,'ru') if k in a) if len(a)>1 else ''
     if hl: hl+=f'<link rel="alternate" hreflang="x-default" href="{DOM+a["es"]}">'
-    og=DOM+(og or og_de(cuerpo)); loc={'es':'es_ES','en':'en_GB','de':'de_DE','nl':'nl_NL','fr':'fr_FR','ru':'ru_RU'}[l]
+    og=DOM+(og or og_de(cuerpo))+'?v='+VOG; loc={'es':'es_ES','en':'en_GB','de':'de_DE','nl':'nl_NL','fr':'fr_FR','ru':'ru_RU'}[l]
     lc=l if l in IDI else 'en'
     return (f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>document.documentElement.className="js";{ENTRA if entra else ""}</script>'
       f'<title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{"noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1"}">'

@@ -1,25 +1,30 @@
 /* Imágenes para compartir (1200×630): un fotograma de la película, la esfera o el mundo de la página y el logo.
    Sin texto, para que valgan en todos los idiomas. Uso: node compartir.js <carpeta de salida> [clave,clave…]
+   TODO VA CENTRADO: WhatsApp enseña solo el cuadrado del medio (x de 285 a 915). El dibujo ocupa como mucho 510 px,
+   así que ni el logo ni la esfera se cortan. Los fondos elegidos no tienen ninguna figura partida por ese cuadrado.
    Deja PNG; el paso a JPG progresivo lo hace compartir.py. Necesita Playwright (solo en el ordenador que genera la web). */
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const R=path.join(__dirname,'..'),S=process.argv[2],Q=process.argv[3]&&process.argv[3].split(',');
 const T={'.avif':'image/avif','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png'};
 const claves=(d,x)=>[...new Set(fs.readdirSync(R+'/assets/v3/'+d).filter(f=>f.endsWith('.webp')&&!f.includes('-p.')).map(f=>f.replace('.webp','')))].map(k=>[k,d]);
-/* fotograma de fondo: el de la escena que mejor acompaña a cada tema; el resto se reparte */
-const F={equis:1,web:88,asistentes:21,apps:27,redes:45,publicidad:97,seo:78,voz:15,integraciones:48,tienda:104,video:135,formacion:30,auditoria:66,cristal:111,astro:117,guia:72,cita:123,calculo:100,escudo:36,globo:75,estrella:120,demo:18,pluma:114,balanza:84,galleta:106};
-const G=[57,111,120,66,78,117,54,88,126,72,135,104,60,138];
+/* fotograma de fondo de cada tema; los mundos se reparten entre G */
+const F={equis:1,web:38,asistentes:37,apps:39,redes:36,publicidad:57,seo:54,voz:38,integraciones:39,tienda:55,video:56,formacion:53,auditoria:37,cristal:38,astro:37,guia:54,cita:55,calculo:57,escudo:57,globo:37,estrella:39,demo:36,pluma:53,balanza:56,galleta:38};
+const G=[57,54,38,55,37,56,39,53,36];
 const suma=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7);
+/* esfera de diámetro D y logo de ancho A, los dos centrados. Las medidas son las del dibujo, sin el aire que traen los archivos:
+   la esfera ocupa el 72,2 % de su imagen; el logo, de 2 a 1051 y de 11 a 310 en un PNG de 1274×320 */
+const esfera=(k,d,cy,D)=>{const w=D/.722;return `<img style="left:${600-w/2}px;top:${cy-w/2}px;width:${w}px" src="/assets/v3/${d}/${k}${d==='esf'?'-720':'-960'}.avif">`};
+const logo=(cy,A)=>{const s=A/1049;return `<img style="left:${600-A/2-2*s}px;top:${cy-160.5*s}px;width:${1274*s}px" src="/assets/hero/logo-header-brown.png">`};
 (async()=>{fs.mkdirSync(S,{recursive:true});const b=await chromium.launch(),c=await b.newContext({viewport:{width:1200,height:630}});
 await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='og.local')return r.abort();if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html>'});const f=R+u.pathname;return r.fulfill({contentType:T[path.extname(f)],body:fs.readFileSync(f)})});
 const cola=[...claves('esf'),...claves('mun')].filter(([k])=>!Q||Q.includes(k));let n=0;
 const uno=async()=>{const p=await c.newPage();await p.goto('http://og.local/');
- while(cola.length){const [k,d]=cola.shift(),f=String(F[k]!==undefined?F[k]:G[suma(k)%G.length]).padStart(3,'0'),fo=`url(/assets/v3/cine/g-${f}.avif)`;
-  await p.setContent(`<style>@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-600-normal.woff2);font-weight:600}
-  body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:#efe4dc}div,img{position:absolute}
-  .f{inset:0;background:${fo} center/cover;filter:saturate(.64) hue-rotate(-9deg) brightness(1.15)}.v{inset:0;background:linear-gradient(90deg,rgba(246,238,232,.93),rgba(246,238,232,.86) 30%,rgba(246,238,232,.42) 58%,rgba(246,238,232,.14) 80%),linear-gradient(0deg,rgba(246,238,232,.5),transparent 45%)}
-  .h{right:-6px;top:-6px;width:642px;height:642px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,246,.55),rgba(255,244,238,.22) 62%,transparent)}
-  .e{right:40px;top:40px;width:550px;height:550px}.l{left:74px;top:212px;width:562px;height:auto}
-  .o{left:78px;top:388px;width:74px;height:2px;background:#8d6453}.u{left:78px;top:416px;font:600 25px/1 Inter;letter-spacing:.13em;color:#2a1d15;text-transform:uppercase}</style>
-  <div class="f"></div><div class="v"></div><div class="h"></div><img class="e" src="/assets/v3/${d}/${k}${d==='esf'?'-720':'-960'}.avif"><img class="l" src="/assets/hero/logo-header-brown.png"><div class="o"></div><div class="u">luxera-digital.es</div>`,{waitUntil:'load'});
-  await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode())]));await p.screenshot({path:`${S}/${k}.png`});n++}await p.close()};
+ while(cola.length){const [k,d]=cola.shift(),f=String(F[k]!==undefined?F[k]:G[suma(k)%G.length]).padStart(3,'0'),marca=k==='equis';
+  /* la general lleva solo el logo, grande; las demás, su esfera y el logo debajo */
+  const luz=marca?'radial-gradient(ellipse 470px 300px at 50% 50%,rgba(249,243,238,.95),rgba(249,243,238,.82) 50%,rgba(249,243,238,.12) 100%)'
+   :'radial-gradient(ellipse 420px 190px at 50% 80%,rgba(249,243,238,.95),rgba(249,243,238,.7) 55%,rgba(249,243,238,0) 100%),radial-gradient(ellipse 560px 460px at 50% 46%,rgba(249,243,238,.6),rgba(249,243,238,.14) 100%)';
+  await p.setContent(`<style>body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:#efe4dc}div,img{position:absolute}
+  .f{inset:0;background:url(/assets/v3/cine/g-${f}.avif) center/cover;filter:saturate(.64) hue-rotate(-9deg) brightness(1.15)}.v{inset:0;background:${luz}}</style>
+  <div class="f"></div><div class="v"></div>${marca?logo(315,510):esfera(k,d,214,352)+logo(501,470)}`,{waitUntil:'load'});
+  await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));await p.screenshot({path:`${S}/${k}.png`});n++}await p.close()};
 await Promise.all([uno(),uno(),uno()]);await b.close();console.log(n+' imágenes')})();

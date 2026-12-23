@@ -5,6 +5,14 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-23 · Imágenes para compartir
+
+37. **Todo dentro del cuadrado central.** WhatsApp recorta la imagen de 1200 × 630 y enseña solo de x = 285 a 915.
+    El dibujo ocupa como mucho 510 px de ancho y va centrado, y los fondos no tienen figuras partidas por ese borde.
+    Lo hace `_generador/compartir.js`.
+38. **Al cambiar las imágenes se sube `VOG`** en `_generador/base.py`. Añade `?v=…` a su dirección, para que las redes
+    no enseñen la que tenían guardada.
+
 ## 2026-12-23 · Publicación
 
 34. **Cómo se publica.** La rama de trabajo `claude/cool-edison-pecuj3` guarda la web, el generador y estos

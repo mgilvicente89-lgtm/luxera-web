@@ -67,7 +67,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 |---|---|---|
 | 30 | Rendimiento de la película en ordenadores y móviles reales: aquí solo se ha podido medir sin tarjeta gráfica. | Pendiente |
 | 31 | Duración de las cookies de Clarity: tomada de listas de terceros. | Pendiente de contrastar |
-| 32 | Search Console: reenviar el mapa del sitio y vigilar posiciones e indexación las primeras semanas. | [POR CONFIRMAR]: necesita el sí de María |
+| 32 | Search Console: mapa del sitio reenviado el 23-12-2026 con el sí de María. Queda vigilar posiciones e indexación las primeras semanas. | Pendiente: revisar a mediados de enero |
 | 33 | Abrir una vez la prueba del asistente en luxera-digital.es: desde el entorno de trabajo no se puede cargar ElevenLabs. | Pendiente |
 
 ## Hecho en esta revisión (2026-12-22)

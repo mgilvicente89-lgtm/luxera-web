@@ -5,6 +5,19 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-23 · Imagen al enviar un enlace
+
+- **Qué:** se rehacen las 67 imágenes que salen al compartir un enlace. El logo y la esfera van centrados.
+- **Por qué:** WhatsApp enseña solo el cuadrado central de la imagen y cortaba el logo y la esfera.
+- **Aprobado por:** María, 23-12-2026: «Mira qué mal se ve cortado eso cuando envías el enlace. Arréglalo».
+- **También:** la fecha del mapa del sitio pasa al 23-12-2026, el día de la publicación.
+- **No cambia:** ningún texto ni nada de lo que se ve dentro de la web.
+
+## 2026-12-23 · Aviso a Google
+
+- **Qué:** se reenvía el mapa del sitio (516 direcciones) en Search Console.
+- **Aprobado por:** María, 23-12-2026: «Avisa a Google».
+
 ## 2026-12-23 · Web nueva publicada en luxera-digital.es
 
 - **Qué:** los dos bloques siguientes, «Colores claros» y «Web nueva», pasan a la web pública. 540 páginas y 1.160
