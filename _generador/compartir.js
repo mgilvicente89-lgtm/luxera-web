@@ -2,6 +2,7 @@
    Sin texto, para que valgan en todos los idiomas. Uso: node compartir.js <carpeta de salida> [clave,clave…]
    TODO VA CENTRADO: WhatsApp enseña solo el cuadrado del medio (x de 285 a 915). El dibujo ocupa como mucho 510 px,
    así que ni el logo ni la esfera se cortan. Los fondos elegidos no tienen ninguna figura partida por ese cuadrado.
+   La luz es la de la web: el mismo filtro que `--dia` en css/lx.css. Si cambia allí, cambia aquí.
    Deja PNG; el paso a JPG progresivo lo hace compartir.py. Necesita Playwright (solo en el ordenador que genera la web). */
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const R=path.join(__dirname,'..'),S=process.argv[2],Q=process.argv[3]&&process.argv[3].split(',');
@@ -21,10 +22,10 @@ const cola=[...claves('esf'),...claves('mun')].filter(([k])=>!Q||Q.includes(k));
 const uno=async()=>{const p=await c.newPage();await p.goto('http://og.local/');
  while(cola.length){const [k,d]=cola.shift(),f=String(F[k]!==undefined?F[k]:G[suma(k)%G.length]).padStart(3,'0'),marca=k==='equis';
   /* la general lleva solo el logo, grande; las demás, su esfera y el logo debajo */
-  const luz=marca?'radial-gradient(ellipse 470px 300px at 50% 50%,rgba(249,243,238,.95),rgba(249,243,238,.82) 50%,rgba(249,243,238,.12) 100%)'
-   :'radial-gradient(ellipse 420px 190px at 50% 80%,rgba(249,243,238,.95),rgba(249,243,238,.7) 55%,rgba(249,243,238,0) 100%),radial-gradient(ellipse 560px 460px at 50% 46%,rgba(249,243,238,.6),rgba(249,243,238,.14) 100%)';
-  await p.setContent(`<style>body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:#efe4dc}div,img{position:absolute}
-  .f{inset:0;background:url(/assets/v3/cine/g-${f}.avif) center/cover;filter:saturate(.64) hue-rotate(-9deg) brightness(1.15)}.v{inset:0;background:${luz}}</style>
+  const luz=marca?'radial-gradient(ellipse 470px 300px at 50% 50%,rgba(233,219,208,.93),rgba(231,216,205,.76) 50%,rgba(222,205,193,.12) 100%)'
+   :'radial-gradient(ellipse 420px 190px at 50% 80%,rgba(233,219,208,.93),rgba(231,216,205,.62) 55%,rgba(222,205,193,0) 100%),radial-gradient(ellipse 560px 460px at 50% 46%,rgba(226,210,198,.42),rgba(222,205,193,.14) 100%)';
+  await p.setContent(`<style>body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:#d8c7bb}div,img{position:absolute}
+  .f{inset:0;background:url(/assets/v3/cine/g-${f}.avif) center/cover;filter:saturate(.74) hue-rotate(-4deg) brightness(1.05) contrast(1.1)}.v{inset:0;background:${luz}}</style>
   <div class="f"></div><div class="v"></div>${marca?logo(315,510):esfera(k,d,214,352)+logo(501,470)}`,{waitUntil:'load'});
   await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));await p.screenshot({path:`${S}/${k}.png`});n++}await p.close()};
 await Promise.all([uno(),uno(),uno()]);await b.close();console.log(n+' imágenes')})();
