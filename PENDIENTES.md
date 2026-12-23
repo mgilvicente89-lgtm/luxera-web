@@ -66,7 +66,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 30 | Fluidez de la película en móviles y ordenadores reales: aquí solo se puede medir sin tarjeta gráfica. | María la prueba el 23-12-2026: va a tirones en su móvil. Arreglo preparado, con una prueba de un botón en su página privada que mide la fluidez en su aparato; falta que la haga y dé el sí |
+| 30 | Fluidez de la película en móviles y ordenadores reales: aquí solo se puede medir sin tarjeta gráfica. | María la prueba el 23-12-2026: iba a tirones en su móvil. Arreglo publicado ese mismo día con su sí (`d54f3b8`); falta que diga cómo va ahora. En su página privada hay una prueba de un botón que mide la fluidez en su aparato |
 | 31 | Duración de las cookies de Clarity: tomada de listas de terceros. | Pendiente de contrastar |
 | 32 | Search Console: mapa del sitio reenviado el 23-12-2026 con el sí de María. Queda vigilar posiciones e indexación las primeras semanas. | Pendiente: revisar a mediados de enero |
 | 33 | Abrir una vez la prueba del asistente en luxera-digital.es: desde el entorno de trabajo no se puede cargar ElevenLabs. | Pendiente |
@@ -75,8 +75,8 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 37 | Hueco grande del blog y sitio del botón de empezar. | Hecho el 23-12-2026 |
 | 38 | Palabras aclaradas en las tres páginas legales. | Hecho el 23-12-2026 |
 | 39 | Película de fondo nueva: ver el cambio y decidir si se publica. | Hecho el 23-12-2026: publicada con el sí de María (`f4b6e05`) |
-| 40 | Borrar los fotogramas antiguos (`m`, `n`, `h` y `mov.avif` de `assets/v3/cine`). | Hecho en la rama; sale con el arreglo de los tirones |
-| 41 | Borrar los fotogramas impares de `p` y `o` en la publicación siguiente a la del arreglo de los tirones: la película nueva ya no los usa, pero sí quien tenga guardada la página anterior. | Pendiente |
+| 40 | Borrar los fotogramas antiguos (`m`, `n`, `h` y `mov.avif` de `assets/v3/cine`). | Hecho el 23-12-2026 |
+| 41 | Borrar los fotogramas impares de `p` y `o` en la publicación siguiente a la del arreglo de los tirones: la película nueva ya no los usa, pero sí quien tenga guardada la página anterior. | Pendiente: ya puede ir en la próxima publicación |
 
 ## Hecho en esta revisión (2026-12-22)
 

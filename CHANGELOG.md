@@ -7,7 +7,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-23 · Película de fondo: sin tirones
 
-- **Estado:** sin publicar. Preparado en la rama de trabajo; en directo sigue `f4b6e05`.
+- **Estado:** publicado el 23-12-2026. Versión `d54f3b8` en `main`; la anterior queda en `f4b6e05`.
+- **Aprobado por:** María, 23-12-2026: «Publica el arreglo».
 - **Pedido por:** María, 23-12-2026: «Película a tirones», al probarla en su móvil.
 - **Por qué daba tirones:** cada imagen grande paraba la página mientras pasaba a la tarjeta gráfica; en el móvil se
   dibujaban casi tres veces más puntos que antes; y las esferas y la barra de arriba obligaban a recalcular la página en
@@ -38,6 +39,9 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   de la portada en móvil 96 de 100 de media en cuatro pasadas (la publicada, 95 o 96); el giro de la pantalla, los pasos del
   diagnóstico y una calculadora; y la película en navegadores sin trabajo en segundo plano, con protección contra el rastreo, sin
   tarjeta gráfica, con «reducir movimiento» y perdiendo la tarjeta gráfica una y cuatro veces.
+- **Comprobado en directo:** las 540 páginas y los 546 archivos que cambian son iguales a lo aprobado; la portada, servicios,
+  el diagnóstico, el blog y la portada en inglés, sin errores ni archivos que falten. La misma medida de antes, sobre la web
+  publicada: 2,6 % de cuadros por encima de 16 ms, y el peor, 28 ms.
 - **Sin comprobar:** la fluidez en un móvil real. Aquí no hay tarjeta gráfica.
 - **Archivos:** se añaden las imágenes ligeras (`q` móvil, `r` resto) y se quitan `m`, `n`, `h` y `mov.avif`, que ya no usa nadie.
 
