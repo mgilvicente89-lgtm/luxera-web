@@ -15,13 +15,16 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   velo claro la cubría entera detrás de los textos.
 - **Nitidez:** fotogramas nuevos a 2560 × 1440, con un juego propio para el móvil y otro en 4K para pantallas grandes. En
   el móvil se dibuja con todos los puntos de la pantalla: de 683 × 1477 a 1170 × 2532 en uno de 390 × 844.
-- **Movimiento:** se usan los 283 fotogramas en vez de la mitad, y entre uno y otro se calcula el movimiento real. La
+- **Movimiento:** se usan 271 fotogramas del vídeo en vez de 142, y entre uno y otro se calcula el movimiento real. La
   película sigue al scroll y frena sin rebotar, y al parar termina siempre en un fotograma entero.
 - **Cambio de imágenes:** nunca se ven dos a la vez. Donde el vídeo original fundía dos escenas, ahora se abre una esfera de
   cristal y se entra por ella en la siguiente.
 - **Textos:** la luz solo cambia detrás de las letras, renglón a renglón. El resto de la película queda limpio.
 - **Móvil:** se ve la escena completa y, debajo, su reflejo.
-- **Peso:** la portada pesa lo mismo al abrirla (2,3 MB en el móvil). Recorrida entera en el móvil baja 7 MB; antes, 3,2 MB.
+- **Peso en el móvil:** hasta que se ve la portada baja lo mismo, 0,5 MB. Si no se toca el scroll acaba bajando 3,2 MB
+  (antes, 2,4). Recorrida entera de seguido, 7,6 MB (antes, 3,1); muy despacio puede llegar a unos 14 MB.
+- **Peso en el ordenador:** 4,7 MB sin tocar el scroll (antes, 3,4) y 12,9 MB recorrida entera (antes, 6,6).
+  Con el ahorro de datos encendido no se baja la película, solo una imagen fija.
 - **Comprobado en local:** 540 páginas; contraste de más de 2.000 renglones en móvil, tableta y ordenador, ninguno
   por debajo de lo exigido; accesibilidad sin avisos en seis páginas; velocidad en móvil 98 de 100, igual que la publicada;
   giro de pantalla, cambio de tamaño, diagnóstico y calculadora sin errores.
