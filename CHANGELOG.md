@@ -5,19 +5,23 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
-## 2026-12-23 · Blog: calendario aprobado y dos arreglos preparados
+## 2026-12-23 · Blog: calendario aprobado y dos arreglos
 
 - **Calendario:** once artículos, uno cada sábado, del 26-12-2026 al 06-03-2027, en los cinco idiomas. Aprobado por
   María, 23-12-2026: «Publica los artículos». Ya estaban en la web y aparecen solos: no ha hecho falta publicar nada.
 - **Repaso:** los once leídos enteros en español. No llevan clientes, precios, testimonios ni resultados inventados.
 - **Comprobado en directo**, con el reloj cambiado al 26-12, al 02-01 y al 06-03, en los cinco idiomas.
-- **Preparado, sin publicar:**
+- **Arreglos, publicados el 23-12-2026.** Versión `30c40ca` en `main`; la anterior queda en `7188ccb`. Aprobados por
+  María, 23-12-2026: «Publica los arreglos». Cambian siete archivos: las cinco portadas del blog, `css/lx.css` y
+  `js/paginas.js`.
   - El hueco grande del blog pasa a ser del artículo más reciente. Antes seguía el del 19 de diciembre hasta que se
     volviera a generar la web.
   - El botón de empezar del diagnóstico y de tres herramientas reserva su sitio. Con mala conexión aparecía tarde y
     empujaba el texto 54 píxeles.
 - **Pruebas en la copia:** 70 combinaciones de fecha e idioma y 420 títulos medidos; el botón, en 20 páginas, móvil y
   ordenador. Movimiento al cargar en `/analizar/`: de 0,057 a 0.
+- **Comprobado en directo:** 540 páginas y 19 archivos coinciden con lo aprobado; el botón funciona en las 20 páginas;
+  el blog, abierto a 320 y a 1024 píxeles en doce fechas y cinco idiomas, enseña arriba el artículo que toca.
 
 ## 2026-12-23 · Imágenes para compartir, en el tono intermedio
 

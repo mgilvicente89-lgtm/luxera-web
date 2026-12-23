@@ -72,7 +72,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 33 | Abrir una vez la prueba del asistente en luxera-digital.es: desde el entorno de trabajo no se puede cargar ElevenLabs. | Pendiente |
 | 35 | Correo del dominio: completar los registros SPF, DKIM y DMARC en el proveedor del dominio. No depende de la web. | Pendiente |
 | 36 | Imágenes para compartir en el tono intermedio. | Hecho el 23-12-2026 |
-| 37 | Publicar dos arreglos ya preparados: hueco grande del blog y sitio del botón de empezar. | [POR CONFIRMAR] |
+| 37 | Hueco grande del blog y sitio del botón de empezar. | Hecho el 23-12-2026 |
 
 ## Hecho en esta revisión (2026-12-22)
 
