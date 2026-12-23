@@ -12,24 +12,32 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Por qué daba tirones:** cada imagen grande paraba la página mientras pasaba a la tarjeta gráfica; en el móvil se
   dibujaban casi tres veces más puntos que antes; y las esferas y la barra de arriba obligaban a recalcular la página en
   cada cuadro.
+- **Un fallo de la versión publicada:** si el móvil se atascaba, o si le quitaba la tarjeta gráfica a la página (pasa al cambiar de
+  aplicación y volver), la película se quedaba en la versión sencilla, y esa enseñaba una sola imagen por pantalla de
+  scroll: no pedía las que faltaban. Ahora las pide y enseña unas diez, y la tarjeta gráfica se recupera sola en uno o dos segundos.
 - **Película:** en marcha usa una versión ligera de cada imagen y, al parar, entra la grande de siempre. Las imágenes se
   bajan, se abren y se preparan en segundo plano.
-- **Ajuste a cada equipo:** en el móvil dibuja a dos puntos por píxel. Si el equipo va sobrado, afina más la imagen en
-  movimiento; si va justo, baja un poco la resolución y la recupera cuando puede.
+- **Resolución:** el móvil dibuja a dos puntos por píxel mientras se mueve y con todos los de la pantalla al parar, cuando entra
+  la imagen grande. El cambio se hace al tocar la pantalla, antes de que nada se mueva.
+- **Ajuste a cada equipo:** si va sobrado, afina más la imagen en movimiento; si va justo, baja más la resolución, solo mientras
+  se mueve. A la versión sencilla ya solo llega un equipo sin tarjeta gráfica, o uno que no puede ni con la más baja.
 - **Mala cobertura:** pide las imágenes más separadas y por delante de donde se va.
 - **Esferas, barra y animaciones:** las esferas ya no recalculan la página al moverse; en móvil y tableta la barra de arriba
   es opaca; las animaciones se paran mientras no se ven; la foto del principio se retira cuando la película la tapa.
 - **Medido aquí, con un móvil simulado cuatro veces más lento que este ordenador:** cuadros por encima de 16 ms, del
-  34 % al 4 %; el peor, de 125 a 36 ms. Dibujar la escena cuesta unas cuatro veces menos. Son comparaciones entre versiones, no
-  lo que tardará un móvil concreto.
+  22 % al 3 %; el peor, de 98 a unos 40 ms. En tableta, del 30 % al 2 %. Dibujar la escena en marcha cuesta unas cuatro
+  veces menos. Son comparaciones entre versiones, no lo que tardará un móvil concreto.
 - **Primera visita con mala cobertura (3 Mbps):** cuadros muy retrasados, del 85 % al 5 %.
 - **Peso en el móvil:** 2,4 MB sin tocar el scroll (antes, 3,2) y 5,6 MB recorrida entera de seguido (antes, 10,5 en la
   misma prueba). En el ordenador, 3,1 MB (antes, 4,7) y 9,4 MB (antes, 12,9).
-- **No cambia:** la nitidez al parar, los colores, los textos ni el diseño. Comparadas pantalla a pantalla con la publicada
+- **Nitidez al parar:** medido el detalle más fino en seis escenas, el móvil conserva entre el 99 y el 100 % de la publicada; el
+  ordenador, entre el 102 y el 110 %.
+- **No cambia:** los colores, los textos ni el diseño. Comparadas pantalla a pantalla con la publicada
   24 páginas (226 capturas): solo varía el color de la barra de arriba en el móvil, ahora del todo opaca.
 - **Comprobado en local:** contraste de 467 renglones, ninguno por debajo de lo exigido; accesibilidad sin avisos; velocidad
-  de la portada en móvil 97 de 100 (la publicada, 96); y la película en navegadores sin trabajo en segundo plano, con
-  protección contra el rastreo, sin tarjeta gráfica y con «reducir movimiento».
+  de la portada en móvil 96 de 100 de media en cuatro pasadas (la publicada, 95 o 96); el giro de la pantalla, los pasos del
+  diagnóstico y una calculadora; y la película en navegadores sin trabajo en segundo plano, con protección contra el rastreo, sin
+  tarjeta gráfica, con «reducir movimiento» y perdiendo la tarjeta gráfica una y cuatro veces.
 - **Sin comprobar:** la fluidez en un móvil real. Aquí no hay tarjeta gráfica.
 - **Archivos:** se añaden las imágenes ligeras (`q` móvil, `r` resto) y se quitan `m`, `n`, `h` y `mov.avif`, que ya no usa nadie.
 
