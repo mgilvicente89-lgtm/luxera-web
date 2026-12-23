@@ -5,6 +5,28 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-23 · Propuesta: titulares con dos tamaños y tono intermedio
+
+- **Estado:** SIN PUBLICAR. Está en la rama de trabajo, pendiente del sí de María.
+- **Por qué:** María, 23-12-2026: los titulares «todo en el mismo tamaño» y el color «demasiado claro», sin
+  «término medio».
+- **No cambia:** ninguna palabra. Se han comparado las 540 páginas con la web publicada: 0 textos distintos.
+
+| Qué cambia | Por qué |
+|---|---|
+| Cada titular tiene dos tamaños: una parte muy grande y el resto en pequeño. Los de apoyo quedan pequeños. | Casi todos medían lo mismo. |
+| Tono intermedio, medido entre la web anterior y la publicada: película, paneles, tarjetas, menús y entrada. | La publicada había quedado demasiado clara. |
+| Textos algo más oscuros. | Que se lean igual de bien sobre el fondo nuevo. |
+| Mapa de zonas: «Málaga», «Benalmádena», «Fuengirola», «Benahavís» y «Puerto Banús» se ven enteros. | Salían cortados, según la página y la pantalla. |
+| Páginas de zona: la cifra de población ya no ensancha la página en tabletas y móviles estrechos. | La página se movía hacia los lados. |
+| Tarjetas, listas y títulos largos en otros idiomas, ajustados a móviles de 320 y 360 píxeles y a tabletas. | Alguna palabra se partía mal. |
+| Barra inferior del móvil, más opaca. | Se transparentaba el texto de detrás. |
+
+**Comprobado en local:** 540 páginas en 10 anchos de pantalla, de 320 a 1920 píxeles: ningún titular se sale y
+ninguna página es más ancha que la pantalla. Contraste en 24 plantillas, en ordenador y en móvil. 0 avisos de
+accesibilidad. Sin errores de navegador en 19 páginas. Lighthouse móvil de la portada: 97, 100, 100 y 100.
+Sin probar en móviles reales.
+
 ## 2026-12-23 · Imagen al enviar un enlace
 
 - **Qué:** se rehacen las 67 imágenes que salen al compartir un enlace. El logo y la esfera van centrados.

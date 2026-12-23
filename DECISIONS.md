@@ -5,6 +5,21 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-23 · Titulares con dos tamaños y tono intermedio (propuesta, sin publicar)
+
+39. **El corte de cada titular lo decide el generador.** `dos()`, en `_generador/base.py`, separa la parte grande de
+    la pequeña por la puntuación y por el sentido. Donde no acierta, manda `_generador/contenido/titulares.json`:
+    `"grande|pequeño"`, `""` para dejarlo entero en grande y `null` para dejarlo entero en mediano. El texto no se toca.
+40. **La letra crece hasta donde cabe.** El tamaño sale de tres topes: el de la escala, el ancho del bloque partido
+    por la palabra más larga (`--k`) y las líneas que se admiten (`--n`). Así ninguna palabra se parte.
+41. **El tono se mide, no se elige a ojo.** Luminosidad media de la película: web anterior, 51 a 56; publicada, 76 a
+    83; propuesta, 61 a 70. Está en `--dia`, `--ve` y los paneles `.s` de `css/lx.css`.
+42. **`css/lx.css` y `js/universo.js` llevan la misma luz.** Si cambia `--dia` o el velo de `.cine::after`, hay que
+    cambiar la matriz de `dia()`, la cadena `DIA` y el velo de `js/universo.js`. Si no, la película cambia de color
+    al pasar de un modo a otro.
+43. **Mapa de zonas.** `mapa.py` calcula lo que ocupa cada etiqueta. En el móvil centra la zona de la página y quita
+    las vecinas que no caben enteras.
+
 ## 2026-12-23 · Imágenes para compartir
 
 37. **Todo dentro del cuadrado central.** WhatsApp recorta la imagen de 1200 × 630 y enseña solo de x = 285 a 915.
