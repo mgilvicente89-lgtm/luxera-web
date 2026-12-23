@@ -48,7 +48,7 @@ def solucion(s,l):
        +cuatro(l,ks,bq(url,'rel')['h'])
        +f'<section class="s" data-z="pasos"><div class="w">{cab(bq(url,"fases")["h"])}{pasos(l,[(b_,"") for _,b_ in bq(url,"fases")["f"]])}<h2 class="sub" data-ap>{e(mi["h"])}</h2><ul class="lis d2" data-ap>{"".join(f"<li>{e(z)}</li>" for z in mi["l"])}</ul></div></section>'
        +faq(l,[(a,e(z)) for a,z in q])
-       +f'<section class="s a" data-z="otras"><div class="w"><div data-ap><h2>{e(x_("sol-otras",l))}</h2>{ot}</div></div></section>'+cierre(l))
+       +f'<section class="s a" data-z="otras"><div class="w"><div class="sol1" data-ap><h2>{e(x_("sol-otras",l))}</h2>{ot}</div></div></section>'+cierre(l))
     t=tit(d['title'])
     return pagina(es,l,t,d['desc'],c,ld=grafo(url,l,t,d['desc'],m,[ld_serv(url,d['h1'],d['desc'],ks,l,', '.join(nc(k,l) for k,_ in SOL[s][1:5])),ld_faq(q)]),cine=SOL[s][5])
 def soluciones(l):

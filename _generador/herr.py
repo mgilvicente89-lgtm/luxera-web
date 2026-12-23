@@ -24,7 +24,7 @@ def astro(v,n,t,luna='equis',icono=''):
             f'<div class="ast-n">{c}</div><div class="ast-n os" aria-hidden="true">{c}</div><div class="ast-n et">{c}</div></div></div>')
 def otras(l,k):
     xs=[(HERR[z][1],r(HERR[z][0],l),nh(z,l)) for z in ORD if z!=k]+[('demo',r('/demo-asistente-ia/',l),u('demo',l)),('guia',r('/guia-gratis/',l),u('guia',l))]
-    return f'<section class="s a" data-z="mas"><div class="w"><div data-ap><h2>{e(h_("mas",l))}</h2>{pes(xs)}</div></div></section>'
+    return f'<section class="s a" data-z="mas"><div class="w"><div class="sol1" data-ap><h2>{e(h_("mas",l))}</h2>{pes(xs)}</div></div></section>'
 def datos(d): return '<script type="application/json" id="d-he">'+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
 def comun(l): return {k:h_(k,l) for k in('comenta','sig','varias','repetir','verpr','verplan','mirar','mirar-p')}|{'paso':A['paso'][ix(l)],'atras':A['atras'][ix(l)],'copiar':A['copiar'][ix(l)],'imprimir':A['imprimir'][ix(l)],'mail':A['c-mail'][ix(l)],'cita':A['c-cita'][ix(l)],'cita-u':r('/contacto/',l)+'#cita'}
 from analizar_txt import A

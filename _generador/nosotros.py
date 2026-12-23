@@ -40,7 +40,7 @@ def sobre(l):
        +f'<section class="s" data-z="areas"><div class="w fqg">{cab(n_("so-ar",l))}<div class="fqs" data-ap>{ac}</div></div></section>'
        +resenas(l,P[l],'s m')
        +faq(l,q)
-       +f'<section class="s a" data-z="relacionados"><div class="w"><div data-ap><h2>{e(n_("so-res",l))}</h2>{pes([("equis",r("/como-trabajamos/",l),u("metodo",l)),("estrella",r("/planes/",l),u("planes",l)),("web",r("/proyectos/",l),u("proyectos",l)),("escudo",r("/uso-responsable-ia/",l),u("ia-resp",l))])}</div></div></section>'+cierre(l))
+       +f'<section class="s a" data-z="relacionados"><div class="w"><div class="sol1" data-ap><h2>{e(n_("so-res",l))}</h2>{pes([("equis",r("/como-trabajamos/",l),u("metodo",l)),("estrella",r("/planes/",l),u("planes",l)),("web",r("/proyectos/",l),u("proyectos",l)),("escudo",r("/uso-responsable-ia/",l),u("ia-resp",l))])}</div></div></section>'+cierre(l))
     pe={'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':n_('so-ca',l),'image':DOM+'/assets/v3/maria-esfera.webp','worksFor':{'@id':DOM+'/#org'},'knowsLanguage':['es']}
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,[pe,ld_faq(q)],tipo='AboutPage'),cine=(108,141))
 # ---------- proyectos ----------

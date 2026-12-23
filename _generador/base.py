@@ -194,13 +194,15 @@ def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css=''
       f'<script defer src="/config.js"></script><script defer src="/js/lx.js?v={V}"></script>{js}<script defer src="/js/universo.js?v={V}"></script></head>\n<body{f" class={cls}" if cls else ""}{f' data-vid="{e(u("vid",lc))}"' if "data-v=" in cuerpo else ""}>{cinta(cine)}{cab_ or cabecera(es,lc)}\n<main id="main">{cuerpo}</main>\n{pie_ or pie(lc,es)}</body></html>\n')
 # ---------- titulares que nunca se cortan: ancho de la palabra más larga, en veces el cuerpo de letra ----------
 ANCHO=json.load(open(AQUI+'/contenido/anchos.json',encoding='utf-8'))['800']
-def ancho(t):
-    t=html.unescape(re.sub('<[^>]+>',' ',t)); ws=[w for x in t.split() for w in re.findall('[^-/]+[-/]?',x)]
+def ancho(t,l=''):
+    t=html.unescape(re.sub('<[^>]+>',' ',t))
+    if l=='fr': t=re.sub(r' ([:;?!»])',r'·\1',t).replace('« ','«·')   # en francés van pegados (véase frances)
+    ws=[w for x in t.split() for w in ([x] if l=='fr' and len(re.sub(r'·.*','',x))<16 else re.findall('[^-/]+[-/]?',x))]
     return max([sum(ANCHO.get(c,700) for c in w)/1000-.035*len(w) for w in ws] or [1])
-def encaja(h):
+def encaja(h,l=''):
     def f(m):
         if '--k' in m.group(2) or 'class="dt' in m.group(2): return m.group(0)
-        k=ancho(m.group(3)); st=f'--k:{k+.12:.2f}'
+        k=ancho(m.group(3),l); st=f'--k:{k+.12:.2f}'
         if k<7: return m.group(0)
         a=m.group(2); a=a.replace('style="',f'style="{st};') if 'style="' in a else a+f' style="{st}"'
         return f'<{m.group(1)}{a}>{m.group(3)}</{m.group(1)}>'
@@ -259,7 +261,7 @@ def dos(h,l):
         x=html.unescape(t); 
         if n=='h2' and len(x)>76: return m.group(0)
         if x in APOYO: return f'<{n}{con_(at,"dp")}>{t}</{n}>'
-        v=lambda y:f'--k:{ancho(y)+.12:.2f};--t:{total(y):.1f}'
+        v=lambda y:f'--k:{ancho(y,l)+.12:.2f};--t:{total(y):.1f}'
         def con(c,st=''):
             a=con_(at,c); return a+(f' style="{st}"' if st and 'style=' not in a else '')
         z=ZONA.fullmatch(x) if n=='h2' else None
@@ -267,7 +269,8 @@ def dos(h,l):
         p=(z.group(2),z.group(1),1) if z else parte(x,l)
         if not p: return f'<{n}{con("dm",v(x))}>{t}</{n}>'
         G,P=f'<span class="tg" style="{v(p[0])}">{e(p[0])}</span>',f'<span class="tm">{e(p[1])}</span>'
-        return f'<{n}{con("dt")}>{P+" "+G if p[2] else G+" "+P}</{n}>'
+        k=ancho(x,l)
+        return f'<{n}{con("dt",f"--k:{k+.12:.2f}" if k>=6.5 else "")}>{P+" "+G if p[2] else G+" "+P}</{n}>'
     return re.sub(r'<(h1|h2)((?:\s[^>]*)?)>([^<]+)</\1>',f,h)
 def frances(h):
     'espacio fijo antes de : ; ? ! » y tras «, y palabras con guion que no se parten en los titulares'
@@ -289,9 +292,10 @@ def largas(h,l):
     tr=re.split(r'(<(?:script|style)\b[\s\S]*?</(?:script|style)>)',h)
     return ''.join(x if i%2 else re.sub(r'(<h[1-4]\b[^>]*>)([\s\S]*?)(</h[1-4]>)',t,x) for i,x in enumerate(tr))
 def escribe(url,h):
-    h=dos(h,url[1:3] if url[3:4]=='/' else 'es')
-    if url.startswith('/fr/'): h=frances(h)
-    h=encaja(h)
+    l=url[1:3] if url[3:4]=='/' else 'es'
+    h=dos(h,l)
+    if l=='fr': h=frances(h)
+    h=encaja(h,l)
     if url[:4] in ('/de/','/nl/'): h=largas(h,url[1:3])
     p=RAIZ+(url+'index.html' if url.endswith('/') else url); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(h)
 # ---------- piezas de contenido ----------
