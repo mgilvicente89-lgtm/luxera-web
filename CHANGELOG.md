@@ -7,7 +7,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-23 · Película de fondo: nítida, con mejor movimiento y otros cambios de escena
 
-- **Estado:** preparado en la rama de trabajo, sin publicar. Espera el sí de María.
+- **Estado:** publicado el 23-12-2026. Versión `f4b6e05` en `main`; la anterior queda en `dff9ebb`.
+- **Aprobado por:** María, 23-12-2026: «Publica la película».
 - **Pedido por:** María, 23-12-2026: «Mejorar la calidad del scroll de atrás. Tanto el movimiento como el cambio de
   imágenes y sobre todo la calidad. Es que no se ve nítido, se ve borroso».
 - **Por qué se veía borrosa:** en el móvil se dibujaba con un tercio de los puntos de la pantalla; entre dos imágenes
@@ -28,6 +29,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Comprobado en local:** 540 páginas; contraste de más de 2.000 renglones en móvil, tableta y ordenador, ninguno
   por debajo de lo exigido; accesibilidad sin avisos en seis páginas; velocidad en móvil 98 de 100, igual que la publicada;
   giro de pantalla, cambio de tamaño, diagnóstico y calculadora sin errores.
+- **Comprobado en directo:** las 540 páginas y los 687 archivos que cambian son iguales a lo aprobado; siete páginas en móvil,
+  tableta y ordenador sin errores; en móvil, 99 de 100 en velocidad y 100 en accesibilidad, buenas prácticas y SEO.
 - **Sin comprobar:** la fluidez en un móvil real. Aquí no hay tarjeta gráfica.
 - **Archivos antiguos:** los fotogramas `m`, `n`, `h` y `mov.avif` se quedan una versión más, para quien tenga guardada la
   página anterior.

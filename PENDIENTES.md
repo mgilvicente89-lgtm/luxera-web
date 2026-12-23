@@ -74,7 +74,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 36 | Imágenes para compartir en el tono intermedio. | Hecho el 23-12-2026 |
 | 37 | Hueco grande del blog y sitio del botón de empezar. | Hecho el 23-12-2026 |
 | 38 | Palabras aclaradas en las tres páginas legales. | Hecho el 23-12-2026 |
-| 39 | Película de fondo nueva: ver el cambio y decidir si se publica. | [POR CONFIRMAR] |
+| 39 | Película de fondo nueva: ver el cambio y decidir si se publica. | Hecho el 23-12-2026: publicada con el sí de María (`f4b6e05`) |
 | 40 | Borrar los fotogramas antiguos (`m`, `n`, `h` y `mov.avif` de `assets/v3/cine`) en la publicación siguiente a la de la película nueva. | Pendiente |
 
 ## Hecho en esta revisión (2026-12-22)
