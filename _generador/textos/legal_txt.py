@@ -2,7 +2,7 @@
 # Cada bloque: ('h',título) · ('p',html) · ('ul',[html]) · ('t',[cabeceras],[filas]) · ('ck',) estado y botón de cookies
 # Fecha de cada página: se cambia solo la de la que cambie
 FECHA={'/aviso-legal/':'23 de diciembre de 2026','/privacidad/':'23 de diciembre de 2026','/cookies/':'22 de diciembre de 2026'}
-P=lambda t:f'<mark class="ph">[{t}]</mark>'
+P=lambda t:f'<mark class="lg-fal">[{t}]</mark>'
 MAIL='<a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a>'
 AEPD='<a href="https://www.aepd.es" rel="noopener" target="_blank">www.aepd.es</a>'
 TITULAR=f'María Gil Vicente, con NIF {P("NIF")} y domicilio en {P("DIRECCIÓN POSTAL COMPLETA")}'

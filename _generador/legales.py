@@ -10,7 +10,7 @@ def tabla(cab_,filas):
 def boton(): return f'<div class="lg-c vd"><p data-ck-estado data-si="{e(CK["si"])}" data-no="{e(CK["no"])}" data-nada="{e(CK["nada"])}" data-bot="{e(CK["bot"])}" data-elige="{e(CK["elige"])}" role="status">{e(CK["nada"])}</p><button class="b" type="button" data-ck-open>{e(CK["elige"])}</button></div>'
 def legal(es):
     t,h1,lead,d,bola,cine,B=LEG[es]; m=[(r('/','es'),u('inicio','es')),(None,h1)]
-    pend=sum(str(x).count('class="ph"') for x in B)
+    pend=sum(str(x).count('class="lg-fal"') for x in B)
     c=cabeza('es',m,h1,e(lead),esfera=esf(bola,'(max-width:899px) 72vw, 38vw',True),extra=f'<p class="bl-m"><span>Última actualización</span><span>{FECHA[es]}</span></p>')
     ind=''; o=''; n=0
     for b_ in B:

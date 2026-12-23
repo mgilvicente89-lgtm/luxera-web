@@ -5,6 +5,16 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-23 · Textos legales: nombre de la titular
+
+- **Estado:** publicado el 23-12-2026. Versión `bbd99cc` en `main`; la anterior queda en `30c40ca`.
+- **Qué:** el aviso legal y la política de privacidad ya dicen quién es la titular. Cambian también la fecha de
+  actualización de esas dos páginas y el número de datos que faltan (5 y 8).
+- **Aprobado por:** María, 23-12-2026: «Publica mi nombre».
+- **Comprobado en directo:** 540 páginas coinciden con lo aprobado; el nombre se lee bien en cuatro anchos.
+- **Preparado, sin publicar:** los huecos marcados entre corchetes arrastraban el velo de las cabeceras y aclaraban 19
+  palabras de las tres páginas legales. Con el arreglo no queda ninguna, medido sobre 2.548 palabras.
+
 ## 2026-12-23 · Blog: calendario aprobado y dos arreglos
 
 - **Calendario:** once artículos, uno cada sábado, del 26-12-2026 al 06-03-2027, en los cinco idiomas. Aprobado por

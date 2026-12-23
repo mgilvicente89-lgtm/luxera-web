@@ -25,6 +25,10 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     guardada la versión anterior de la página o del archivo, así que no hace falta subir `V`.
 45. **Lo que aparece con JavaScript reserva su sitio.** `.acc>[data-an][hidden]` no se ve ni se puede pulsar, pero
     ocupa lo mismo. Así el texto no se mueve cuando el botón queda listo.
+46. **Cada página legal lleva su fecha.** `FECHA`, en `_generador/textos/legal_txt.py`, tiene una por página: se cambia
+    solo la de la que cambie.
+47. **Los huecos legales usan una clase propia, `lg-fal`.** Antes usaban `ph`, que es la de las cabeceras de página, y
+    heredaban su velo. Las clases nuevas de una plantilla llevan su prefijo para no chocar con las generales.
 
 ## 2026-12-23 · Imágenes para compartir
 
