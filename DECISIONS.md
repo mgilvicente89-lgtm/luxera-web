@@ -39,6 +39,8 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     grande lista, hasta 3 (máximo 3,4 millones) y siempre con ampliación fina. Dejar 2 también al parar perdía el 42 % del detalle más fino en
     una pantalla triple. Cambiar de tamaño el lienzo cuesta unos 10 ms en un móvil lento: por eso se baja con `touchstart` y no con
     el primer `scroll`. Se comprueba con la misma escena parada en las dos versiones y todos los puntos de la pantalla.
+66. **`IntersectionObserver` sin `rootBounds`.** Si la web se abre dentro de otra página, ese dato llega vacío y el programa se para. Para
+    saber si el cierre ha pasado de media pantalla basta con `isIntersecting` y la posición del elemento.
 
 ## 2026-12-23 · Película de fondo: nitidez y movimiento
 
