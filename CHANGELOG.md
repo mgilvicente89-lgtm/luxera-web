@@ -5,12 +5,27 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
-## 2026-12-23 · Colores claros en la web nueva (sin publicar)
+## 2026-12-23 · Web nueva publicada en luxera-digital.es
 
-- **Estado:** en la rama de trabajo. No está en luxera-digital.es.
+- **Qué:** los dos bloques siguientes, «Colores claros» y «Web nueva», pasan a la web pública. 540 páginas y 1.160
+  imágenes y vídeos nuevos. Todas las direcciones de la web anterior siguen funcionando.
+- **Por qué:** encargo de María.
+- **Aprobado por:** María, 23-12-2026, con las palabras «Publica la web». Con ese sí da por buenos los colores, los
+  titulares nuevos y que los clientes de Proyectos saben que aparecen.
+- **Versión:** `f5b391b` en `main`. La web anterior queda guardada en `2efaeec`.
+- **No se ha publicado:** estos documentos ni el programa que escribe las páginas.
+- **Comprobado en directo:** 540 de 540 páginas y 1.160 de 1.160 recursos coinciden con lo aprobado; sin errores en
+  escritorio ni en móvil; sin aceptar cookies no se llama a ningún tercero; Lighthouse móvil de la portada: 99 en
+  velocidad y 100 en accesibilidad, buenas prácticas y SEO.
+- **Sin comprobar:** móviles reales y la apertura del asistente de ElevenLabs, que no se puede cargar desde el
+  entorno de trabajo.
+
+## 2026-12-23 · Colores claros en la web nueva
+
+- **Estado:** publicado el 23-12-2026.
 - **Por qué:** María prefiere los colores de la web anterior, con fondo claro y texto oscuro. Veía demasiado
   dorado y no quiere naranja. La estructura nueva le gusta y se queda igual.
-- **Aprobado por:** la dirección de color, María (23-12-2026). El resultado y la publicación: **pendiente**.
+- **Aprobado por:** María, 23-12-2026, la dirección de color y el resultado.
 
 | Qué cambia | Por qué |
 |---|---|
@@ -29,14 +44,13 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 **Comprobado en local:** contraste de más de 15.000 textos en 27 plantillas, en ordenador y en móvil; 0 avisos de
 accesibilidad en 26 plantillas; permiso de cookies, 12 de 12; impresión en blanco. Sin probar en móviles reales.
 
-## 2026-12-22 · Web nueva (sin publicar)
+## 2026-12-22 · Web nueva
 
-- **Estado:** nada de este bloque está en luxera-digital.es. Vive en la rama de trabajo
-  `claude/cool-edison-pecuj3` y espera la aprobación expresa de María.
+- **Estado:** publicado el 23-12-2026.
 - **Por qué:** encargo de María. Rehacer la web entera para que lleve a pedir el diagnóstico gratuito,
   sin perder el scroll, el universo LuXera ni la tipografía.
 - **Aprobado por:** dirección de diseño, María (22-12-2026): conservar el scroll y mejorarlo, universo LuXera
-  con tonos rosados, dorados, grises, marrones y beige, esferas e iconos nuevos. Textos y publicación: **pendiente**.
+  con tonos rosados, dorados, grises, marrones y beige, esferas e iconos nuevos. Publicación: María (23-12-2026).
 
 ### Diseño
 

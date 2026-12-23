@@ -7,16 +7,16 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 
 ---
 
-## Antes de publicar
+## Tras la publicación (23-12-2026)
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 1 | Aprobación expresa de María para publicar. | Bloqueado |
-| 2 | Visto bueno a los colores claros (23-12-2026) y a los titulares nuevos de casi todas las páginas. | [POR CONFIRMAR] |
-| 3 | Páginas legales: titular o empresa, NIF, dirección, registro, juzgados, proveedor de correo y plazos de conservación. Después, revisión de un profesional. | Bloqueado: faltan datos |
+| 1 | Aprobación expresa de María para publicar. | Hecho el 23-12-2026 |
+| 2 | Visto bueno a los colores claros y a los titulares nuevos. | Hecho: dado con la publicación |
+| 3 | Páginas legales: titular o empresa, NIF, dirección, registro, juzgados, proveedor de correo y plazos de conservación. Están publicadas con los huecos marcados, como en la web anterior. Después, revisión de un profesional. | Bloqueado: faltan datos |
 | 4 | Destino de los formularios: WhatsApp y correo (así está) o HubSpot. | [POR CONFIRMAR] |
-| 5 | Permiso de los clientes que aparecen con nombre en Proyectos y de las personas que salen en fotos y vídeos. | [POR CONFIRMAR] |
-| 6 | Borrar los archivos de la web antigua que ya no se usan (CSS y JS de la raíz, tipografías e imágenes). | [POR CONFIRMAR] |
+| 5 | Permiso de los clientes que aparecen con nombre en Proyectos: dado por bueno por María al publicar. Falta el de las personas que salen en fotos y vídeos. | [POR CONFIRMAR] |
+| 6 | Borrar los archivos de la web antigua que ya no se usan (CSS y JS de la raíz, tipografías e imágenes). Siguen en línea y ninguna página los carga. | [POR CONFIRMAR] |
 | 7 | Limpiar el historial de la rama de trabajo. | [POR CONFIRMAR] |
 
 ## Mensaje, servicios y proyectos
@@ -65,9 +65,10 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 30 | Rendimiento de la película en ordenadores y móviles reales: aquí solo se ha podido medir sin tarjeta gráfica. | Pendiente tras publicar |
+| 30 | Rendimiento de la película en ordenadores y móviles reales: aquí solo se ha podido medir sin tarjeta gráfica. | Pendiente |
 | 31 | Duración de las cookies de Clarity: tomada de listas de terceros. | Pendiente de contrastar |
-| 32 | Search Console: enviar el mapa del sitio nuevo y vigilar la indexación las primeras semanas. | Tras publicar |
+| 32 | Search Console: reenviar el mapa del sitio y vigilar posiciones e indexación las primeras semanas. | [POR CONFIRMAR]: necesita el sí de María |
+| 33 | Abrir una vez la prueba del asistente en luxera-digital.es: desde el entorno de trabajo no se puede cargar ElevenLabs. | Pendiente |
 
 ## Hecho en esta revisión (2026-12-22)
 

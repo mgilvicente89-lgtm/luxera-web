@@ -5,6 +5,19 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-23 · Publicación
+
+34. **Cómo se publica.** La rama de trabajo `claude/cool-edison-pecuj3` guarda la web, el generador y estos
+    documentos. A `main` llega una copia sin `_generador/`, sin `.gitignore` y sin los `.md`, como un commit nuevo
+    encima del anterior. Nunca se reescribe `main`.
+    - Copia aparte: `git worktree add --detach <carpeta> origin/main`.
+    - Dentro: `git read-tree -u --reset <commit aprobado>`, `git rm -r -f .gitignore *.md _generador`, commit y
+      `git push origin HEAD:main`.
+    - GitHub Pages tarda alrededor de un minuto. Después se compara cada página en directo con la copia.
+35. **Para volver atrás** se publica encima el contenido de `2efaeec`, la web anterior. No hace falta borrar nada.
+36. **Los cambios de contenido se hacen en la rama de trabajo**, con el generador, y se publican con el sí de María.
+    En `main` no se edita a mano.
+
 ## 2026-12-23 · Colores claros
 
 30. **Dos juegos de color en el mismo CSS.** De día, fondo claro y texto espresso: es el valor general. De noche,
