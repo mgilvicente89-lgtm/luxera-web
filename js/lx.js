@@ -66,8 +66,12 @@ D.addEventListener('click',function(e){
 /* ---------- cabecera ---------- */
 /* lo que se desliza de lado sin enlaces dentro también se puede mover con el teclado */
 function desliza(){$$('.gal').forEach(function(x){if(x.scrollWidth>x.clientWidth+4)x.tabIndex=0;else x.removeAttribute('tabindex')})}desliza();W.addEventListener('resize',desliza);
-var bar=$('.bar'),mov=$('.mov'),orb=$('.ori-b'),ham=$('.ham'),caj=$('.cajon'),cie=$('.fi');
-function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb){var o=v&&!(cie&&cie.getBoundingClientRect().top<W.innerHeight*.5);orb.classList.toggle('ve',o);if(o&&!orb.LX){orb.LX=1;orb.classList.add('di');setTimeout(function(){orb.classList.remove('di')},5000)}}}
+var bar=$('.bar'),mov=$('.mov'),orb=$('.ori-b'),ham=$('.ham'),caj=$('.cajon'),cie=$('.fi'),enCie=false;
+/* el cierre ha pasado de media pantalla: lo avisa el navegador, sin medir la página en cada movimiento */
+if(orb&&cie&&W.IntersectionObserver)new IntersectionObserver(function(es){es.forEach(function(e){enCie=e.isIntersecting||e.boundingClientRect.top<0});alBajar()},{rootMargin:'0px 0px -50% 0px'}).observe(cie);
+/* lo que se mueve sin parar se queda quieto mientras no se ve */
+if(W.IntersectionObserver){var iq=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('pz',!e.isIntersecting)})},{rootMargin:'60px 0px'});$$('.po-u,.tri,.cua,.hue,.ast,.bv-t,.lz,.mapa').forEach(function(x){iq.observe(x)})}
+function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb){var o=v&&!enCie;orb.classList.toggle('ve',o);if(o&&!orb.LX){orb.LX=1;orb.classList.add('di');setTimeout(function(){orb.classList.remove('di')},5000)}}}
 alBajar();W.addEventListener('scroll',alBajar,{passive:true});
 function cierra(menos){$$('[data-panel][aria-expanded=true]').forEach(function(b){if(b===menos)return;b.setAttribute('aria-expanded','false');var p=D.getElementById(b.getAttribute('aria-controls'));if(p)(p.closest('.idi')||p).classList.remove('ab')})}
 $$('[data-panel]').forEach(function(b){var p=D.getElementById(b.getAttribute('aria-controls'));if(!p)return;var caja=p.closest('.idi')||p,t,h=0;
