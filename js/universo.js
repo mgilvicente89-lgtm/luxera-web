@@ -67,8 +67,8 @@ var FS='#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform samp
 'float mx=max(c.r,max(c.g,c.b));if(mx>.93){float y=.93+.07*(1.-exp(-(mx-.93)*10.));c*=y/mx;}'+
 'c*=1.-le*mix(.02,.13,n);c+=vec3(1.,.94,.91)*bo*.24+vec3(1.,.97,.95)*le*pow(1.-so,3.)*.12;'+
 'vec2 vi=v-.5;c*=1.-dot(vi,vi)*mix(.05,.42,n);'+
-'if(K.w>.001){vec2 kd=(v-K.xy)*vec2(ra,1.)/K.z;c=mix(c,mix(mix(c,vec3(.965,.930,.908),.66),c*vec3(.30,.25,.23),n),K.w*exp(-dot(kd,kd)));}'+
-'if(E.z<1.){float d=length((v-K.xy)*vec2(ra,1.)),r=E.z*E.z*(ra+1.3)*.72;float a=1.-smoothstep(r*.72,r+.001,d);c=mix(vec3(.937,.902,.878)+vec3(.045,.060,.068)*exp(-d*d*4.5),c,a);c+=vec3(1.)*exp(-pow((d-r*.9)*9.,2.))*.30*smoothstep(0.,.12,E.z)*(1.-E.z);}'+
+'if(K.w>.001){vec2 kd=(v-K.xy)*vec2(ra,1.)/K.z;c=mix(c,mix(mix(c,vec3(.930,.876,.842),.66),c*vec3(.30,.25,.23),n),K.w*exp(-dot(kd,kd)));}'+
+'if(E.z<1.){float d=length((v-K.xy)*vec2(ra,1.)),r=E.z*E.z*(ra+1.3)*.72;float a=1.-smoothstep(r*.72,r+.001,d);c=mix(vec3(.851,.773,.725)+vec3(.070,.085,.092)*exp(-d*d*4.5),c,a);c+=vec3(1.)*exp(-pow((d-r*.9)*9.,2.))*.30*smoothstep(0.,.12,E.z)*(1.-E.z);}'+
 'c+=(az(gl_FragCoord.xy+fract(E.y)*61.)-.5)*.010;o=vec4(c,1.);}';
 var VP='#version 300 es\nin vec2 q;in vec4 s;in vec3 h;uniform vec2 R,P,Y;uniform float T,Z,V;uniform vec4 X;out vec2 c;out vec4 k;out float w;'+
 'void main(){float z=fract(s.z-Z*(.6+.8*s.w));vec2 a=s.xy*(.36/(.10+z*.9));a+=P*vec2(-.10,.08)*(1.-z);float al=smoothstep(1.,.72,z)*smoothstep(0.,.10,z);float ta=mix(.8,2.5,s.w*s.w*s.w)*(.55+.75*(1.-z));'+
