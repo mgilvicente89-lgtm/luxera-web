@@ -23,6 +23,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 | Titulares: ninguna palabra se parte en ordenador ni en móviles de 320 y 390 píxeles. En alemán y neerlandés, las palabras muy largas se dividen con guion por su sitio. | «Que te encuentren» salía cortado en Servicios, y 24 titulares en otros idiomas. |
 | Tres páginas ya no se salen por los lados en móviles de 320 píxeles. | Cifras y listas demasiado anchas. |
 | Botón del boletín centrado y cabecera de contacto con la mujer de la película, como en la web anterior. | Detalles que se vieron al revisar. |
+| El aviso de cookies tiene el fondo opaco. | Se transparentaba el texto de detrás. |
 | Vuelven a los textos «visibilidad», «medir», «analizar» y otras palabras con las que Google ya enseña la web. | Al reescribir se habían perdido en 13 páginas. |
 
 **Comprobado en local:** contraste de más de 15.000 textos en 27 plantillas, en ordenador y en móvil; 0 avisos de
