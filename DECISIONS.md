@@ -13,7 +13,7 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 40. **La letra crece hasta donde cabe.** El tamaño sale de tres topes: el de la escala, el ancho del bloque partido
     por la palabra más larga (`--k`) y las líneas que se admiten (`--n`). Así ninguna palabra se parte.
 41. **El tono se mide, no se elige a ojo.** Luminosidad media de la película: web anterior, 51 a 56; publicada, 76 a
-    83; propuesta, 61 a 70. Está en `--dia`, `--ve` y los paneles `.s` de `css/lx.css`.
+    83; propuesta, 61 a 68. Está en `--dia`, `--ve` y los paneles `.s` de `css/lx.css`.
 42. **`css/lx.css` y `js/universo.js` llevan la misma luz.** Si cambia `--dia` o el velo de `.cine::after`, hay que
     cambiar la matriz de `dia()`, la cadena `DIA` y el velo de `js/universo.js`. Si no, la película cambia de color
     al pasar de un modo a otro.
