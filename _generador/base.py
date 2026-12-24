@@ -4,7 +4,7 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='5'; HOY=datetime.date(2026,12,24)
+DOM='https://luxera-digital.es'; V='6'; HOY=datetime.date(2026,12,24)
 VOG='3'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
