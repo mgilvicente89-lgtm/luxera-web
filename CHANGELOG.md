@@ -7,7 +7,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-24 · Fondo nuevo en 3D: un solo viaje, sin fotogramas ni cortes
 
-- **Estado:** sin publicar. La web publicada sigue siendo la `d54f3b8`. Falta el sí de María.
+- **Estado:** publicado el 24-12-2026. Versión `7a0d710` en `main`; la anterior queda en `d54f3b8`.
+- **Aprobado por:** María, 24-12-2026: «Sí», a la pregunta «¿Publico el fondo nuevo en tu web?».
 - **Pedido por:** María, 24-12-2026: «Película a tirones», «yo sigo viéndolo mal. ¿No será mejor que creemos otro scroll nuevo con la
   máxima calidad?» y «que sea más coherente los fotogramas y los cortes entre scroll y scroll».
 - **Por qué otro y no otro arreglo:** la película era una colección de fotografías que se cambian mientras se baja. Por bien
@@ -30,8 +31,10 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Comprobado en local:** 540 páginas sin direcciones que fallen; contraste en 3D y con fotos, en móvil y ordenador, sin
   renglones por debajo de lo exigido; accesibilidad sin avisos; los motores de Safari y Firefox; pantallas de 390 a
   3440 de ancho; las portadas en alemán, francés y ruso; «reducir movimiento», ahorro de datos, sin JavaScript y el giro del móvil.
-- **Sin comprobar:** la fluidez en 3D con una tarjeta gráfica de verdad. Aquí la imita el procesador. Por eso está en la página privada de
-  María, para que la pruebe en su ordenador y en su móvil.
+- **Comprobado en la web publicada:** los 649 archivos que cambian son idénticos a los aprobados; con la rueda, 60 imágenes por segundo y
+  ningún cuadro por encima de 17 ms; nueve páginas abiertas en ordenador y móvil, sin fallos ni archivos que falten.
+- **Sin comprobar:** la fluidez en 3D con una tarjeta gráfica de verdad. Aquí la imita el procesador. Falta que María la vea en su
+  ordenador y en su móvil; en su página privada hay un botón que la mide en su aparato.
 - **Archivos:** `js/mundo.js` (nuevo), `js/universo.js`, `js/orbita.js`, `css/lx.css`, `assets/v3/uni/` (nuevo), `_generador/` y las 540 páginas.
   Decisiones 67 a 79. Los fotogramas de `assets/v3/cine/` se quedan hasta que María diga: ya no los usa ninguna página.
 

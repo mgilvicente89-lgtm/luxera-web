@@ -76,8 +76,8 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 38 | Palabras aclaradas en las tres páginas legales. | Hecho el 23-12-2026 |
 | 39 | Película de fondo nueva: ver el cambio y decidir si se publica. | Hecho el 23-12-2026: publicada con el sí de María (`f4b6e05`) |
 | 40 | Borrar los fotogramas antiguos (`m`, `n`, `h` y `mov.avif` de `assets/v3/cine`). | Hecho el 23-12-2026 |
-| 41 | Borrar los fotogramas de la película: `assets/v3/cine/` (66 MB) y `assets/cine/` (27 MB). Con el fondo nuevo no los usa ninguna página. | Bloqueado: solo si se publica el fondo nuevo, y con el sí de María. Antes, cambiar `_generador/compartir.js`, que todavía saca de ahí las imágenes para compartir |
-| 42 | Fondo nuevo en 3D: verlo, probarlo en ordenador y móvil y decidir si se publica. En la página privada de María hay un botón que mide la fluidez en su aparato. | Bloqueado: falta el sí de María |
+| 41 | Borrar los fotogramas de la película: `assets/v3/cine/` (66 MB) y `assets/cine/` (27 MB). Con el fondo nuevo no los usa ninguna página. | Bloqueado: falta el sí de María. No antes del 25-12-2026, por las páginas guardadas en los navegadores. Antes, cambiar `_generador/compartir.js`, que todavía saca de ahí las imágenes para compartir |
+| 42 | Fondo nuevo en 3D: cómo va en ordenadores y móviles reales. En la página privada de María hay un botón que mide la fluidez en su aparato. | Publicado el 24-12-2026 con su sí (`7a0d710`). Falta que María diga cómo lo ve en su ordenador y en su móvil |
 
 ## Hecho en esta revisión (2026-12-22)
 
