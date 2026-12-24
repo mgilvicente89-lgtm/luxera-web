@@ -97,7 +97,7 @@ FOCO=(.833,.67,.63,.66,.67,.68,.68,.68,.68,.68,.675,.67,.66,.66,.66,.67,.67,.66,
 def cinta(r):
     'r: desde y hasta dónde; con cuatro números, los dos últimos son los del móvil (donde el texto taparía lo que se ve en el ordenador)'
     a,z,b,y=(min(PARADAS,key=lambda e_:abs(e_-x)) for x in (tuple(r)*2)[:4]); i=PARADAS.index(a); n='/assets/v3/uni/'; k=f'{a:03d}'; mv=(b,y)!=(a,z)
-    return (f'<div class="cine" aria-hidden="true" data-r="{a},{z}"{f' data-m="{b},{y}"' if mv else ""}><picture><source media="(max-aspect-ratio: 7/10) and (max-width: 700px)" type="image/avif" srcset="{n}m-{b:03d}.avif"><source type="image/avif" srcset="{n}d-{k}-1600.avif 1600w, {n}d-{k}.avif 2560w" sizes="max(100vw, 178vh)">'
+    return (f'<div class="cine" aria-hidden="true" data-r="{a},{z}"{f' data-m="{b},{y}"' if mv else ""}><picture><source media="(max-aspect-ratio: 7/10) and (max-width: 700px)" type="image/avif" srcset="{f'{n}m-{b:03d}.avif' if b else f'{n}m-000-800.avif 800w, {n}m-000.avif 1080w" sizes="max(100vw, 50vh)'}"><source type="image/avif" srcset="{n}d-{k}-1600.avif 1600w, {n}d-{k}.avif 2560w" sizes="max(100vw, 178vh)">'
             f'<img src="{n}d-{k}.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async" style="--f:{FOCO[i]}{";--g:0%" if a<1 else ""}{";--gm:50%" if a<1<b else ""}"></picture><canvas></canvas></div>')
 # ---------- cabecera ----------
 def idiomas(es,l):

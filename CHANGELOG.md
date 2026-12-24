@@ -5,6 +5,36 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-24 · Fondo nuevo en 3D: un solo viaje, sin fotogramas ni cortes
+
+- **Estado:** sin publicar. La web publicada sigue siendo la `d54f3b8`. Falta el sí de María.
+- **Pedido por:** María, 24-12-2026: «Película a tirones», «yo sigo viéndolo mal. ¿No será mejor que creemos otro scroll nuevo con la
+  máxima calidad?» y «que sea más coherente los fotogramas y los cortes entre scroll y scroll».
+- **Por qué otro y no otro arreglo:** la película era una colección de fotografías que se cambian mientras se baja. Por bien
+  que se cambien, entre una y otra hay un salto, y cada una hay que bajarla y prepararla en marcha.
+- **Qué es ahora:** un mundo en 3D que el navegador dibuja en directo, a la resolución de la pantalla. Un hilo de luz sale de la mujer del
+  principio y lleva por el cerebro en su esfera, el mar, los paneles de cristal, el globo con Marbella, las dunas y La Concha hasta
+  dibujar la X de LuXera. No hay fotogramas ni cortes.
+- **Los tonos, las letras y la estructura no cambian.** El fondo se aclara justo detrás de cada renglón para que se lea.
+- **Rueda del ratón:** la página ya no baja a saltos de 100 puntos; se desliza. El panel táctil, el teclado y la barra siguen como siempre.
+- **Cada equipo, a su medida:** antes de enseñar el mundo mide lo que tarda en dibujarlo y elige la calidad. Si el navegador no usa la
+  tarjeta gráfica, se ven 24 fotos del mismo mundo con acercamiento y fundido.
+- **Esferas:** el cristal refracta el fondo que tiene detrás y se mueve a la vez que él. En el móvil encogen si la pantalla es baja: en la
+  web publicada, la de delante pisaba el nombre del servicio. Un nombre largo tampoco choca ya con ellas en el ordenador.
+- **Peso sin tocar el scroll:** 1,8 MB en el ordenador (la publicada, 3,1) y 1,5 MB en el móvil (la publicada, 2,4).
+- **Medido aquí, con la rueda del ratón y sin tarjeta gráfica, en una ventana de 1536 × 730:** 60 imágenes por segundo y ningún cuadro
+  por encima de 17 ms; en la publicada, el peor tardaba 67 ms y el fondo se quedaba casi parado el 78 % del tiempo. En una de
+  1920 × 950, entre 45 y 55 por segundo, con el peor cuadro entre 50 y 67 ms.
+- **Velocidad en móvil (Lighthouse):** portada, 99 de 100; Contacto, Diseño web, Diagnóstico y Blog, 100. Con el mismo servidor de
+  prueba, la publicada saca entre 91 y 93 en la portada. La foto de entrada cuenta ahora como lo principal de la página y tarda 2,3 s con mala cobertura.
+- **Comprobado en local:** 540 páginas sin direcciones que fallen; contraste en 3D y con fotos, en móvil y ordenador, sin
+  renglones por debajo de lo exigido; accesibilidad sin avisos; los motores de Safari y Firefox; pantallas de 390 a
+  3440 de ancho; las portadas en alemán, francés y ruso; «reducir movimiento», ahorro de datos, sin JavaScript y el giro del móvil.
+- **Sin comprobar:** la fluidez en 3D con una tarjeta gráfica de verdad. Aquí la imita el procesador. Por eso está en la página privada de
+  María, para que la pruebe en su ordenador y en su móvil.
+- **Archivos:** `js/mundo.js` (nuevo), `js/universo.js`, `js/orbita.js`, `css/lx.css`, `assets/v3/uni/` (nuevo), `_generador/` y las 540 páginas.
+  Decisiones 67 a 79. Los fotogramas de `assets/v3/cine/` se quedan hasta que María diga: ya no los usa ninguna página.
+
 ## 2026-12-23 · Película de fondo: sin tirones
 
 - **Estado:** publicado el 23-12-2026. Versión `d54f3b8` en `main`; la anterior queda en `f4b6e05`.

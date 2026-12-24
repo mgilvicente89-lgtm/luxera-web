@@ -1,7 +1,7 @@
 # PENDIENTES · luxera-digital.es
 
 Estado: **Hecho** · **Bloqueado** (falta un dato o una decisión de María) · **[POR CONFIRMAR]**.
-Última revisión: 2026-12-23. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
+Última revisión: 2026-12-24. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
 
 María tiene estas preguntas, con opciones para responder, en su página privada (pestaña «Decisiones»).
 
@@ -66,7 +66,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 30 | Fluidez de la película en móviles y ordenadores reales: aquí solo se puede medir sin tarjeta gráfica. | María la prueba el 23-12-2026: iba a tirones en su móvil. Arreglo publicado ese mismo día con su sí (`d54f3b8`); falta que diga cómo va ahora. En su página privada hay una prueba de un botón que mide la fluidez en su aparato |
+| 30 | Fluidez de la película en móviles y ordenadores reales: aquí solo se puede medir sin tarjeta gráfica. | El 24-12-2026, con el arreglo ya publicado (`d54f3b8`), María la sigue viendo mal y pide una nueva. Pasa al 42 |
 | 31 | Duración de las cookies de Clarity: tomada de listas de terceros. | Pendiente de contrastar |
 | 32 | Search Console: mapa del sitio reenviado el 23-12-2026 con el sí de María. Queda vigilar posiciones e indexación las primeras semanas. | Pendiente: revisar a mediados de enero |
 | 33 | Abrir una vez la prueba del asistente en luxera-digital.es: desde el entorno de trabajo no se puede cargar ElevenLabs. | Pendiente |
@@ -76,7 +76,8 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 38 | Palabras aclaradas en las tres páginas legales. | Hecho el 23-12-2026 |
 | 39 | Película de fondo nueva: ver el cambio y decidir si se publica. | Hecho el 23-12-2026: publicada con el sí de María (`f4b6e05`) |
 | 40 | Borrar los fotogramas antiguos (`m`, `n`, `h` y `mov.avif` de `assets/v3/cine`). | Hecho el 23-12-2026 |
-| 41 | Borrar los fotogramas impares de `p` y `o` en la publicación siguiente a la del arreglo de los tirones: la película nueva ya no los usa, pero sí quien tenga guardada la página anterior. | Pendiente: ya puede ir en la próxima publicación |
+| 41 | Borrar los fotogramas de la película: `assets/v3/cine/` (66 MB) y `assets/cine/` (27 MB). Con el fondo nuevo no los usa ninguna página. | Bloqueado: solo si se publica el fondo nuevo, y con el sí de María. Antes, cambiar `_generador/compartir.js`, que todavía saca de ahí las imágenes para compartir |
+| 42 | Fondo nuevo en 3D: verlo, probarlo en ordenador y móvil y decidir si se publica. En la página privada de María hay un botón que mide la fluidez en su aparato. | Bloqueado: falta el sí de María |
 
 ## Hecho en esta revisión (2026-12-22)
 

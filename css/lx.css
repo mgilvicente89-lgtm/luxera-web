@@ -325,7 +325,7 @@ body.quieta{overflow:hidden}
 .ob-b svg{width:1.25rem;height:1.25rem}
 @media (hover:hover){.ob-b:hover:not([disabled]){background:var(--bh);border-color:var(--fo)}}
 .ob-b[disabled]{opacity:.38;cursor:default}
-.ob-n{margin-left:.35rem;font-size:.95rem;font-variant-numeric:tabular-nums;color:rgba(var(--cl),.94)}
+.ob-n{white-space:nowrap;margin-left:.35rem;font-size:.95rem;font-variant-numeric:tabular-nums;color:rgba(var(--cl),.94)}
 @media (max-width:899px){
 .ob.on .ob-w{padding-block:5.6rem calc(5.6rem + env(safe-area-inset-bottom))}
 .ob.on .ob-h p:not(.eb){display:none}.ob-s::before{inset:-12%;opacity:.55}
@@ -336,6 +336,9 @@ body.quieta{overflow:hidden}
 .ob-f .acc{margin-top:1rem;flex-wrap:nowrap}.ob-f .b{flex:1;white-space:nowrap;padding-inline:1rem}.ob-f .b .f{display:none}
 .ob.on{height:300svh}.ob.on[data-modo=viaje]{height:270svh}.pn{min-height:122svh}}
 @media (max-height:620px) and (min-width:900px){.ob.on .ob-h p:not(.eb){display:none}}
+@media (max-height:700px) and (max-width:899px){.ob.on .ob-h .eb{display:none}}
+@media (max-height:600px) and (max-width:899px){.ob.on .ob-d{display:none}}
+@media (max-height:520px) and (max-width:899px){.ob.on :is(.ob-k,.ob-h .tm){display:none}}
 
 /* mundos de sector, quietos */
 .mns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1rem}

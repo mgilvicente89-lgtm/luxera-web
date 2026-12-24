@@ -7,29 +7,34 @@
 'use strict';
 var D=document,W=window,H=D.documentElement,yo=(D.currentScript||{}).src||'/js/universo.js',quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
+/* un solo reloj: en cada cuadro, primero la página (0), luego las esferas (1, js/orbita.js) y al final el mundo (2), que así las dibuja donde están en ese
+   mismo cuadro. Con un reloj cada uno, el reflejo de una esfera iba un cuadro por detrás de ella */
+var turno=[],reloj=0,U;
+function pide(i,f){turno[i]=f;if(!reloj)reloj=requestAnimationFrame(function(n){var t=turno,j;turno=[];reloj=0;for(j=0;j<3;j++)if(t[j])try{t[j](n)}catch(e){console.error(e)}});return 1}
+W.LXturno=pide;
 
 /* ---------- la rueda del ratón ----------
    Una rueda con muescas mueve la página a golpes de 100 píxeles. Aquí cada muesca empuja y la inercia une unas con otras. No toca los paneles táctiles
    ni las ruedas finas ni los Mac (ya van suaves), ni el zoom, ni lo que se desplaza por su cuenta dentro de la página; y el teclado, la barra y los enlaces
    mandan siempre: en cuanto la página se mueve por otra causa, se aparta. */
 if(!quieto)(function(){var y=0,v=0,meta=0,raf=0,ant=0,puesto=0,ulT=null,ulR=false,ulN=0;
-  function para(){if(raf){cancelAnimationFrame(raf);raf=0}v=0}
+  function para(){if(raf){turno[0]=null;raf=0}v=0}
   function aparte(e){var n=performance.now(),i,c,x,s;if(e.target===ulT&&n-ulN<400){ulN=n;return ulR}ulT=e.target;ulN=n;ulR=true;c=e.composedPath?e.composedPath():[];
     for(i=0;i<c.length&&c[i]!==D.body&&c[i]!==H;i++){x=c[i];if(x.nodeType!==1)continue;if(/^(iframe|select|textarea|elevenlabs-convai)$/.test(x.localName))return true;s=getComputedStyle(x);if(/auto|scroll/.test(s.overflowY)&&x.scrollHeight>x.clientHeight+1)return true}
     return ulR=/hidden|clip/.test(getComputedStyle(H).overflowY)||getComputedStyle(D.body).overflowY==='hidden'}
   function paso(n){var dt=Math.min(.05,Math.max(.001,(n-ant)/1000)),om=10.5,x,c,e;ant=n;if(Math.abs(W.scrollY-puesto)>2)return para();
     x=y-meta;e=Math.exp(-om*dt);c=(v+om*x)*dt;y=meta+(x+c)*e;v=(v-om*c)*e;if(Math.abs(y-meta)<.5&&Math.abs(v)<12){y=meta;v=0}
-    W.scrollTo({top:y,behavior:'instant'});puesto=W.scrollY;raf=v||y!==meta?requestAnimationFrame(paso):0}
+    W.scrollTo({top:y,behavior:'instant'});puesto=W.scrollY;raf=v||y!==meta?pide(0,paso):0}
   W.addEventListener('wheel',function(e){var w=e.wheelDeltaY;
     if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.deltaX||!w||w%120||Math.abs(w)===Math.abs(3*e.deltaY)||aparte(e)){if(!e.ctrlKey)para();return}
     e.preventDefault();var d=e.deltaMode===1?e.deltaY*100/3:e.deltaMode===2?e.deltaY*W.innerHeight*.85:e.deltaY;
     if(!raf||Math.abs(W.scrollY-puesto)>2){y=meta=puesto=W.scrollY;v=0}if((meta-y)*d<0)meta=y;
-    meta=Math.max(0,Math.min(H.scrollHeight-W.innerHeight,meta+d));if(!raf){ant=performance.now()-16;raf=requestAnimationFrame(paso)}},{passive:false});
+    meta=Math.max(0,Math.min(H.scrollHeight-W.innerHeight,meta+d));if(!raf){ant=performance.now()-16;raf=pide(0,paso);if(U)mueve()}},{passive:false});
   ['pointerdown','keydown','touchstart'].forEach(function(t){W.addEventListener(t,para,{passive:true})})})();
 
 var cine=D.querySelector('.cine');if(!cine)return;
 var cv=cine.querySelector('canvas'),im=cine.querySelector('img'),nc=navigator.connection||{};
-var U=W.LXU={lentes:[],modo:'fija',p:0,meta:null,golpe:0,vel:0};U.ve=function(k,g){U.meta=k;U.golpe=g||0;mueve()};
+U=W.LXU={lentes:[],modo:'fija',p:0,meta:null,golpe:0,vel:0};U.ve=function(k,g){U.meta=k;U.golpe=g||0;mueve()};
 if(quieto||nc.saveData||/2g/.test(nc.effectiveType||'')){H.classList.add('fija');return}   // la X del cierre va como imagen
 
 /* ---------- qué punto del viaje toca en cada sitio de la página: k va de 0 a 141 ---------- */
@@ -51,7 +56,7 @@ function sitio(y){if(y<=0)return K0;for(var i=1;i<MAPA.length;i++)if(y<=MAPA[i][
 
 /* ---------- el movimiento: la cámara sigue al scroll como un barco, con inercia, y nunca va más deprisa de TOPE ---------- */
 var p=K0,vp=0,meta=K0,vel=0,ant=0,yAnt=W.scrollY,ultimo=0,raf=0,prox=0,punt=[0,0],pun=[0,0],luz=[.5,.4],luzT=[.5,.4],fLuz=0,ultPun=-1e9,Z=0,t0=0,TOPE=48;
-function despierta(){if(!raf&&U.modo!=='fija'&&!D.hidden)raf=requestAnimationFrame(bucle)}
+function despierta(){if(!raf&&U.modo!=='fija'&&!D.hidden)raf=pide(2,bucle)}
 function mueve(){ultimo=performance.now();despierta()}
 function avanza(n){var dt=Math.min(.05,Math.max(.001,(n-ant)/1000)),y=W.scrollY,v=(y-yAnt)/dt/vh,a=p,x,om=movil?10:7.5,e,c;ant=n;yAnt=y;if(U.golpe){vel=U.golpe;U.golpe=0}
   meta=lim(Math.max(sitio(y),U.meta||0));x=p-meta;e=Math.exp(-om*dt);c=(vp+om*x)*dt;p=meta+(x+c)*e;vp=(vp-om*c)*e;
@@ -107,7 +112,7 @@ function nace(){var q=movil?'p':'g',A='/assets/v3/uni/',yo2=gl,mv=movil;U.modo='
     .then(function(){if(r[2]){mu.mujer.color(r[2]);r[2].close()}return respira()}).then(function(){if(r[3]){mu.mujer.tapa(r[3]);r[3].close()}return calibra()}).then(function(si){if(gl!==yo2)return;if(!si)return rinde();empieza()})
   }).catch(function(e){if(W.LXdebug)console.error(e);if(gl===yo2)rinde()})}
 /* antes de enseñarlo: cada parte del viaje se dibuja una vez en pequeño, para que la tarjeta gráfica no tenga que preparar nada a mitad del scroll, y se
-   mide cuánto tarda en las más pesadas. Con eso se elige la calidad de una vez, y no cambia mientras bajas */
+   mide cuánto tarda en las más pesadas. Con eso se elige la calidad de una vez; mientras bajas solo cambia si va justo (ritmo) */
 function calibra(){var ks=[21,38,46,70,82,96,110,132,3].filter(function(k){return k>=K0-1&&k<=K1+1}),f=[],i;if(!ks.length)ks=[(K0+K1)/2];ks.push(K0);for(i=K0;i<=K1;i+=9)f.push(i);f.push(K1);est.nl=0;est.t=1;est.z=0;est.vel=0;est.noche=[.4,.2];
   function calienta(){if(!f.length)return;mu.talla(160,90,1,NIV[niv][1],1);mu.escena(f.shift(),1);mu.monta(est);return respira().then(calienta)}
   function mide(n){niv=n;talla();var peor=0,j=0;return(function otra(){if(j>=ks.length)return peor;var k=ks[j++],a=mu.mide(function(){mu.escena(k,1+j);mu.monta(est)}),b=mu.mide(function(){mu.escena(k,1.02+j);mu.monta(est)});peor=Math.max(peor,Math.min(a,b));return respira().then(otra)})()}
@@ -137,12 +142,12 @@ function ritmo(d,seguido,n){if(W.LXdebug)return;if(!seguido||n<listo||n0++<8){if
 var EST=[0,6,12,18,24,30,36,42,48,54,60,66,72,78,84,90,96,102,108,114,120,126,132,141],FOC=[833,670,630,660,670,680,680,680,680,680,675,670,660,660,660,670,670,660,640,620,640,660,670,670],es={},caja=null,nom=[],AMP=1.21;
 var VIA=[];
 /* cuál de los tamaños toca, el mismo tipo que haya elegido el navegador para la primera */
-function nombra(){var q=/([dm])-\d{3}(-1600)?(\.\w+)(\?.*)?$/.exec(im.currentSrc||im.src)||[0,'d','','.webp'];return[q[1],q[2]&&CW*AMP*(W.devicePixelRatio||1)>1700?'':q[2]||'',q[3]]}
+function nombra(){var q=/([dm])-\d{3}(-\d+)?(\.\w+)(\?.*)?$/.exec(im.currentSrc||im.src)||[0,'d','','.webp'];return[q[1],q[1]==='m'||q[2]&&CW*AMP*(W.devicePixelRatio||1)>1700?'':q[2]||'',q[3]]}
 /* van en su propia caja, no en la de la primera foto: dentro de <picture> el navegador las cambiaría todas por esa */
 function album(){nom=nombra();recoge();VIA=EST.filter(function(k){return k>=K0&&k<=K1});caja=D.createElement('div');caja.className='fot';im.parentNode.after(caja)}
 function recoge(){if(caja)caja.remove();caja=null;es={};im.style.visibility=''}
 /* cada foto se prepara al tamaño más grande que va a tener y desde ahí se encoge: así nunca se ve estirada */
-function foto(k){if(k==null||es[k])return es[k];var x=new Image();x.alt='';x.decoding='async';x.style.setProperty('--f',FOC[EST.indexOf(k)]/1000);if(!k)x.style.setProperty('--g','0%');x.style.zIndex=k+1;x.LXo=0;es[k]=x;caja.appendChild(x);x.src='/assets/v3/uni/'+nom[0]+'-'+('00'+k).slice(-3)+nom[1]+nom[2];
+function foto(k){if(k==null||es[k])return es[k];var x=new Image();x.alt='';x.decoding='async';x.style.setProperty('--f',FOC[EST.indexOf(k)]/1000);if(!k)x.style.setProperty('--g','0%');x.style.zIndex=k+1;x.LXo=0;es[k]=x;caja.appendChild(x);x.src=k===K0&&nom[0]==='m'?im.currentSrc:'/assets/v3/uni/'+nom[0]+'-'+('00'+k).slice(-3)+nom[1]+nom[2];
   x.decode().then(function(){x.LXok=1;mueve()},function(){setTimeout(function(){if(es[k]===x&&!x.LXok){x.remove();delete es[k];mueve()}},4000)});return x}
 function pon(x,o,z){x.LXo=o;if(o<.004){if(x.LXv){x.LXv=0;x.style.visibility='hidden'}return}if(!x.LXv){x.LXv=1;x.style.visibility='visible'}x.style.opacity=o>.996?1:o.toFixed(3);x.style.transform='scale('+(z/AMP).toFixed(5)+')'}
 function dibujaFotos(dt){if(!caja){if(U.modo==='espera'&&p===K0)return false;/* sin moverse basta la primera */album()}var i=0,k,u,a,b,c=null,o,x,sigue=false,ka=1-Math.exp(-dt*16);while(i<VIA.length-2&&p>=VIA[i+1])i++;a=VIA[i];b=VIA[i+1];u=b==null?0:Math.min(1,(p-a)/(b-a));foto(a);foto(b);foto(vp>=0?VIA[i+2]:VIA[i-1]);
@@ -155,13 +160,13 @@ function dibujaFotos(dt){if(!caja){if(U.modo==='espera'&&p===K0)return false;/* 
 
 /* ---------- cada cuadro ---------- */
 function bucle(n){raf=0;if(D.hidden)return;var act=n-ultimo<900||p!==meta||vel||X.m>0&&X.m<.99;
-  if(U.modo!=='completa'){if(dibujaFotos(avanza(n))||p!==meta||n-ultimo<300)raf=requestAnimationFrame(bucle);return}
+  if(U.modo!=='completa'){if(dibujaFotos(avanza(n))||p!==meta||n-ultimo<300)raf=pide(2,bucle);return}
   /* quieta, la escena respira a la mitad de cuadros; en marcha, a todos */
-  if(!act&&n<prox){raf=requestAnimationFrame(bucle);return}prox=n+(movil?48:30);
+  if(!act&&n<prox){raf=pide(2,bucle);return}prox=n+(movil?48:30);
   var real=(n-ant)/1000,dt=avanza(n),au=n-ultPun>2600,tm=(n-t0)/1000;if(au){punt[0]=Math.sin(tm*.31)*.6;punt[1]=Math.cos(tm*.23)*.35}var ka=1-Math.exp(-dt*(au?.9:4));pun[0]+=(punt[0]-pun[0])*ka;pun[1]+=(punt[1]-pun[1])*ka;luz[0]+=(luzT[0]-luz[0])*(1-Math.exp(-dt*7));luz[1]+=(luzT[1]-luz[1])*(1-Math.exp(-dt*7));fLuz+=((au?0:1)-fLuz)*(1-Math.exp(-dt*2.5));
   Z+=dt*.010+vel*dt*1.1;equis(dt);mideLentes();ritmo(real,act&&activo,n);activo=act;if(U.modo!=='completa'||!mu)return;
   pinta(n,dt);if(!cv.classList.contains('on')){cv.style.transition='';cv.classList.add('on');H.classList.add('uni');t1=n;/* cuando el mundo ya tapa la foto, se retira para que no cueste */setTimeout(function(){if(cv.classList.contains('on')){H.classList.add('tapada');recoge()}},1100)}
-  raf=requestAnimationFrame(bucle)}
+  raf=pide(2,bucle)}
 
 /* ---------- arranque: siempre después de que la página esté pintada ---------- */
 function arranca(){U.modo='espera';mapa();meta=p=sitio(yAnt=W.scrollY);t0=ant=performance.now();var h=0,l=0;(function mideCad(n){if(l)h=h?Math.min(h,n-l):n-l;l=n;if(++nacio<14)requestAnimationFrame(mideCad);else cad=Math.max(5,Math.min(34,h))})(0);if(tarjeta())nace();else rinde();mira();mueve();

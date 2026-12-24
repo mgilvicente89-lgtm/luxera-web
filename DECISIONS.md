@@ -5,6 +5,40 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-24 · Fondo nuevo: un mundo en 3D dibujado en directo
+
+Sustituye a las decisiones de la película (48 a 66). Los fotogramas de `assets/v3/cine/` ya no los usa ninguna página.
+
+67. **Sin fotogramas.** Cada fotograma obliga a bajar, abrir y pasar una imagen a la tarjeta gráfica mientras se baja, y entre
+    uno y otro siempre hay un salto que disimular. Ahora el fondo es una escena en 3D (WebGL2, sin librerías) que se dibuja en
+    cada cuadro en el punto exacto del recorrido. No hay nada que cambiar, y la nitidez es la de la pantalla.
+68. **Un solo recorrido.** `k` va de 0 a 141: la mujer, la esfera con el cerebro, el mar, los cristales, el globo, las dunas, La Concha y la
+    X. Un hilo de luz lo une todo. Cada página recorre un tramo (`data-r="desde,hasta"`); `data-m` es el del móvil cuando el texto
+    taparía lo que en el ordenador se ve al lado (Contacto). Ninguna página con esfera grande empieza por la mujer.
+69. **`js/mundo.js` es la fuente.** No sale de ningún compilador: se edita tal cual. `js/universo.js` lo maneja (scroll, cámara,
+    calidad) y no sabe dibujar. Los colores ya llevan el tono de la web: no hay que volver a aclararlos.
+70. **Tres maneras de verse** (`LXU.modo`): `completa`, el mundo en directo; `fotos`, 24 paradas del mismo mundo con acercamiento y
+    fundido, para navegadores sin tarjeta gráfica; `fija`, una sola imagen, con «reducir movimiento», ahorro de datos o sin JavaScript.
+71. **Las paradas salen del propio mundo.** `node _generador/mundo/estaciones.js` las dibuja y `estaciones.py` las guarda. Si cambia
+    `js/mundo.js`, hay que volver a sacarlas. La lista `PARADAS` de `_generador/base.py` y `EST` de `js/universo.js` tienen que ser iguales.
+72. **La calidad se mide antes de enseñarla (`calibra`).** Dibuja sin enseñarlas las escenas más pesadas del tramo, mide lo que tardan y
+    elige entre seis niveles (`NIV`: resolución, reflejos y puntos de luz). Si ni el más bajo llega, se queda en `fotos`. Después, `ritmo` vigila: si la página va lenta baja
+    hasta la mitad del coste; si no mejora, lo devuelve y tarda cada vez más en volver a probar.
+73. **La rueda del ratón.** Cada muesca mueve la página a saltos de 100 puntos, y un fondo en 3D los enseña todos. Se suaviza con un
+    muelle propio, solo con muescas de verdad (múltiplos de 120); el panel táctil, el teclado, la barra y los Mac siguen con lo suyo.
+    La cámara lleva además su propia inercia, con un tope para no separarse del texto.
+74. **El texto manda.** El mundo se aclara detrás de cada renglón (una máscara de 48 × 48 calculada con la posición real de las letras) y
+    no detrás de todo. El texto pide un fondo con luminancia de al menos 0,231.
+75. **La cabecera es opaca en todos los tamaños.** Desenfocar un fondo que cambia en cada cuadro cuesta más que dibujarlo.
+76. **Medir la rueda y el paso de la página con la escala real de la pantalla** (`--force-device-scale-factor`). La que imita
+    Playwright redondea el scroll a puntos enteros y enseña tirones que no existen.
+77. **Un solo reloj (`LXturno`).** En cada cuadro van siempre en este orden: la página, las esferas y el fondo. Con un reloj por
+    archivo, el reflejo del fondo iba un cuadro por detrás de cada esfera. Quien añada algo que se mueva con el scroll tiene que pedir turno ahí.
+78. **La foto de entrada del móvil, en dos tamaños** (800 y 1080 de ancho). Es lo más grande que carga la portada: con la pequeña,
+    en pantallas corrientes, aparece unas tres décimas antes en la prueba con mala cobertura. Las demás páginas empiezan por fotos más ligeras.
+79. **En el móvil, las esferas caben entre el título y la ficha** (`encaja` en `js/orbita.js`). Se mide la ficha más alta de todas y, si la
+    pantalla es baja, la órbita encoge. En pantallas de menos de 700, 600 y 520 puntos se quitan, por ese orden, el rótulo, la descripción y el subtítulo.
+
 ## 2026-12-23 · Película de fondo: fluidez
 
 56. **Dos juegos de imágenes.** En marcha, `q` (640 × 1000, móvil) y `r` (1600 × 900, resto); al parar entra la grande (`p`, `o`
