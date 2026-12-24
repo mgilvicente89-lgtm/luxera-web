@@ -4,7 +4,7 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='4'; HOY=datetime.date(2026,12,23)
+DOM='https://luxera-digital.es'; V='5'; HOY=datetime.date(2026,12,24)
 VOG='3'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
@@ -90,17 +90,15 @@ def mun(img,sizes='(max-width:700px) 74vw, 24vw',ya=False,alt=''):
     return (f'<picture><source type="image/avif" srcset="{n}-360.avif 360w, {n}-640.avif 640w{g}" sizes="{sizes}">'
             f'<img src="{n}.webp" width="640" height="640" alt="{e(alt)}"{"" if ya else " loading=lazy"} decoding="async"></picture>')
 def pes(xs): return '<ul class="pes">'+''.join(f'<li><a class="pe" href="{h}">{esfp(k)}{e(t)}</a></li>' for k,h,t in xs)+'</ul>'
-# ---------- la película de fondo: tramo de fotogramas (0 a 141) que recorre cada página ----------
-# el recorte del móvil está hecho con esta tabla, que es la misma de js/universo.js
-FOCO=(0,.815,6,.76,9,.60,12,.55,18,.61,21,.68,24,.71,30,.62,36,.55,42,.78,48,.76,54,.60,60,.80,78,.80,84,.79,90,.76,96,.76,102,.68,105,.67,109,.745,114,.755,120,.755,126,.68,132,.61,141,.62)
-def foco(k):
-    for i in range(0,len(FOCO)-2,2):
-        if k<=FOCO[i+2]: t=(k-FOCO[i])/(FOCO[i+2]-FOCO[i]); return FOCO[i+1]+(FOCO[i+3]-FOCO[i+1])*t
-    return .62
+# ---------- el mundo de fondo: qué tramo del viaje (0 a 141) recorre cada página ----------
+# cada página empieza y acaba en una estación: son los puntos de los que hay foto (assets/v3/uni). FOCO: qué parte de la foto importa, de izquierda a derecha
+PARADAS=(0,6,12,18,24,30,36,42,48,54,60,66,72,78,84,90,96,102,108,114,120,126,132,141)
+FOCO=(.833,.67,.63,.66,.67,.68,.68,.68,.68,.68,.675,.67,.66,.66,.66,.67,.67,.66,.64,.62,.64,.66,.67,.67)
 def cinta(r):
-    a,z=r; n=f'{2*a:03d}'
-    return (f'<div class="cine" aria-hidden="true" data-r="{a},{z}"><picture><source media="(max-aspect-ratio: 7/10) and (max-width: 700px)" type="image/avif" srcset="/assets/v3/cine/p-{n}.avif"><source type="image/avif" srcset="/assets/v3/cine/o-{n}.avif">'
-            f'<img src="/assets/cine/f-{2*a+1:03d}.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async" style="--f:{foco(a):.2f}"></picture><canvas></canvas></div>')
+    'r: desde y hasta dónde; con cuatro números, los dos últimos son los del móvil (donde el texto taparía lo que se ve en el ordenador)'
+    a,z,b,y=(min(PARADAS,key=lambda e_:abs(e_-x)) for x in (tuple(r)*2)[:4]); i=PARADAS.index(a); n='/assets/v3/uni/'; k=f'{a:03d}'; mv=(b,y)!=(a,z)
+    return (f'<div class="cine" aria-hidden="true" data-r="{a},{z}"{f' data-m="{b},{y}"' if mv else ""}><picture><source media="(max-aspect-ratio: 7/10) and (max-width: 700px)" type="image/avif" srcset="{n}m-{b:03d}.avif"><source type="image/avif" srcset="{n}d-{k}-1600.avif 1600w, {n}d-{k}.avif 2560w" sizes="max(100vw, 178vh)">'
+            f'<img src="{n}d-{k}.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async" style="--f:{FOCO[i]}{";--g:0%" if a<1 else ""}{";--gm:50%" if a<1<b else ""}"></picture><canvas></canvas></div>')
 # ---------- cabecera ----------
 def idiomas(es,l):
     a=ALT.get(es,{}) if es else {}
@@ -179,14 +177,13 @@ def og_de(c):
     'imagen para compartir: la esfera o el mundo que preside la página'
     m=OGK.search(c); p=f'/assets/og/{m.group(1)}.jpg' if m else ''; return p if p and existe(p) else '/assets/og/luxera-digital.jpg'
 TODAS=set(); NOINDEX=set()   # para el mapa del sitio
-ENTRA='try{var h=document.documentElement;if(!sessionStorage.lxu&&!matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("entra");setTimeout(function(){h.classList.remove("entra")},7000)}sessionStorage.lxu=1}catch(e){}'
-def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css='',js='',pre='',cls='',og_tipo='website',alt=None,cine=(0,40),entra=False,cab_='',pie_=''):
+def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css='',js='',pre='',cls='',og_tipo='website',alt=None,cine=(0,40),cab_='',pie_=''):
     url=url or r(es,l); a=alt if alt is not None else ALT.get(es,{}); titulo=tit(TIT[url]) if url in TIT else titulo; desc=DES.get(url,desc); (NOINDEX if noindex else TODAS).add(url)
     hl=''.join(f'<link rel="alternate" hreflang="{k}" href="{DOM+a[k]}">' for k in (*IDI,'ru') if k in a) if len(a)>1 else ''
     if hl: hl+=f'<link rel="alternate" hreflang="x-default" href="{DOM+a["es"]}">'
     og=DOM+(og or og_de(cuerpo))+'?v='+VOG; loc={'es':'es_ES','en':'en_GB','de':'de_DE','nl':'nl_NL','fr':'fr_FR','ru':'ru_RU'}[l]
     lc=l if l in IDI else 'en'
-    return (f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>document.documentElement.className="js";{ENTRA if entra else ""}</script>'
+    return (f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>document.documentElement.className="js"</script>'
       f'<title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{"noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1"}">'
       f'<link rel="canonical" href="{DOM+url}">{hl}<meta property="og:type" content="{og_tipo}"><meta property="og:site_name" content="LuXera Digital"><meta property="og:locale" content="{loc}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{DOM+url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(sinm(titulo))}"><meta name="twitter:card" content="summary_large_image">'
       f'<meta name="theme-color" content="#2a1d15"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/icons-site/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons-site/apple-touch-icon.png?v=2">'
@@ -305,7 +302,7 @@ def faq(l,q,h=None,p=''):
     return f'<section class="s" data-z="faq"><div class="w fqg">{cab(h or u("faq",l),p)}<div class="fqs" data-ap>'+''.join(f'<details class="fq"><summary>{e(a)}</summary><div><p>{c}</p></div></details>' for a,c in q)+'</div></div></section>'
 def migas(l,m): return f'<nav class="mig" aria-label="{u("miga",l)}"><ol>'+''.join(f'<li><a href="{h}">{e(t)}</a></li>' if h else f'<li aria-current="page">{e(t)}</li>' for h,t in m)+'</ol></nav>'
 def cabeza(l,m,h1,lead,eb='',acc='',media='',esfera='',mundo='',extra=''):
-    'esfera: bola de cristal que refracta la película · mundo: bola con la foto de un sector dentro · media: imagen en marco de cristal'
+    'esfera: bola de cristal que refracta el fondo · mundo: bola con la foto de un sector dentro · media: imagen en marco de cristal'
     tx=f'<div class="ph-t">{f"<p class=eb>{e(eb)}</p>" if eb else ""}<h1>{e(h1)}</h1><p class="en1">{lead}</p>{f"<div class=acc>{acc}</div>" if acc else ""}{extra}</div>'
     d=f'<div class="ph-e" data-lente=".7">{esfera}</div>' if esfera else f'<div class="ph-e mu">{mundo}</div>' if mundo else f'<div class="ph-m"><figure data-3d="7">{media}</figure></div>' if media else ''
     return f'<section class="ph{" con" if esfera or mundo else "" if media else " sin"}{" lar" if len(h1)>46 else ""}" data-z="cabeza"><div class="w">{migas(l,m)}<div class="ph-g">{tx}{d}</div></div></section>'

@@ -34,8 +34,8 @@ def t_(k,l): return L[k][ix(l)]
 # servicio -> (proyecto, vídeo que lo demuestra)
 PRU={'web':[('paweb','pjv-scroll'),('paev','pjv-stand')],'redes':[('sys','pjv-sys1'),('r404',None)],'video':[('sys','pjv-sys3')],'apps':[('lia','pjv-lia')],'integraciones':[('lia','pjv-lia')],'tienda':[('paweb','pjv-bike')]}
 REL={k:v['rel'] for k,v in SES.items()}
-# trozo de película de cada servicio: la IA con el cerebro, lo conectado con las redes de luz, los anuncios con las barras que suben...
-CINE={'asistentes':(24,66),'voz':(18,60),'formacion':(12,54),'integraciones':(42,90),'apps':(36,84),'seo':(66,108),'publicidad':(90,126),'tienda':(84,120),'redes':(102,141),'video':(108,141),'web':(54,102),'auditoria':(72,112)}
+# tramo del viaje de cada servicio: la IA con el cerebro, la voz con las ondas, las webs con las láminas de cristal, el SEO con el globo y Marbella encendida, los anuncios con los pilares que suben...
+CINE={'asistentes':(24,72),'voz':(36,84),'formacion':(12,60),'integraciones':(48,96),'apps':(60,108),'seo':(72,120),'publicidad':(90,141),'tienda':(66,114),'redes':(102,141),'video':(108,141),'web':(54,102),'auditoria':(78,126)}
 def prueba(l,k):
     if k in('asistentes','voz'):
         return (f'<section class="s m" data-z="prueba"><div class="w demo2"><div data-ap><h2>{e(t_("demo-h",l))}</h2><p class="g1">{e(t_("demo-p",l))}</p><div class="acc">{b(u("demo",l),r("/demo-asistente-ia/",l))}</div></div>{visual("lia","pjv-lia",sizes="(max-width:900px) 92vw, 46vw")}</div></section>')

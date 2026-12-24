@@ -75,4 +75,4 @@ def portada(l):
     fq=faq(l,p['faq']).replace('data-z="faq"',f'data-z="faq" data-f="134"{n_("n-faq",l)}',1); ci=cierre(l).replace('data-z="cierre"',f'data-z="cierre"{n_("n-fin",l)}',1)
     c=he+f'<div class="rec" id="recorrido" data-z="recorrido" data-f="10,45"{n_("n-dol",l)}>{re_}</div>'+selector(l,p)+orbita(l,p)+viaje(l,p)+proyectos3(l,p)+resenas(l,p)+metodo(l,p)+equipo(l,p)+fq+ci
     ld=grafo(r('/',l),l,p['title'],p['desc'],inicio=True,extra=[ld_faq(p['faq'])])
-    return pagina('/',l,p['title'],p['desc'],c,ld=ld,js=f'<script defer src="/js/orbita.js?v={V}"></script>',cine=(0,141),entra=True).replace('<body',f'<body data-rail="{e(u("n-rail",l))}"',1)
+    return pagina('/',l,p['title'],p['desc'],c,ld=ld,js=f'<script defer src="/js/orbita.js?v={V}"></script>',cine=(0,141)).replace('<body',f'<body data-rail="{e(u("n-rail",l))}"',1)

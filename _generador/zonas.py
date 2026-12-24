@@ -26,7 +26,7 @@ NOM=dict(ZONAS)
 TIT={('marbella','nl'):'Digitaal marketingbureau in Marbella',('malaga','nl'):'Bureau voor digitale marketing en AI in Málaga'}
 # preguntas heredadas que siguen siendo ciertas (posición en la lista de cada página)
 QQ={'marbella':(1,2),'puerto-banus':(1,2),'malaga':(0,1)}
-TRAMO={'marbella':(54,100),'puerto-banus':(100,141),'estepona':(72,112),'benahavis':(96,130),'mijas':(12,60),'fuengirola':(54,96),'benalmadena':(108,141),'malaga':(18,72),'sotogrande':(100,136)}
+TRAMO={'marbella':(108,141),'puerto-banus':(114,141),'estepona':(96,141),'benahavis':(102,141),'mijas':(90,141),'fuengirola':(48,96),'benalmadena':(54,102),'malaga':(72,120),'sotogrande':(42,90)}
 def pagina_zona(k,l):
     es=f'/zonas/{k}/'; url=r(es,l); d=H[url]; n=NOM[k]; z=ZT[k]; h,le,qs,fr,(pq,pa)=zona(k,l); t=TIT.get((k,l),sinm(d['title']))
     m=[(r('/',l),u('inicio',l)),(r('/zonas/',l),u('zonas',l)),(None,n)]; ks=list(dict.fromkeys(s for q in qs for s in q[0]))

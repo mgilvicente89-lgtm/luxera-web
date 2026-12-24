@@ -42,4 +42,4 @@ def ruso():
     c+=f'<section class="fi" id="kontakt" data-z="cierre"><div class="w"><div class="fi-x" data-equis></div><h2 data-ap>{R["ch"]}</h2><p class="int1" data-ap>{R["cp"]}</p><div class="vias" data-ap>{v}</div></div></section>'
     n=negocio('en'); n['knowsLanguage']=list(IDI)
     ld={'@context':'https://schema.org','@graph':[n,{'@type':'WebPage','@id':DOM+'/ru/#pagina','url':DOM+'/ru/','name':R['t'],'description':R['d'],'inLanguage':'ru','about':{'@id':DOM+'/#org'}},{'@type':'FAQPage','inLanguage':'ru','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in R['q']]}]}
-    return pagina('/ru/','ru',R['t'],R['d'],c,url='/ru/',ld=ld,alt=ALT['/'],cine=(0,100),cab_=cab_ru(),pie_=pie_ru())
+    return pagina('/ru/','ru',R['t'],R['d'],c,url='/ru/',ld=ld,alt=ALT['/'],cine=(60,141),cab_=cab_ru(),pie_=pie_ru())

@@ -92,7 +92,7 @@ def cerca(l,hs):
     a=''.join(f'<li><a class="pe" href="{r(f"/sectores/{h}/",l)}">{mun(img(h),"52px")}{e(nom(h,l))}</a></li>' for h in hs); z=chips([(r(f'/zonas/{k}/',l),n) for k,n in ZONAS])
     return f'<section class="s n" data-z="relacionados"><div class="w col2 sinp" data-ap><div><h2>{e(t_("her",l))}</h2><ul class="pes">{a}</ul></div><div><h2>{e(t_("zon",l))}</h2><ul class="chs">{z}</ul></div></div></section>'
 def ld_serv(url,h,d,ks,l,pub): return {'@type':'Service','@id':DOM+url+'#service','name':h,'serviceType':[ns(s,l) for s in ks],'description':d,'url':DOM+url,'provider':{'@id':DOM+'/#org'},'areaServed':{'@type':'AdministrativeArea','name':'Costa del Sol'},'audience':{'@type':'BusinessAudience','audienceType':pub}}
-CINE={'villas':(54,100),'inmo':(54,96),'clinicas':(12,60),'rest':(100,141),'reformas':(72,112),'solar':(96,141),'consul':(0,48)}
+CINE={'villas':(102,141),'inmo':(72,120),'clinicas':(18,66),'rest':(108,141),'reformas':(84,132),'solar':(96,141),'consul':(30,78)}
 def sector(k,l):
     x=X[k][l]; es='/sectores/'+SECT[k][0]+'/'; url=rc(k,l); m=[(r('/',l),u('inicio',l)),(r('/sectores/',l),u('sectores',l)),(None,nc(k,l))]
     c=(cabeza(l,m,x['h'],e(x['l']),'',bdiag(l,q='?s='+k)+bwa(l,u('wa-hola',l)+nc(k,l)+'.'),mundo=mun(SECT[k][1],'(max-width:899px) 72vw, 41vw',True))
@@ -100,7 +100,7 @@ def sector(k,l):
     return pagina(es,l,x['t'],x['d'],c,ld=grafo(url,l,x['t'],x['d'],m,[ld_serv(url,x['h'],x['d'],TOP[k],l,nc(k,l)),ld_faq(x['q'])]),cine=CINE[k])
 def otro(s,l):
     es=f'/sectores/{s}/'; url=r(es,l); d=H[url]; n=nom(s,l); m=[(r('/',l),u('inicio',l)),(r('/sectores/',l),u('sectores',l)),(None,n)]
-    t=tit(d['title']); acc=bdiag(l)+bwa(l,u('wa-hola',l)+n+'.'); mu=mun(IMG[s],'(max-width:899px) 72vw, 41vw',True); k=list(IMG).index(s)%5; ci=((54,96),(12,60),(100,141),(72,112),(0,48))[k]
+    t=tit(d['title']); acc=bdiag(l)+bwa(l,u('wa-hola',l)+n+'.'); mu=mun(IMG[s],'(max-width:899px) 72vw, 41vw',True); k=list(IMG).index(s)%5; ci=((54,96),(12,60),(100,141),(72,112),(42,90))[k]
     if s in OT:
         h,qs,tip=situaciones(s,l); ks=[]
         for q in qs: ks+=[x for x in q[0] if x not in ks]

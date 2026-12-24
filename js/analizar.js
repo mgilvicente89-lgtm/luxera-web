@@ -17,7 +17,7 @@ function nivel(d){var a=[];T.q.forEach(function(q,i){if(q.d===d&&r.q[i]!=null)a.
 function columnas(){T.dims.forEach(function(d){var li=R.querySelector('[data-d="'+d+'"]'),v=nivel(d);li.className=v===null?'':'v'+v;var o=li.querySelector('small');o.className=v===null?'oculto':'';o.textContent=v===null?t.np:t['n'+v]})}
 
 /* ---------- preguntas ---------- */
-/* cada respuesta adelanta la película de fondo con un tirón de velocidad */
+/* cada respuesta adelanta el viaje del fondo con un empujón */
 var ra=(D.querySelector('.cine')||{dataset:{r:'36,126'}}).dataset.r.split(',').map(Number),pAnt=0;
 function avanza(p){R.style.setProperty('--p',p.toFixed(3));if(window.LXU&&LXU.ve)LXU.ve(p?Math.round(ra[0]+(ra[1]-ra[0])*.76*p):0,p===pAnt?0:p>pAnt?(p===1?.95:.55):-.35);pAnt=p}
 function pinta(){

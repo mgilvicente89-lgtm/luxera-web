@@ -23,7 +23,7 @@ def cuatro(l,ks,h,p=''):
     return f'<section class="s m" data-z="servicios"><div class="w">{cab(h,e(p))}{c}</div></section>'
 def tecno(l,d,p): return f'<section class="s" id="herramientas" data-z="tecnologia"><div class="w fqg">{cab(x_("tec-h",l),e(p))}<div class="fqs" data-ap>'+''.join(f'<details class="fq"><summary>{e(a)}</summary><div><ul class="chs">{"".join(f"<li class=chip>{e(z)}</li>" for z in c.split(" · "))}</ul></div></details>' for a,c in d)+'</div></div></section>'
 def abre(l,p,der='',ancho=False):
-    'primera frase en grande sobre la película y, al lado, una lámina de cristal'
+    'primera frase en grande sobre el fondo y, al lado, una lámina de cristal'
     a,c=frase1(p); iz=f'<div data-ap><h2 class="i{" lar" if len(a)>62 else ""}">{e(a)}</h2>{f"<p class=g1>{e(c)}</p>" if c else ""}</div>'
     return f'<section class="s a" data-z="problema"><div class="w prb">{iz}{f"<div class={chr(34)}vd vb{chr(34)} data-ap>{der}</div>" if der else ""}</div></section>'
 # ---------- soluciones ----------

@@ -31,4 +31,4 @@ def contacto(l):
     donde=f'<section class="s n" data-z="mapa"><div class="w don"><div><h2>{e(q[0][0])}</h2><p>{e(q[0][1])}</p><ul class="chs">{chips([(r(f"/zonas/{k}/",l),n) for k,n in ZONAS])}</ul></div>{mapa(l)}</div></section>'
     c=he+reserva(l)+f'<section class="s" data-z="llamada"><div class="w">{cab(k_("q-h",l))}<ol class="fas" data-ap>{ps}</ol></div></section>'+mensaje(l).replace('class="s"','class="s m m2"',1)+donde+faq(l,q[1:])
     ld=grafo(url,l,t,d,m,[ld_faq(q[1:])],tipo='ContactPage')
-    return pagina('/contacto/',l,t,d,c,ld=ld,cine=(0,48),js=f'<script defer src="/js/contacto.js?v={V}"></script>')
+    return pagina('/contacto/',l,t,d,c,ld=ld,cine=(0,48,114,141),js=f'<script defer src="/js/contacto.js?v={V}"></script>')

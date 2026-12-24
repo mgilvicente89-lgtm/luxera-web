@@ -7,7 +7,7 @@ from sectores import tarjetas
 from servicios import pasos
 HJ=json.load(open(AQUI+'/contenido/herramientas.json',encoding='utf-8'))
 def h_(k,l): return HT[k][ix(l)]
-# clave: (ruta, esfera, tramo de la película)
+# clave: (ruta, esfera, tramo del viaje)
 HERR={'vis':('/herramientas/visibilidad-ia/','seo',(42,96)),'perdidos':('/herramientas/clientes-perdidos/','asistentes',(18,66)),'ahorro':('/herramientas/calculadora-asistente-ia/','calculo',(30,84)),
       'config':('/herramientas/configurador/','apps',(60,120)),'marca':('/herramientas/posicionamiento-marca/','estrella',(96,140)),'intl':('/herramientas/preparacion-internacional/','globo',(72,126))}
 ORD=('vis','perdidos','ahorro','config','marca','intl')

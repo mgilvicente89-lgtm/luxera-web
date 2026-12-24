@@ -1,7 +1,7 @@
 /* LuXera Digital · Sistema de diseño "Universo LuXera"
    Syne en titulares, Inter en texto. Texto espresso #2a1d15 sobre fondo claro: marfil #f6f0e6, rosa palo, beige y gris cálido.
    El dorado #b08d57 es solo un detalle: el subrayado de los enlaces y las estrellas de las reseñas.
-   La película va fija detrás de toda la página (js/universo.js) y el contenido flota encima en láminas de cristal. Al llegar al cierre, anochece. */
+   El universo LuXera va fijo detrás de toda la página (js/universo.js, js/mundo.js) y el contenido flota encima en láminas de cristal. Al llegar al cierre, anochece. */
 @font-face{font-family:Syne;src:url(/assets/fonts/syne-latin-700-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
 @font-face{font-family:Syne;src:url(/assets/fonts/syne-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Syne;src:url(/assets/fonts/syne-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -87,29 +87,26 @@ button{cursor:pointer}
 .oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
 
-/* ---------- la película, detrás de todo ---------- */
-.cine{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#a99180;pointer-events:none}
-.cine img,.cine canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cine picture{display:block;position:absolute;inset:78px 0 0;overflow:hidden}
-.cine img{object-position:50% 40%;transform:scale(1.0153);transform-origin:50% 40%;filter:var(--dia)}
-/* en pantallas menos anchas que la escena, el recorte va a lo importante (--f, de FOCO) */
-@media (max-aspect-ratio:79/50){.cine img{object-position:clamp(0%,calc(50% + (var(--f,.6) - .5)*600%),100%) 40%}}
-@media (max-aspect-ratio:1/1){.cine img{object-position:clamp(0%,calc(50% + (var(--f,.6) - .5)*172%),100%) 40%}}
-/* la escena empieza bajo la barra de arriba, para que no la tape. En el móvil se ve entera y debajo va su reflejo en el agua.
-   Los 78px, el 40% y el 76% son BARRA, SUBE y ALTO de js/universo.js, y 1.0153 es 1/.985 */
-@media (max-aspect-ratio:7/10) and (max-width:700px){.cine picture{inset:0 0 auto;height:76%;-webkit-box-reflect:below 0 linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.9))}.cine img{object-position:50% 50%;transform-origin:50% 50%}}
-@supports not (-webkit-box-reflect:below){@media (max-aspect-ratio:7/10) and (max-width:700px){.cine picture{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}}
-/* luz de día: los mismos números que usa la película en js/universo.js */
-.cine::after{content:"";position:absolute;inset:0;background:rgba(216,199,187,.1)}
-.cine canvas{z-index:1;opacity:0;transition:opacity .5s}
+/* ---------- el mundo LuXera, detrás de todo ----------
+   Lo dibuja js/mundo.js en el lienzo. La imagen es el mismo mundo en el punto donde empieza la página: se ve mientras se prepara y donde no hay tarjeta gráfica.
+   Todo empieza bajo la barra de arriba (los 78px son BARRA en js/universo.js). --f y --g: qué parte de la imagen se conserva si la pantalla tiene otra forma */
+.cine{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:#b9a295;pointer-events:none}
+.cine :is(picture,.fot){display:block;position:absolute;inset:78px 0 0;overflow:hidden}
+.cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:calc(var(--f,.66)*100%) var(--g,50%);transform-origin:calc(var(--f,.66)*100%) 50%}
+@media (max-aspect-ratio:7/10) and (max-width:700px){.cine img{object-position:50% var(--gm,var(--g,50%));transform-origin:50% 40%}}
+/* sin tarjeta gráfica: cada foto ocupa ya el tamaño más grande que va a tener (1,21) y se encoge desde ahí, alrededor del punto hacia el que se viaja */
+.cine .fot img{inset:auto;max-width:none;width:121%;height:121%;left:calc(var(--f,.66)*-21%);top:-10.5%;visibility:hidden}
+@media (max-aspect-ratio:7/10) and (max-width:700px){.cine .fot img{left:-10.5%;top:-8.4%}}
+.cine canvas{position:absolute;top:78px;left:0;width:100%;height:calc(100% - 78px);z-index:1;opacity:0;transition:opacity .9s}
 .cine canvas.on{opacity:1}
-.entra .cine{background:#d9c5b9}
-.tapada .cine picture,.tapada .cine::after{display:none}
-/* cuando la película ya se mueve, js/universo.js aclara solo las sombras detrás de las letras (.nt) y este respaldo puede ser mucho más fino */
-.nt::before,.nt.pn .w::before{transition:opacity .6s}:is(.uni,.sua) .nt::before,:is(.uni,.sua) .nt.pn .w::before{opacity:.15}
-/* respaldo del texto que va directamente sobre la película: niebla clara de día, sombra de noche (--ve) */
+.tapada .cine :is(picture,.fot),.fija .cine canvas{display:none}
+/* sin tarjeta gráfica, desenfocar lo de detrás cuesta más que todo lo demás junto */
+html.fija :is(.vb,.an-b){backdrop-filter:none;-webkit-backdrop-filter:none}
+/* cuando el mundo ya se dibuja en directo, él mismo aclara y calma lo que queda detrás de las letras (.nt) y este respaldo sobra casi entero */
+.nt::before,.nt.pn .w::before{transition:opacity .6s}.uni .nt::before,.uni .nt.pn .w::before{opacity:.12}
+/* respaldo del texto que va directamente sobre el mundo: niebla clara de día, sombra de noche (--ve) */
 .po,.ph,.pn,.ob-e,.fi,.an,.cto{position:relative;isolation:isolate}
-/* el sujeto de la película va a la derecha, así que se aclara el lado del texto y el otro queda limpio */
+/* lo importante de la escena va a la derecha, así que se aclara el lado del texto y el otro queda limpio */
 :is(.po,.ph,.pn,.ob-e,.cto)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--ve),.70) 0,rgba(var(--ve),.62) 40%,rgba(var(--ve),.46) 54%,rgba(var(--ve),.14) 72%,transparent 84%);-webkit-mask-image:linear-gradient(transparent,#000 6rem,#000 calc(100% - 6rem),transparent);mask-image:linear-gradient(transparent,#000 6rem,#000 calc(100% - 6rem),transparent)}
 /* la cabecera de la página se funde por debajo, fuera de su propio bloque */
 :is(.po,.ph,.cto)::before{bottom:-7rem;-webkit-mask-image:linear-gradient(#000 calc(100% - 9rem),transparent);mask-image:linear-gradient(#000 calc(100% - 9rem),transparent)}
@@ -125,12 +122,12 @@ button{cursor:pointer}
 .pn .w::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(var(--ve),.88) 0,rgba(var(--ve),.80) 46%,rgba(var(--ve),.54) 60%,rgba(var(--ve),.08) 78%,transparent 90%);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 .ob-e::before,.ob.on .ob-e::before{background:linear-gradient(0deg,rgba(var(--ve),.88) 0,rgba(var(--ve),.80) 34%,rgba(var(--ve),.05) 50%,rgba(var(--ve),.10) 55%,rgba(var(--ve),.60) 64%,rgba(var(--ve),.74) 80%,rgba(var(--ve),.80) 100%);-webkit-mask-image:none;mask-image:none}
 }
-/* el cierre: anochece de arriba abajo. Con tarjeta gráfica la noche la pone la propia película y aquí solo va el apoyo del texto */
+/* el cierre: anochece de arriba abajo. Con tarjeta gráfica la noche la pone el propio mundo y aquí solo va el apoyo del texto */
 .fi:not(.cto)::before{content:"";position:absolute;inset:0 0 -4rem;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 0,rgba(var(--ve),.55) 4.5rem,rgba(var(--ve),.92) 9rem)}
 .uni .fi:not(.cto)::before{background:linear-gradient(90deg,rgba(var(--ve),.52) 0,rgba(var(--ve),.40) 46%,transparent 74%);-webkit-mask-image:linear-gradient(transparent 5rem,#000 11rem);mask-image:linear-gradient(transparent 5rem,#000 11rem)}
 @media (max-width:899px){.uni .fi:not(.cto)::before{background:linear-gradient(180deg,transparent clamp(12rem,52vw,19rem),rgba(var(--ve),.46) clamp(20rem,86vw,31rem));-webkit-mask-image:none;mask-image:none}}
 
-/* ---------- secciones: láminas de cristal que flotan sobre la película ---------- */
+/* ---------- secciones: láminas de cristal que flotan sobre el mundo ---------- */
 .s{position:relative;margin:var(--hu) var(--mg);padding-block:clamp(3.3rem,2.1rem + 5vw,7.4rem);border-radius:var(--r-h);border:1px solid rgba(255,250,246,.55);background:linear-gradient(168deg,rgba(217,198,185,.93),rgba(202,182,169,.91));box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 50px 90px -60px rgba(74,50,38,.55)}
 .s.m{background:linear-gradient(168deg,rgba(227,212,201,.94),rgba(213,195,183,.93))}
 .s.m2{background:linear-gradient(168deg,rgba(208,188,175,.955),rgba(193,171,157,.95))}
@@ -152,7 +149,7 @@ button{cursor:pointer}
 .pe{display:inline-flex;align-items:center;gap:.75rem;min-height:3.75rem;padding:.3rem 1.5rem .3rem .4rem;border-radius:99px;border:1px solid var(--bo);border-top-color:var(--bt);background:var(--vb);box-shadow:0 14px 30px -22px rgba(74,50,38,.7);color:var(--fo);font-weight:600;font-size:1.02rem;line-height:1.25;text-decoration:none;transition:border-color .25s,background .25s,transform .35s var(--ease)}
 .pe img{flex:none;width:3.15rem;height:3.15rem;transition:transform .7s var(--ease)}
 @media (hover:hover){.pe:hover{border-color:var(--ac);text-decoration:none;transform:translateY(-2px)}.pe:hover img{transform:rotate(14deg) scale(1.1)}}
-/* cielo: el fondo de las tarjetas con esfera es un trozo desenfocado de la propia película */
+/* cielo: el fondo de las tarjetas con esfera es un trozo desenfocado del propio mundo */
 .cielo{background:#dccbc1 url(/assets/v3/cielo.avif) center/cover}
 
 /* ---------- botones ---------- */
@@ -177,7 +174,7 @@ button{cursor:pointer}
 
 /* ---------- cristal 3D ---------- */
 .vd{position:relative;border-radius:var(--r);border:1px solid var(--bo);border-top-color:var(--bt);background:var(--vd);box-shadow:var(--so)}
-/* cristal colocado directamente sobre la película */
+/* cristal colocado directamente sobre el mundo */
 .vb{background:var(--vb)}
 @media (min-width:900px){.vb{backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1)}}
 [data-3d]{transform-style:preserve-3d;transition:transform .5s var(--ease)}
@@ -190,9 +187,8 @@ button{cursor:pointer}
 
 /* ---------- cabecera ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:100;color:var(--fo);background:rgba(42,29,21,.96);transition:background .35s,box-shadow .35s}
-.bar.fija{background:rgba(42,29,21,.92);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 14px 34px -22px rgba(42,29,21,.9)}
-/* en móvil y tableta, opaca y sin desenfoque: detrás se mueve la película y habría que recalcularlo en cada cuadro */
-@media (max-width:1100px){.bar.fija{background:var(--esp);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.bar.fija{background:var(--esp);box-shadow:0 14px 34px -22px rgba(42,29,21,.9)}
+/* opaca y sin desenfoque: detrás se mueve el mundo y habría que recalcularlo en cada cuadro */
 .bar .w{position:relative;display:flex;align-items:center;gap:1.6rem;height:78px}
 .bar .lg{flex:none;display:block;padding:.5rem 0}
 .bar .lg img{width:132px;height:auto}
@@ -263,7 +259,7 @@ body.quieta{overflow:hidden}
 @media (min-width:900px){.po h1 .eb{margin-bottom:1.2rem}.po h1{--fg:min(6.9rem,11.8svh);--wd:calc(66vw - 3rem)}.po-f{gap:1.8rem;margin-top:1.8rem}}
 @media (max-width:899px){.po-f .b{flex:1 1 100%}.po-b{margin-top:1.2rem}.po-u{font-size:.75rem}}
 
-/* ---------- el recorrido: cuatro capítulos sobre la película ---------- */
+/* ---------- el recorrido: cuatro capítulos sobre el mundo ---------- */
 .rec{scroll-margin-top:0}
 .pn{min-height:138svh;view-timeline:--pn;overflow-x:clip}
 .pn .w{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;padding-block:6.5rem 6.6rem}
@@ -308,6 +304,8 @@ body.quieta{overflow:hidden}
 .ob.on .ob-l b{position:absolute;left:50%;top:103%;margin:0;transform:translateX(-50%);width:max-content;max-width:9.6em;text-align:center;text-wrap:balance;font:600 1rem/1.2 var(--f-x);font-size:calc(.92rem/var(--e,1));letter-spacing:0;color:var(--fo);text-shadow:0 0 .8em rgba(var(--ve),.95),0 0 .3em rgba(var(--ve),.85);padding:.3em 1em;background:radial-gradient(closest-side,rgba(var(--ve),.66),rgba(var(--ve),.42) 62%,transparent);opacity:0;transition:opacity .3s}
 .ob.on .ob-l :is(.iz,.de) b,.ob.on[data-modo=orbita] .ob-l li:not(.ya) a:hover b{opacity:1}
 .ob.on .ob-l span,.ob.on .ob-l .ya b,.ob.on[data-modo=viaje] .ob-l b{opacity:0}
+/* al ponerse delante, la esfera crece: su rótulo se va enseguida, porque el nombre ya está en grande al lado */
+.ob.on .ob-l .ya b{transition-duration:.09s}
 .ob.on .ob-l a:focus-visible{outline-width:6px;outline-offset:8px;border-radius:50%}
 .ob-r{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none}
 .ob-r ellipse{stroke:rgb(var(--ro));stroke-width:1.4;opacity:.5}
@@ -319,6 +317,8 @@ body.quieta{overflow:hidden}
 .ob-f.cam{opacity:0;transform:translateY(10px)}
 .ob-k{color:var(--ac);font-weight:600;font-size:1rem}
 .ob-f h3{font-weight:800;font-size:clamp(1.7rem,1.1rem + 2vw,3rem);line-height:1.02;letter-spacing:-.035em;margin-top:.4rem;min-height:2.04em;display:flex;align-items:end}
+/* un nombre con una palabra muy larga, más pequeño: si no, tapa las esferas de al lado */
+@media (min-width:900px){.ob-f h3.pal{font-size:clamp(1.7rem,.9rem + 1.5vw,2.4rem)}}
 .ob-d{margin-top:.9rem;font-size:var(--t-4);line-height:1.45;color:rgba(var(--cl),.94);min-height:2.9em}
 .ob-f .acc{align-items:center;margin-top:1.4rem;gap:.7rem}
 .ob-b{display:grid;place-items:center;width:3.35rem;height:3.35rem;border-radius:50%;border:1px solid rgba(var(--cl),.45);background:var(--bl);color:var(--fo);transition:background .2s,border-color .2s,opacity .2s}
@@ -552,7 +552,7 @@ h2.sub{margin:clamp(3.4rem,2.4rem + 3vw,6rem) 0 1.6rem}
 .tel video{width:100%;height:auto}
 @media (max-width:699px){.tel{width:36%;right:4%}.pj-w.con{padding-bottom:20%}}
 
-/* ---------- cabecera de página interior: la película, el texto y la esfera de esa página ---------- */
+/* ---------- cabecera de página interior: el mundo, el texto y la esfera de esa página ---------- */
 .ph{padding:112px 0 clamp(3.4rem,2.4rem + 4vw,6.5rem);overflow-x:clip}
 .mig ol{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .55rem;font-size:.92rem;color:var(--tx)}
 .mig li+li::before{content:"/";margin-right:.55rem;color:var(--ac)}
@@ -586,7 +586,7 @@ h2.sub{margin:clamp(3.4rem,2.4rem + 3vw,6rem) 0 1.6rem}
 @keyframes llega{from{opacity:0;transform:scale(.55) rotate(-16deg)}}
 @supports (animation-timeline:scroll()){.ph-e{animation:pasa linear both;animation-timeline:scroll(root);animation-range:0 92vh}@keyframes pasa{45%{opacity:1}100%{opacity:0;transform:translate(16%,-10%) scale(1.75)}}}}
 
-/* sección abierta: texto y cristal directamente sobre la película */
+/* sección abierta: texto y cristal directamente sobre el mundo */
 .s.a{margin-block:0;border:0;border-radius:0;background:none;box-shadow:none;isolation:isolate;padding-block:clamp(4.4rem,3rem + 6vw,9rem)}
 .s.a::before{content:"";position:absolute;inset:0 calc(var(--mg)*-1);z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--ve),.68),rgba(var(--ve),.56) 50%,rgba(var(--ve),.38));-webkit-mask-image:linear-gradient(transparent,#000 4rem,#000 calc(100% - 4rem),transparent);mask-image:linear-gradient(transparent,#000 4rem,#000 calc(100% - 4rem),transparent)}
 @media (max-width:899px){.s.a::before{background:rgba(var(--ve),.62)}}
@@ -1210,7 +1210,7 @@ html:lang(ru){--f-t:"Inter ru",Inter,system-ui,sans-serif}
 .e4-s{--fs:var(--t-4);margin-top:2.6rem;text-shadow:0 0 18px rgba(var(--ve),.8)}
 .e4 .pes{margin-top:1rem}
 html.otra :is(.nav,.ham,.cajon,.pie,.ori-b,.mega){display:none}
-/* imprimir o guardar en PDF: tinta sobre blanco, sin película ni botones flotantes, con las respuestas abiertas */
+/* imprimir o guardar en PDF: tinta sobre blanco, sin fondo ni botones flotantes, con las respuestas abiertas */
 @media print{
 @page{margin:16mm 14mm}
 .bar,.mov,.ori-b,.ori,.ck,.pie,.cajon,.salto,.cine,.cielo,.ph-e,.vdl,.vfs,.bv,.gi,.gl-a,.bl-f,.bl-x .acc,video,canvas{display:none!important}
@@ -1222,7 +1222,7 @@ main h1,main h2,main h3{break-after:avoid;break-inside:avoid}main li,main figure
 details::details-content{content-visibility:visible!important;block-size:auto!important}
 }
 
-/* ---------- diagnóstico: cada respuesta adelanta la película y enciende las esferas ---------- */
+/* ---------- diagnóstico: cada respuesta adelanta el viaje y enciende las esferas ---------- */
 .an{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
 .an::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--ve),.72) 0,rgba(var(--ve),.60) 42%,rgba(var(--ve),.22) 74%,rgba(var(--ve),.12));-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
 .an .w{padding-block:7.2rem 3rem}

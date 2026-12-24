@@ -12,12 +12,12 @@ function suave(t){t=entre(t,0,1);return t*t*(3-2*t)}
 var escenas=quieto?[]:[].map.call(D.querySelectorAll('.ob'),function(S){
   var E=S.querySelector('.ob-e'),li=[].slice.call(S.querySelectorAll('.ob-l>li')),n=li.length,F=S.querySelector('.ob-f'),anillo=S.querySelector('.ob-r'),sol=S.querySelector('.ob-s'),viaje=S.dataset.modo==='viaje';
   var fa=F.querySelector('.ob-k'),fh=F.querySelector('h3'),fd=F.querySelector('.ob-d'),fb=F.querySelector('.b'),fn=F.querySelector('.ob-n'),fl=[].slice.call(F.querySelectorAll('[data-d]'));
-  var o={ve:false,f:0,meta:0},w,h,vh,alto,mv,ya=-1,cam=0,arr=null,quita=0,orden='';
+  var o={ve:false,f:0,meta:0,/* cuánto le falta o le sobra a la escena para estar fija en pantalla */dy:0},w,h,vh,alto,mv,ya=-1,cam=0,arr=null,quita=0,orden='';
   S.classList.add('on');F.hidden=false;
   function mide(){w=E.clientWidth;h=E.clientHeight;vh=W.innerHeight;alto=S.offsetHeight-h;mv=w<900;ya=-1}
-  function avance(){var x=entre(-S.getBoundingClientRect().top/alto,0,1)*n-.5;x=entre(x,0,n-1);var i=M.floor(x),t=x-i;return entre(i+suave((t-.5)/.66+.5),0,n-1)}
+  function avance(){var q=S.getBoundingClientRect(),x=entre(-q.top/alto,0,1)*n-.5;o.dy=q.top>0?q.top:M.min(0,q.bottom-h);x=entre(x,0,n-1);var i=M.floor(x),t=x-i;return entre(i+suave((t-.5)/.66+.5),0,n-1)}
   function ve(i,suaveMente){i=entre(i,0,n-1);var y=S.getBoundingClientRect().top+W.scrollY+alto*(i+.5)/n;W.scrollTo({top:y,behavior:suaveMente===false?'instant':'smooth'})}
-  function ficha(i){if(i===ya)return;var pri=ya<0;ya=i;var x=li[i],a=x.querySelector('a'),pon=function(){if(fa)fa.textContent=x.dataset.k||'';fh.textContent=x.querySelector('b').textContent;fd.textContent=x.querySelector('span').textContent;fb.href=a.href;fn.textContent=(i+1)+' / '+n;F.classList.remove('cam')};
+  function ficha(i){if(i===ya)return;var pri=ya<0;ya=i;var x=li[i],a=x.querySelector('a'),pon=function(){if(fa)fa.textContent=x.dataset.k||'';fh.textContent=x.querySelector('b').textContent;fh.classList.toggle('pal',/[^\s-]{12,}/.test(fh.textContent));fd.textContent=x.querySelector('span').textContent;fb.href=a.href;fn.textContent=(i+1)+' / '+n;F.classList.remove('cam')};
     li.forEach(function(q,j){q.classList.toggle('ya',j===i);var c=((j-i+n*1.5)%n)-n/2;q.classList.toggle('de',!viaje&&c===1);q.classList.toggle('iz',!viaje&&c===-1)});fl.forEach(function(b){b.disabled=+b.dataset.d<0?i===0:i===n-1});li.forEach(function(q){if(q.style.getPropertyValue('--e'))q.style.setProperty('--e','')});
     clearTimeout(cam);if(pri)pon();else{F.classList.add('cam');cam=setTimeout(pon,140)}}
   function coloca(t){var f=o.f,L=[],G,cx,cy,i,d,x,y,s,a,z;
@@ -34,8 +34,8 @@ var escenas=quieto?[]:[].map.call(D.querySelectorAll('.ob'),function(S){
         var X=cx+x*co-y*si,Y=cy+x*si+y*co+M.sin(t*.7+i*1.9)*h*.005;a=.42+.58*M.pow(q,.8);pon(i,X,Y,s*G/.7,a);L.push([X,Y,s*G/2,a,i,z,s])}
       /* quién tapa a quién: solo se escribe cuando cambia el orden, porque obliga al navegador a volver a montar las capas */
       L.sort(function(p,q){return p[5]-q[5]||p[4]-q[4]});var or=L.map(function(p){return p[4]}).join();if(or!==orden){orden=or;L.forEach(function(p,j){li[p[4]].style.zIndex=j+1})}
-      /* refractan la película las esferas de delante; en las del fondo, tan pequeñas, no se aprecia y cada una cuesta */
-      if(W.LXU)W.LXU.lentes=L.filter(function(p){return p[6]>(mv?.23:.19)}).map(function(p){return[p[0],p[1],p[2],p[3]*suave((p[6]-(mv?.23:.19))/.07),1]}).sort(function(p,q){return q[2]-p[2]})}}
+      /* refractan el fondo las esferas de delante; en las del fondo, tan pequeñas, no se aprecia y cada una cuesta */
+      if(W.LXU)W.LXU.lentes=L.filter(function(p){return p[6]>(mv?.23:.19)}).map(function(p){return[p[0],p[1]+o.dy,p[2],p[3]*suave((p[6]-(mv?.23:.19))/.07),1]}).sort(function(p,q){return q[2]-p[2]})}}
   /* en cada cuadro solo cambian el sitio, el tamaño y la transparencia, que el navegador resuelve sin volver a pintar la esfera */
   function pon(i,x,y,s,a){var e=li[i],st=e.style,b=o.lado,v=a<.01;e.LXe=s/b;if(v!==e.LXo){e.LXo=v;st.visibility=v?'hidden':'visible'}if(v)return;st.transform='translate3d('+(x-b/2).toFixed(1)+'px,'+(y-b/2).toFixed(1)+'px,0) scale('+(s/b).toFixed(4)+')';st.opacity=a.toFixed(3)}
   /* --e: la escala de las dos esferas de al lado, las que llevan rótulo; así la letra mide siempre lo mismo. En el viaje, la primera va delante */

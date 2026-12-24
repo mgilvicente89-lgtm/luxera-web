@@ -1,7 +1,7 @@
 # Textos legales. Borrador: lo que va entre [CORCHETES] lo completa María y lo revisa un profesional jurídico.
 # Cada bloque: ('h',título) · ('p',html) · ('ul',[html]) · ('t',[cabeceras],[filas]) · ('ck',) estado y botón de cookies
 # Fecha de cada página: se cambia solo la de la que cambie
-FECHA={'/aviso-legal/':'23 de diciembre de 2026','/privacidad/':'23 de diciembre de 2026','/cookies/':'22 de diciembre de 2026'}
+FECHA={'/aviso-legal/':'23 de diciembre de 2026','/privacidad/':'23 de diciembre de 2026','/cookies/':'24 de diciembre de 2026'}
 P=lambda t:f'<mark class="lg-fal">[{t}]</mark>'
 MAIL='<a href="mailto:info@luxera-digital.es">info@luxera-digital.es</a>'
 AEPD='<a href="https://www.aepd.es" rel="noopener" target="_blank">www.aepd.es</a>'
@@ -82,7 +82,6 @@ COOKIES=[
 ('t',['Nombre','Para qué','Cuánto dura'],[
  ['luxera-consent','Recuerda si has aceptado o rechazado','24 meses. Después te volvemos a preguntar'],
  ['luxera-guia','Recuerda los puntos que marcas en la lista de la guía. Solo si marcas alguno','Hasta que la vacíes o borres los datos del navegador'],
- ['lxu','Recuerda que ya has visto la entrada de la portada','Hasta que cierres la pestaña'],
 ]),
 ('h','Analítica y publicidad, solo si aceptas'),
 ('p','Hasta que aceptas, no se carga nada de esto.'),
