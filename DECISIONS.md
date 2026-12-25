@@ -7,8 +7,6 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ## 2026-12-25 · Fondo: nitidez en equipos modestos
 
-Todavía sin publicar.
-
 80. **Juntar cuadros en vez de dibujar más grande** (`junta` en `js/mundo.js`). Un equipo modesto dibuja la escena a la mitad de ancho y de
     alto. Cada cuadro se dibuja movido una fracción de punto y se suma a los anteriores en una imagen del tamaño del lienzo, que además
     sigue el vaivén de la cámara. Cuesta poco y recupera buena parte del detalle; subir la resolución costaría cuatro veces más.

@@ -7,8 +7,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-25 · Fondo más nítido en ordenadores modestos
 
-- **Estado:** sin publicar. Está en la rama de trabajo (`3a6fb5e`) y en la página privada de María. La web sigue en `7a0d710`.
-- **Aprobado por:** pendiente. Publicarlo necesita un sí de María.
+- **Estado:** publicado el 25-12-2026. Versión `16da3e0` en `main`; la anterior queda en `7a0d710`.
+- **Aprobado por:** María, 25-12-2026: «Publicar fondo nítido», a la pregunta «¿Publico en tu web el fondo más nítido?».
 - **Pedido por:** María: «Mejorar la calidad del scroll de atrás […] y sobre todo la calidad. Es que no se ve nítido, se ve borroso».
 - **Qué pasaba:** la prueba que hizo María en su ordenador enseña que el fondo va fluido, pero también que se dibuja en el nivel más bajo:
   a la mitad de ancho y de alto y sin suavizar los bordes, y luego se amplía. La cara quedaba blanda, y los hilos, los cristales y la X, con escalones.
@@ -16,14 +16,16 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   tamaño entero. Con la página quieta se ve enseguida; al bajar despacio, solo en ordenadores a los que les sobra tiempo.
   Medido contra la mejor calidad, con la página quieta: el detalle fino pasa del 23 % al 72 % en la portada, y del 30 % al 42 % en los cristales.
 - **Hilos de luz:** salen continuos; antes se veían a puntos. Las motas de luz ya no dejan puntos sueltos.
-- **Cristales:** el borde luminoso del pie se ve siempre. El agua lo tapaba a ratos, también en la versión publicada.
+- **Cristales:** el borde luminoso del pie se ve siempre. El agua lo tapaba a ratos, también en la versión anterior.
 - **La mujer de la portada:** al mover el ratón por la mitad de arriba asomaba el corte recto de la cabeza, hasta 30 puntos por debajo de la barra, y en
-  pantallas anchas, a la izquierda, el del pelo. Pasa también en la versión publicada. Ahora la cabeza llega siempre a la barra y el pelo se deshace antes de su borde.
+  pantallas anchas, a la izquierda, el del pelo. Pasaba también en la versión anterior. Ahora la cabeza llega siempre a la barra y el pelo se deshace antes de su borde.
 - **Lo que no cambia:** las escenas, el recorrido, los tonos, los textos y las 24 fotos (se ven igual: comprobadas 14 con la versión nueva).
-- **Coste, medido aquí sin tarjeta gráfica en tres escenas:** al bajar, entre un 19 % menos y un 9 % más que la publicada. Quieta, hasta un 49 % más por
+- **Coste, medido aquí sin tarjeta gráfica en tres escenas:** al bajar, entre un 19 % menos y un 9 % más que la anterior. Quieta, hasta un 49 % más por
   cuadro, pero entonces solo dibuja unos 30 por segundo.
 - **Comprobado en local:** ventanas de 1000, 1280 y 1536 de ancho y móvil; ratón en marcha, cambio de tamaño y pérdida de la tarjeta
   gráfica; los motores de Safari y Firefox; contraste de la portada sin renglones por debajo de lo exigido. Sin errores.
+- **Comprobado en la web publicada:** los 542 archivos que cambian son idénticos a los aprobados, y en las páginas solo cambia el número de versión.
+  Nueve páginas abiertas en ordenador y móvil, en 3D y con fotos, sin fallos ni archivos que falten. Con el ratón arriba, la cabeza llega a la barra.
 - **Sin comprobar:** la fluidez de esta versión en una tarjeta gráfica de verdad. María puede medirla en su página privada.
 - **Archivos:** `js/mundo.js`, `js/universo.js` y las 540 páginas (versión 6 de los archivos). Decisiones 80 a 83.
 
