@@ -1,7 +1,7 @@
 # PENDIENTES · luxera-digital.es
 
 Estado: **Hecho** · **Bloqueado** (falta un dato o una decisión de María) · **[POR CONFIRMAR]**.
-Última revisión: 2026-12-24. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
+Última revisión: 2026-12-25. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
 
 María tiene estas preguntas, con opciones para responder, en su página privada (pestaña «Decisiones»).
 
@@ -66,7 +66,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 30 | Fluidez de la película en móviles y ordenadores reales: aquí solo se puede medir sin tarjeta gráfica. | El 24-12-2026, con el arreglo ya publicado (`d54f3b8`), María la sigue viendo mal y pide una nueva. Pasa al 42 |
+| 30 | Fluidez de la película en móviles y ordenadores reales: aquí solo se puede medir sin tarjeta gráfica. | Cerrado el 24-12-2026: la película ya no existe, la sustituye el fondo en 3D (ver 42) |
 | 31 | Duración de las cookies de Clarity: tomada de listas de terceros. | Pendiente de contrastar |
 | 32 | Search Console: mapa del sitio reenviado el 23-12-2026 con el sí de María. Queda vigilar posiciones e indexación las primeras semanas. | Pendiente: revisar a mediados de enero |
 | 33 | Abrir una vez la prueba del asistente en luxera-digital.es: desde el entorno de trabajo no se puede cargar ElevenLabs. | Pendiente |
@@ -77,7 +77,8 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 39 | Película de fondo nueva: ver el cambio y decidir si se publica. | Hecho el 23-12-2026: publicada con el sí de María (`f4b6e05`) |
 | 40 | Borrar los fotogramas antiguos (`m`, `n`, `h` y `mov.avif` de `assets/v3/cine`). | Hecho el 23-12-2026 |
 | 41 | Borrar los fotogramas de la película: `assets/v3/cine/` (66 MB) y `assets/cine/` (27 MB). Con el fondo nuevo no los usa ninguna página. | Bloqueado: falta el sí de María. No antes del 25-12-2026, por las páginas guardadas en los navegadores. Antes, cambiar `_generador/compartir.js`, que todavía saca de ahí las imágenes para compartir |
-| 42 | Fondo nuevo en 3D: cómo va en ordenadores y móviles reales. En la página privada de María hay un botón que mide la fluidez en su aparato. | Publicado el 24-12-2026 con su sí (`7a0d710`). Falta que María diga cómo lo ve en su ordenador y en su móvil |
+| 42 | Fondo nuevo en 3D: cómo va en ordenadores y móviles reales. En la página privada de María hay un botón que mide la fluidez en su aparato. | Hecho el 24-12-2026. María: «El fondo va bien». Medido en un ordenador con Windows y gráfica integrada: 60 imágenes por segundo y ningún parón |
+| 43 | Fondo más nítido en ordenadores modestos, y portada sin el corte de la cabeza al mover el ratón. | Bloqueado: falta el sí de María para publicarlo. Está en la rama de trabajo (`3a6fb5e`) y en su página privada, donde puede verlo y medirlo |
 
 ## Hecho en esta revisión (2026-12-22)
 

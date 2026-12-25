@@ -5,13 +5,27 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-25 · Fondo: nitidez en equipos modestos
+
+Todavía sin publicar.
+
+80. **Juntar cuadros en vez de dibujar más grande** (`junta` en `js/mundo.js`). Un equipo modesto dibuja la escena a la mitad de ancho y de
+    alto. Cada cuadro se dibuja movido una fracción de punto y se suma a los anteriores en una imagen del tamaño del lienzo, que además
+    sigue el vaivén de la cámara. Cuesta poco y recupera buena parte del detalle; subir la resolución costaría cuatro veces más.
+81. **Cada cosa dice cuánto se mueve sola.** Va en el canal alfa de la escena: 0 quieta, 0,6 hilos de luz, 0,7 agua, 1 seda, chispas y motas. Lo
+    que se mueve no se junta, o dejaría un rastro. La seda se probó a juntar y dejaba fantasmas: se descartó. Quien añada algo que se mueva tiene que marcarlo.
+82. **El agua se dibuja como un plano de pantalla con profundidad exacta,** no como un suelo de 1.600 unidades. Con el suelo faltaba
+    precisión y a ratos tapaba el pie de los cristales.
+83. **La foto de la mujer no puede enseñar sus bordes.** Va pegada al borde de arriba del lienzo: mientras se la ve, el ratón baja la cámara
+    pero no la sube (`mira`). A la izquierda, el pelo se deshace solo cuando su borde entra en pantalla (`z` en su sombreador).
+
 ## 2026-12-24 · Fondo nuevo: un mundo en 3D dibujado en directo
 
 Sustituye a las decisiones de la película (48 a 66). Los fotogramas de `assets/v3/cine/` ya no los usa ninguna página.
 
 67. **Sin fotogramas.** Cada fotograma obliga a bajar, abrir y pasar una imagen a la tarjeta gráfica mientras se baja, y entre
     uno y otro siempre hay un salto que disimular. Ahora el fondo es una escena en 3D (WebGL2, sin librerías) que se dibuja en
-    cada cuadro en el punto exacto del recorrido. No hay nada que cambiar, y la nitidez es la de la pantalla.
+    cada cuadro en el punto exacto del recorrido. No hay nada que cambiar. La nitidez depende del equipo (ver 72 y 80).
 68. **Un solo recorrido.** `k` va de 0 a 141: la mujer, la esfera con el cerebro, el mar, los cristales, el globo, las dunas, La Concha y la
     X. Un hilo de luz lo une todo. Cada página recorre un tramo (`data-r="desde,hasta"`); `data-m` es el del móvil cuando el texto
     taparía lo que en el ordenador se ve al lado (Contacto). Ninguna página con esfera grande empieza por la mujer.

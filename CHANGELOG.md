@@ -5,6 +5,28 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-25 · Fondo más nítido en ordenadores modestos
+
+- **Estado:** sin publicar. Está en la rama de trabajo (`3a6fb5e`) y en la página privada de María. La web sigue en `7a0d710`.
+- **Aprobado por:** pendiente. Publicarlo necesita un sí de María.
+- **Pedido por:** María: «Mejorar la calidad del scroll de atrás […] y sobre todo la calidad. Es que no se ve nítido, se ve borroso».
+- **Qué pasaba:** la prueba que hizo María en su ordenador enseña que el fondo va fluido, pero también que se dibuja en el nivel más bajo:
+  a la mitad de ancho y de alto y sin suavizar los bordes, y luego se amplía. La cara quedaba blanda, y los hilos, los cristales y la X, con escalones.
+- **Más detalle con el mismo trabajo:** cada cuadro se dibuja movido menos de un punto y se junta con los anteriores en una imagen del
+  tamaño entero. Con la página quieta se ve enseguida; al bajar despacio, solo en ordenadores a los que les sobra tiempo.
+  Medido contra la mejor calidad, con la página quieta: el detalle fino pasa del 23 % al 72 % en la portada, y del 30 % al 42 % en los cristales.
+- **Hilos de luz:** salen continuos; antes se veían a puntos. Las motas de luz ya no dejan puntos sueltos.
+- **Cristales:** el borde luminoso del pie se ve siempre. El agua lo tapaba a ratos, también en la versión publicada.
+- **La mujer de la portada:** al mover el ratón por la mitad de arriba asomaba el corte recto de la cabeza, hasta 30 puntos por debajo de la barra, y en
+  pantallas anchas, a la izquierda, el del pelo. Pasa también en la versión publicada. Ahora la cabeza llega siempre a la barra y el pelo se deshace antes de su borde.
+- **Lo que no cambia:** las escenas, el recorrido, los tonos, los textos y las 24 fotos (se ven igual: comprobadas 14 con la versión nueva).
+- **Coste, medido aquí sin tarjeta gráfica en tres escenas:** al bajar, entre un 19 % menos y un 9 % más que la publicada. Quieta, hasta un 49 % más por
+  cuadro, pero entonces solo dibuja unos 30 por segundo.
+- **Comprobado en local:** ventanas de 1000, 1280 y 1536 de ancho y móvil; ratón en marcha, cambio de tamaño y pérdida de la tarjeta
+  gráfica; los motores de Safari y Firefox; contraste de la portada sin renglones por debajo de lo exigido. Sin errores.
+- **Sin comprobar:** la fluidez de esta versión en una tarjeta gráfica de verdad. María puede medirla en su página privada.
+- **Archivos:** `js/mundo.js`, `js/universo.js` y las 540 páginas (versión 6 de los archivos). Decisiones 80 a 83.
+
 ## 2026-12-24 · Fondo nuevo en 3D: un solo viaje, sin fotogramas ni cortes
 
 - **Estado:** publicado el 24-12-2026. Versión `7a0d710` en `main`; la anterior queda en `d54f3b8`.
@@ -13,7 +35,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   máxima calidad?» y «que sea más coherente los fotogramas y los cortes entre scroll y scroll».
 - **Por qué otro y no otro arreglo:** la película era una colección de fotografías que se cambian mientras se baja. Por bien
   que se cambien, entre una y otra hay un salto, y cada una hay que bajarla y prepararla en marcha.
-- **Qué es ahora:** un mundo en 3D que el navegador dibuja en directo, a la resolución de la pantalla. Un hilo de luz sale de la mujer del
+- **Qué es ahora:** un mundo en 3D que el navegador dibuja en directo, a la resolución que aguante cada equipo. Un hilo de luz sale de la mujer del
   principio y lleva por el cerebro en su esfera, el mar, los paneles de cristal, el globo con Marbella, las dunas y La Concha hasta
   dibujar la X de LuXera. No hay fotogramas ni cortes.
 - **Los tonos, las letras y la estructura no cambian.** El fondo se aclara justo detrás de cada renglón para que se lea.
@@ -33,8 +55,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   3440 de ancho; las portadas en alemán, francés y ruso; «reducir movimiento», ahorro de datos, sin JavaScript y el giro del móvil.
 - **Comprobado en la web publicada:** los 649 archivos que cambian son idénticos a los aprobados; con la rueda, 60 imágenes por segundo y
   ningún cuadro por encima de 17 ms; nueve páginas abiertas en ordenador y móvil, sin fallos ni archivos que falten.
-- **Sin comprobar:** la fluidez en 3D con una tarjeta gráfica de verdad. Aquí la imita el procesador. Falta que María la vea en su
-  ordenador y en su móvil; en su página privada hay un botón que la mide en su aparato.
+- **Comprobado por María, 24-12-2026:** «El fondo va bien». Su prueba, en un ordenador con Windows y gráfica integrada: 60 imágenes por
+  segundo, ningún parón y el peor cuadro en 17 ms. Del móvil no hay medida, solo su respuesta.
 - **Archivos:** `js/mundo.js` (nuevo), `js/universo.js`, `js/orbita.js`, `css/lx.css`, `assets/v3/uni/` (nuevo), `_generador/` y las 540 páginas.
   Decisiones 67 a 79. Los fotogramas de `assets/v3/cine/` se quedan hasta que María diga: ya no los usa ninguna página.
 
