@@ -5,6 +5,19 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-25 · La ventana del asistente de prueba, con los colores de la marca
+
+- **Estado:** sin publicar. Está en la rama de trabajo. La web sigue en `16da3e0`.
+- **Aprobado por:** pendiente. Publicarlo necesita un sí de María.
+- **Qué pasaba:** el chat de LuXy salía en blanco y negro. Los colores puestos en el agente son marfil y espresso, pero la versión actual
+  del programa de ElevenLabs (0.35.0) ya no lee esos campos.
+- **Qué cambia:** una regla en `css/lx.css` le da fondo marfil, texto y botones espresso. El agente de ElevenLabs no se toca.
+- **Comprobado en local**, con el programa oficial del chat y una conversación simulada: la ventana se abre, deja escribir y sale con los colores en los
+  cinco idiomas, sin errores (el español, en ordenador y en móvil; el alemán, en móvil; los demás, en ordenador). Contraste más bajo: 5,08 (se exige 4,5). Si el servicio falla, la página lo dice y ofrece otra salida.
+- **Sin comprobar:** que LuXy conteste en la web publicada. Desde aquí no se llega al servidor de ElevenLabs, y no consta ninguna conversación
+  desde que se publicó la web nueva.
+- **Archivos:** `css/lx.css` y las 540 páginas (versión 7 de los archivos).
+
 ## 2026-12-25 · Fondo más nítido en ordenadores modestos
 
 - **Estado:** publicado el 25-12-2026. Versión `16da3e0` en `main`; la anterior queda en `7a0d710`.
@@ -26,7 +39,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   gráfica; los motores de Safari y Firefox; contraste de la portada sin renglones por debajo de lo exigido. Sin errores.
 - **Comprobado en la web publicada:** los 542 archivos que cambian son idénticos a los aprobados, y en las páginas solo cambia el número de versión.
   Ocho páginas abiertas, unas en ordenador y otras en móvil (la portada, en los dos), en 3D y con fotos, sin fallos ni archivos que falten. Con el ratón arriba, la cabeza llega a la barra.
-- **Sin comprobar:** la fluidez de esta versión en una tarjeta gráfica de verdad. María puede medirla en su página privada.
+- **Comprobado por María,** 25-12-2026: «Fondo fluido». La prueba que hizo en su ordenador, con gráfica integrada, da 60 imágenes por segundo, ningún
+  parón y el peor cuadro en 17 ms: lo mismo que la versión anterior, ahora con más detalle, también al bajar despacio. Del móvil no hay medida.
 - **Archivos:** `js/mundo.js`, `js/universo.js` y las 540 páginas (versión 6 de los archivos). Decisiones 80 a 83.
 
 ## 2026-12-24 · Fondo nuevo en 3D: un solo viaje, sin fotogramas ni cortes

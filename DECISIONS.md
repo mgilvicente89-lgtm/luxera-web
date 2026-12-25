@@ -5,6 +5,12 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-25 · Colores del asistente de prueba
+
+84. **Los colores del chat se ponen en `css/lx.css`**, sobre la etiqueta `elevenlabs-convai`, y no en el agente. Así van con la web, se prueban antes de
+    publicar y se deshacen con ella. Son las variables `--el-…` del programa de ElevenLabs: si cambian de nombre, el chat vuelve a blanco y negro, pero
+    sigue funcionando.
+
 ## 2026-12-25 · Fondo: nitidez en equipos modestos
 
 80. **Juntar cuadros en vez de dibujar más grande** (`junta` en `js/mundo.js`). Un equipo modesto dibuja la escena a la mitad de ancho y de

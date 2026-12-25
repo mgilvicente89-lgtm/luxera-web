@@ -1088,6 +1088,8 @@ html:has(dialog[open]){overflow:hidden}
 .dm-c{min-height:1.6em;margin-top:.8rem;font-weight:600;color:var(--fo)}
 .dil{align-self:start}.dil .lis{margin-bottom:1rem}
 .con-luxy .ori-b{display:none!important}
+/* el chat lo pinta ElevenLabs y su programa ya no lee los colores puestos en el agente: sin esto sale en blanco y negro */
+elevenlabs-convai{--el-base:#fbf6ef;--el-base-hover:#f3e9e1;--el-base-active:#ebded4;--el-base-border:#d8c7bb;--el-base-subtle:#6f574a;--el-base-primary:#2a1d15;--el-base-error:#9c2f1c;--el-accent:#2a1d15;--el-accent-hover:#45342a;--el-accent-active:#5a4436;--el-accent-border:#5a4436;--el-accent-subtle:#d8c7bb;--el-accent-primary:#f6f0e6}
 @media (max-width:899px){.con-luxy .mov{transform:translateY(140%);pointer-events:none}}
 /* ---------- guía ---------- */
 .gg{display:grid;gap:2rem}
