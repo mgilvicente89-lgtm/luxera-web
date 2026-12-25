@@ -119,8 +119,9 @@ function calibra(){var ks=[21,38,46,70,82,96,110,132,3].filter(function(k){retur
   function mide(n){niv=n;talla();var peor=0,j=0,t=performance.now();return(function otra(){if(performance.now()-t<150){mu.mide(function(){mu.escena(ks[0],1);mu.monta(est)});return respira().then(otra)}if(j>=ks.length)return peor;var k=ks[j++],a=mu.mide(function(){mu.escena(k,1+j);mu.monta(est)}),b=mu.mide(function(){mu.escena(k,1.02+j);mu.monta(est)});peor=Math.max(peor,Math.min(a,b));return respira().then(otra)})()}
   niv=0;return Promise.resolve().then(calienta).then(calma).then(function(){if(W.LXdebug){niv=W.LXnivel||0;talla();return true}
     return mide(1).then(function(ms){var tope=9,n=0;ms/=NIV[1][4];U.coste=ms;while(n<NIV.length-1&&ms*NIV[n][4]>tope)n++;if(ms*NIV[n][4]>26)return false;if(n<2){niv=n;talla();return true}
-      function vale(m2){U.coste2=m2;while(m2>tope*1.25&&niv<NIV.length-1){m2*=NIV[niv+1][4]/NIV[niv][4];niv++}talla();return m2<26}
-      /* antes de quedarse con las fotos, lo prueba otra vez: el equipo podía estar ocupado con otra cosa */
+      function vale(m2){U.coste2=m2;while(m2>tope*1.25&&niv<NIV.length-1){m2*=NIV[niv+1][4]/NIV[niv][4];niv++}talla();return m2<30}
+      /* antes de quedarse con las fotos, lo prueba otra vez: el equipo podía estar ocupado con otra cosa. El tope es holgado porque medir
+         cuesta más que dibujar: con una gráfica integrada, 22 ms aquí fueron 60 cuadros por segundo de verdad; y si no, ya lo corrige ritmo */
       return mide(n).then(function(m2){return vale(m2)||calma().then(function(){return mide(niv)}).then(vale)})})})}
 function talla(){var N=NIV[niv],d=W.devicePixelRatio||1;R=Math.min(d,movil?2.6:2,Math.sqrt((movil?2.7e6:5.2e6)/(CW*CH)));var a=Math.round(CW*R),b=Math.round(CH*R),e=Math.min(1,Math.sqrt((movil?1.7e6:3.2e6)/(a*b)));mu.espejo=N[3];mu.fino=N[2];mu.talla(a,b,Math.min(1,e)*N[0],N[1],R);est.css=[CW,CH]}
 function empieza(){mapa();ant=t1=performance.now();U.modo='completa';mueve()}
