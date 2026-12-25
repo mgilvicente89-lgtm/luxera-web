@@ -61,6 +61,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 |---|---|---|
 | 28 | Plazo de conservación de las conversaciones. | [POR CONFIRMAR] |
 | 29 | Saludo solo en español. | [POR CONFIRMAR] |
+| 47 | Ajustes del asistente, en ElevenLabs: conversación más larga (hoy, cuatro minutos) y despedida con WhatsApp, no hablar de posiciones, quitar el horario hasta confirmarlo (ver 14) y quitar los archivos adjuntos. | Bloqueado: falta el sí de María |
 
 ## Técnico, sin urgencia
 
@@ -69,7 +70,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 30 | Fluidez de la película en móviles y ordenadores reales: aquí solo se puede medir sin tarjeta gráfica. | Cerrado el 24-12-2026: la película ya no existe, la sustituye el fondo en 3D (ver 42) |
 | 31 | Duración de las cookies de Clarity: tomada de listas de terceros. | Pendiente de contrastar |
 | 32 | Search Console: mapa del sitio reenviado el 23-12-2026 con el sí de María. Queda vigilar posiciones e indexación las primeras semanas. | Pendiente: revisar a mediados de enero |
-| 33 | Abrir una vez la prueba del asistente en luxera-digital.es y ver si LuXy contesta: desde el entorno de trabajo no se llega a ElevenLabs. Lo demás está comprobado el 25-12-2026: la ventana se abre y deja escribir. | Pendiente |
+| 33 | Abrir una vez la prueba del asistente en luxera-digital.es y ver si LuXy contesta: desde el entorno de trabajo no se llega a ElevenLabs. | Hecho el 25-12-2026: la abrió María y contesta |
 | 35 | Correo del dominio: completar los registros SPF, DKIM y DMARC en el proveedor del dominio. No depende de la web. | Pendiente |
 | 36 | Imágenes para compartir en el tono intermedio. | Hecho el 23-12-2026 |
 | 37 | Hueco grande del blog y sitio del botón de empezar. | Hecho el 23-12-2026 |
@@ -79,7 +80,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 41 | Borrar los fotogramas de la película: `assets/v3/cine/` (66 MB) y `assets/cine/` (27 MB). Con el fondo nuevo no los usa ninguna página. | Bloqueado: falta el sí de María. No antes del 25-12-2026, por las páginas guardadas en los navegadores. Antes, cambiar `_generador/compartir.js`, que todavía saca de ahí las imágenes para compartir |
 | 42 | Fondo nuevo en 3D: cómo va en ordenadores y móviles reales. En la página privada de María hay un botón que mide la fluidez en su aparato. | Hecho el 24-12-2026. María: «El fondo va bien». Medido en un ordenador con Windows y gráfica integrada: 60 imágenes por segundo y ningún parón |
 | 43 | Fondo más nítido en ordenadores modestos, y portada sin el corte de la cabeza al mover el ratón. | Hecho el 25-12-2026: publicado con su sí (`16da3e0`). María: «Fondo fluido». Medido en su ordenador: 60 imágenes por segundo y ningún parón |
-| 44 | Ventana del asistente de prueba con los colores de la marca: salía en blanco y negro. | Hecho el 25-12-2026: publicado con su sí (`55882c7`). Falta que María compruebe que LuXy contesta en la web: desde aquí no se llega a ElevenLabs |
+| 44 | Ventana del asistente de prueba con los colores de la marca: salía en blanco y negro. | Hecho el 25-12-2026: publicado con su sí (`55882c7`) |
 | 45 | Trabajos de la portada: cuatro móviles con vídeo justo después de la primera pantalla, sin Retiro 404 y con la web nueva de Pulso Arguto, que también entra en Proyectos. | Hecho el 25-12-2026: publicado con su sí (`55882c7`) |
 | 46 | Paso suave de una página a otra: antes, el cambio era de golpe. | Hecho el 25-12-2026: publicado con su sí (`4336930`) |
 

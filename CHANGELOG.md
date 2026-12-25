@@ -53,8 +53,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Qué cambia:** una regla en `css/lx.css` le da fondo marfil, texto y botones espresso. El agente de ElevenLabs no se toca.
 - **Comprobado en local**, con el programa oficial del chat y una conversación simulada: la ventana se abre, deja escribir y sale con los colores en los
   cinco idiomas, sin errores (el español, en ordenador y en móvil; el alemán, en móvil; los demás, en ordenador). Contraste más bajo: 5,08 (se exige 4,5). Si el servicio falla, la página lo dice y ofrece otra salida.
-- **Sin comprobar:** que LuXy conteste en la web publicada. Desde aquí no se llega al servidor de ElevenLabs, y no consta ninguna conversación
-  desde que se publicó la web nueva.
+- **Comprobado en directo:** María abrió la prueba en la web publicada el 25-12-2026 y LuXy contestó.
 - **Archivos:** `css/lx.css` y las 540 páginas (versión 7 de los archivos).
 
 ## 2026-12-25 · Fondo más nítido en ordenadores modestos
