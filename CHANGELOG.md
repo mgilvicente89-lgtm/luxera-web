@@ -7,14 +7,16 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-25 · El paso de una página a otra, suave y sin destello
 
-- **Estado:** sin publicar. Está en la rama de trabajo. La web sigue en `55882c7`.
-- **Aprobado por:** pendiente. Publicarlo necesita un sí de María.
+- **Estado:** publicado el 25-12-2026. Versión `4336930` en `main`; la anterior queda en `55882c7`.
+- **Aprobado por:** María, 25-12-2026: «Publicar paso suave», a la pregunta «¿Publico en tu web el paso suave de una página a otra?».
 - **Qué pasaba:** desde el rediseño, al cambiar de página la nueva tenía que aparecer fundida con la anterior. En la web publicada no salió en ninguno de los 20 cambios
   probados: el cambio era de golpe y el navegador apuntaba un aviso interno. En local salía a veces, y algunas con un destello claro de un instante.
 - **Qué cambia:** la regla que activa el fundido pasa de la hoja de estilos a la cabecera de cada página, y la página nueva aparece encima de la anterior, sin sumar la
   luz de las dos.
 - **Comprobado en local:** sale en 30 cambios de 30 (ordenador, móvil y fondo en 3D), sin avisos, y sin destello en seis cambios mirados cuadro a cuadro. Con
   «reducir movimiento» no se activa. Los enlaces a un proyecto y el botón de volver caen donde deben. 0 enlaces rotos en 540 páginas.
+- **Comprobado en directo:** 541 archivos iguales a los aprobados. El fundido sale en 30 cambios de página de 30 (ordenador, móvil y fondo en 3D), sin avisos en la
+  consola y sin destello.
 - **Archivos:** `_generador/base.py`, `css/lx.css` y las 540 páginas (versión 8 de los archivos). Decisión 89.
 
 ## 2026-12-25 · Los trabajos de la portada: móviles con vídeo, justo después de la primera pantalla

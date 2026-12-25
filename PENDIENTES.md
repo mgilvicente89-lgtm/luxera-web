@@ -81,7 +81,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 43 | Fondo más nítido en ordenadores modestos, y portada sin el corte de la cabeza al mover el ratón. | Hecho el 25-12-2026: publicado con su sí (`16da3e0`). María: «Fondo fluido». Medido en su ordenador: 60 imágenes por segundo y ningún parón |
 | 44 | Ventana del asistente de prueba con los colores de la marca: salía en blanco y negro. | Hecho el 25-12-2026: publicado con su sí (`55882c7`). Falta que María compruebe que LuXy contesta en la web: desde aquí no se llega a ElevenLabs |
 | 45 | Trabajos de la portada: cuatro móviles con vídeo justo después de la primera pantalla, sin Retiro 404 y con la web nueva de Pulso Arguto, que también entra en Proyectos. | Hecho el 25-12-2026: publicado con su sí (`55882c7`) |
-| 46 | Paso suave de una página a otra: ahora el cambio es de golpe. | Bloqueado: falta el sí de María para publicarlo. Está en la rama de trabajo |
+| 46 | Paso suave de una página a otra: antes, el cambio era de golpe. | Hecho el 25-12-2026: publicado con su sí (`4336930`) |
 
 ## Hecho en esta revisión (2026-12-22)
 
