@@ -15,6 +15,9 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     las otras dos.
 88. **Las grabaciones de una web o de una app se miran cuadro a cuadro antes de publicarlas.** No pueden enseñar cifras, nombres ni avisos internos. De la web de un cliente
     solo se describe lo que se ve funcionando en directo, sin datos que cambien, como el número de productos.
+89. **El fundido entre páginas se activa en la cabecera de cada página y usa una animación propia.** Si la regla `@view-transition` llega con la hoja de estilos, el
+    navegador puede decidir antes de leerla y no hacer el fundido. Y la animación que trae el navegador suma la luz de las dos páginas; como va dentro de su propia
+    animación, `mix-blend-mode` no la quita. Por eso la página anterior se queda quieta y la nueva aparece encima (`pag-entra`).
 
 ## 2026-12-25 · Colores del asistente de prueba
 

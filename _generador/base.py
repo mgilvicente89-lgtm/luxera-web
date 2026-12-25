@@ -4,7 +4,7 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='7'; HOY=datetime.date(2026,12,24)
+DOM='https://luxera-digital.es'; V='8'; HOY=datetime.date(2026,12,24)
 VOG='3'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
@@ -188,7 +188,7 @@ def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css=''
       f'<link rel="canonical" href="{DOM+url}">{hl}<meta property="og:type" content="{og_tipo}"><meta property="og:site_name" content="LuXera Digital"><meta property="og:locale" content="{loc}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{DOM+url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(sinm(titulo))}"><meta name="twitter:card" content="summary_large_image">'
       f'<meta name="theme-color" content="#2a1d15"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/assets/icons-site/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icons-site/apple-touch-icon.png?v=2">'
       f'<link rel="preload" href="/assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>{pre}'
-      f'<link rel="stylesheet" href="/css/lx.css?v={V}">{css}<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(",",":")) if ld else "{}"}</script>'
+      f'<style>@media (prefers-reduced-motion:no-preference){{@view-transition{{navigation:auto}}}}</style><link rel="stylesheet" href="/css/lx.css?v={V}">{css}<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(",",":")) if ld else "{}"}</script>'
       f'<script defer src="/config.js"></script><script defer src="/js/lx.js?v={V}"></script>{js}<script defer src="/js/universo.js?v={V}"></script></head>\n<body{f" class={cls}" if cls else ""}{f' data-vid="{e(u("vid",lc))}"' if "data-v=" in cuerpo else ""}>{cinta(cine)}{cab_ or cabecera(es,lc)}\n<main id="main">{cuerpo}</main>\n{pie_ or pie(lc,es)}</body></html>\n')
 # ---------- titulares que nunca se cortan: ancho de la palabra más larga, en veces el cuerpo de letra ----------
 ANCHO=json.load(open(AQUI+'/contenido/anchos.json',encoding='utf-8'))['800']
