@@ -35,7 +35,7 @@ L={
 def t_(k,l): return L[k][ix(l)]
 LN={'es':dict(es='español',en='inglés',de='alemán',nl='neerlandés',fr='francés'),'en':dict(es='Spanish',en='English',de='German',nl='Dutch',fr='French'),'de':dict(es='Spanisch',en='Englisch',de='Deutsch',nl='Niederländisch',fr='Französisch'),'nl':dict(es='Spaans',en='Engels',de='Duits',nl='Nederlands',fr='Frans'),'fr':dict(es='espagnol',en='anglais',de='allemand',nl='néerlandais',fr='français')}
 TOP={'villas':('web','asistentes','integraciones'),'inmo':('web','asistentes','publicidad'),'clinicas':('asistentes','web','seo'),'rest':('asistentes','redes','web'),'reformas':('web','redes','asistentes'),'solar':('web','asistentes','publicidad'),'consul':('web','redes','video')}
-PRU={'solar':[('sys','pjv-sys4'),('paweb','pjv-scroll')],'rest':[('r404',None)]}
+PRU={'solar':[('sys','pjv-sys4'),('panueva','pjv-pa1')],'rest':[('r404',None)]}
 # reseñas reales de Google que se enseñan en cada sector (posición en la lista de la portada)
 RES={'villas':(0,1),'inmo':(1,2),'clinicas':(2,3),'reformas':(3,4),'consul':(4,0)}
 def comi(l): return ('«','»') if l=='es' else ('“','”') if l in('en','nl') else ('„','“') if l=='de' else ('« ',' »')
@@ -64,7 +64,7 @@ def prueba(l,k):
         Q=proy(l); o=''
         for pj,v in PRU[k]:
             x=Q[pj]; pv=dict(x['v']).get(v,'')
-            o+=f'<article class="pj" data-ap>{visual(pj,v,pv,alt=x["t"])}<div><p class="pj-c">{e(x["cat"])}</p><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p>{f"<p class=nota>{e(pv)}.</p>" if pv else ""}<div class="acc">{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+pj)}</div></div></article>'
+            o+=f'<article class="pj" data-ap>{visual(pj,v,pv,alt=x["t"])}<div><p class="pj-c">{e(x["cat"])}</p><h3>{e(x["t"].replace(" · ",chr(160)+"· "))}</h3><p>{e(x["d"])}</p>{f"<p class=nota>{e(pv)}.</p>" if pv else ""}<div class="acc">{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+pj)}</div></div></article>'
         return f'<section class="s m" data-z="prueba"><div class="w">{cab(t_("pru",l))}<div class="pjs">{o}</div></div></section>'
     p=P[l]; c=''.join(f'<article class="re vd md"><p>{e(t)}</p><footer><b>{e(n)}</b>{e(s)}</footer></article>' for _,t,n,s in (p['res'][i] for i in RES[k]))
     return f'<section class="s m" data-z="resenas"><div class="w"><div class="cab" data-ap><h2>{e(p["res-h"])}</h2><p class="po-p">{ESTR}<a href="{RES_URL}" target="_blank" rel="noopener">{u("res-media",l)}</a></p></div><div class="res" data-ap>{c}</div></div></section>'

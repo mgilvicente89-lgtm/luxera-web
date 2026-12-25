@@ -5,6 +5,29 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-25 · Los trabajos de la portada: móviles con vídeo, justo después de la primera pantalla
+
+- **Estado:** sin publicar. Está en la rama de trabajo. La web sigue en `16da3e0`.
+- **Aprobado por:** pendiente. Publicarlo necesita un sí de María.
+- **Pedido por:** María, 25-12-2026: «me gustaba más cómo estaba presentado en la antigua web. Como con los vídeos que se veían al principio», «ocupa
+  muchísimo espacio en la entrada», «Yo quitaría, por ejemplo, el retiro y pondría otra cosa» y «la web de Pulso Arguto ha cambiado. Quiero mantener lo
+  otro y poner también lo nuevo» (nombre corregido del dictado).
+- **Cómo queda:** cuatro móviles rectos en fila que flotan sobre el fondo, cada uno con su vídeo en marcha y su nombre debajo, como en la web de antes.
+  En el móvil se pasan con el dedo. Tocar uno lleva a su proyecto. Un solo botón para todos los vídeos.
+- **Dónde y cuánto ocupa:** va justo después de la primera pantalla; antes había que bajar unas catorce. En un ordenador de 1280 × 860 pasa de 2,5 pantallas a una; en un
+  móvil de 390 × 844, de 3 a una.
+- **Qué trabajos salen:** la web nueva de Pulso Arguto, los vídeos de Sol y Solar, LuXera con Lía y la web anterior de Pulso Arguto. Retiro 404 ya no
+  sale en la portada; sigue en Proyectos.
+- **Proyectos:** hay uno nuevo, «Pulso Arguto · Web nueva», el primero de la lista, con dos vídeos grabados de su web en directo. El que había se queda como «Web
+  anterior, en 3D» y ya no enlaza a la dirección, que ahora lleva a la nueva. Las páginas de diseño web, tiendas online y energía solar enseñan la nueva.
+- **La app de LuXera:** vídeo montado de nuevo e imagen retocada. Solo se ve a Lía escuchando y el menú, sin cifras.
+- **De paso:** la flecha de la primera pantalla baja y sube sin el salto que daba en pantallas anchas, y el botón «¿Te oriento?» no se despliega encima de los trabajos.
+- **Comprobado en local:** portada en los cinco idiomas y en doce tamaños de pantalla, de 320 a 2560 puntos de ancho, sin nada cortado ni desplazamiento de lado.
+  Los vídeos no se piden hasta que se ven, se paran al salir de la pantalla y no arrancan si el equipo pide menos movimiento. Teclado, contraste
+  y accesibilidad, sin avisos. 0 enlaces rotos en 540 páginas. Velocidad en móvil, en las mismas condiciones: 95 y 96 la publicada, 96 y 96 esta.
+- **Archivos:** `_generador/portada.py`, `proyectos.py`, `nosotros.py`, `servicios.py`, `sectores.py`, `textos/portada_txt.py`, `textos/ui.py`, `css/lx.css`, `js/lx.js`,
+  vídeos e imágenes `pjv-…` y `pj-…` de `assets/lx/` y las páginas que los usan. Decisiones 85 a 88.
+
 ## 2026-12-25 · La ventana del asistente de prueba, con los colores de la marca
 
 - **Estado:** sin publicar. Está en la rama de trabajo. La web sigue en `16da3e0`.

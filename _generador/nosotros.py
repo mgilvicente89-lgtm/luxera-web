@@ -44,11 +44,11 @@ def sobre(l):
     pe={'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':n_('so-ca',l),'image':DOM+'/assets/v3/maria-esfera.webp','worksFor':{'@id':DOM+'/#org'},'knowsLanguage':['es']}
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,[pe,ld_faq(q)],tipo='AboutPage'),cine=(108,141))
 # ---------- proyectos ----------
-PJ=(('paweb',('web','tienda'),'https://pulsoarguto.com','pr-web'),('r404',('redes',),'',''),('paev',('web',),'',''),('sys',('redes','video'),'',''),('e404',('redes',),'',''))
+PJ=(('panueva',('web','tienda'),'https://pulsoarguto.com','pr-web'),('r404',('redes',),'',''),('paev',('web',),'',''),('sys',('redes','video'),'',''),('paweb',('web',),'',''),('e404',('redes',),'',''))
 OWN=(('lia',('apps','voz'),'',''),('alma',('apps','asistentes'),'https://almateayuda.com','pr-app'))
 def pieza(l,k,ks,h,ht):
     p=proy(l)[k]; n=len(p['v'])
-    if k=='paweb': v='<div class="tels dos cielo">'+''.join(f'<figure>{movil(a,z)}<figcaption>{e(z)}</figcaption></figure>' for a,z in p['v'])+'</div>'
+    if k in('panueva','paweb'): v='<div class="tels dos cielo">'+''.join(f'<figure>{movil(a,z)}<figcaption>{e(z)}</figcaption></figure>' for a,z in p['v'])+'</div>'
     elif k=='sys': v=f'<div class="pj-m">{im(foto(k),p["t"],"(max-width:900px) 92vw, 56vw")}</div><div class="tels">'+''.join(f'<figure>{movil(a,z)}<figcaption>{e(z)}</figcaption></figure>' for a,z in p['v'])+'</div>'
     elif k=='e404': v=f'<div class="pj-m">{im(foto(k),p["t"],"(max-width:900px) 92vw, 56vw")}</div>'
     else: v=visual(k,p['v'][0][0] if n else None,p['v'][0][1] if n else '',alt=p['t'])
@@ -57,7 +57,7 @@ def pieza(l,k,ks,h,ht):
             f'<div class="acc">{bt}</div>{pes([(z,rs(z,l),ns(z,l)) for z in ks])}</div></article>')
 def proyectos(l):
     es='/proyectos/'; url=r(es,l); m=camino(l,(None,u('proyectos',l))); t,d=tit(n_('pr-t',l)),n_('pr-d',l); Q=proy(l)
-    ir=''.join(f'<li><a class="chip" href="#{k[0]}">{e(Q[k[0]]["t"].split(" · ")[0] if k[0] not in("paweb","paev") else Q[k[0]]["t"].replace("Pulso Arguto · ",""))}</a></li>' for k in PJ+OWN)
+    ir=''.join(f'<li><a class="chip" href="#{k[0]}">{e(Q[k[0]]["t"].split(" · ")[0] if k[0] not in("panueva","paweb","paev") else Q[k[0]]["t"].split(",")[0].replace("Pulso Arguto · GENERA","GENERA"))}</a></li>' for k in PJ+OWN)
     c=(cabeza(l,m,n_('pr-h',l),e(n_('pr-l',l)),'',bdiag(l),mundo=grupo(('web','redes','apps')),extra=f'<ul class="chs ira">{ir}</ul>')
        +f'<section class="s" data-z="clientes"><div class="w pjls">{"".join(pieza(l,*k) for k in PJ)}</div></section>'
        +f'<section class="s m" data-z="propios"><div class="w">{cab(n_("pr-own",l),e(n_("pr-ownp",l)),True)}<div class="pjls">{"".join(pieza(l,*k) for k in OWN)}</div></div></section>'

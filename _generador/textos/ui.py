@@ -23,6 +23,7 @@ U={
 'ia-resp':('Uso responsable de la IA','Responsible AI','Verantwortungsvolle KI','Verantwoorde AI','IA responsable'),
 'ia-lux':('Cómo usamos la IA','How we use AI','Wie wir KI einsetzen','Hoe wij AI inzetten','Comment nous utilisons l’IA'),
 'menu':('Abrir o cerrar el menú','Open or close the menu','Menü öffnen oder schließen','Menu openen of sluiten','Ouvrir ou fermer le menu'),
+'vids':('Parar los vídeos|Mover los vídeos','Stop the videos|Play the videos','Videos anhalten|Videos abspielen','Video’s stoppen|Video’s afspelen','Arrêter les vidéos|Lancer les vidéos'),
 'vid':('Parar el vídeo|Seguir con el vídeo','Stop the video|Resume the video','Video anhalten|Video fortsetzen','Video stoppen|Video hervatten','Arrêter la vidéo|Reprendre la vidéo'),
 'rapido':('Contacto rápido','Quick contact','Schnellkontakt','Snel contact','Contact rapide'),
 'principal':('Principal','Main','Hauptnavigation','Hoofdmenu','Navigation principale'),

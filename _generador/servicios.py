@@ -32,7 +32,7 @@ L={
 }
 def t_(k,l): return L[k][ix(l)]
 # servicio -> (proyecto, vídeo que lo demuestra)
-PRU={'web':[('paweb','pjv-scroll'),('paev','pjv-stand')],'redes':[('sys','pjv-sys1'),('r404',None)],'video':[('sys','pjv-sys3')],'apps':[('lia','pjv-lia')],'integraciones':[('lia','pjv-lia')],'tienda':[('paweb','pjv-bike')]}
+PRU={'web':[('panueva','pjv-pa1'),('paev','pjv-stand')],'redes':[('sys','pjv-sys1'),('r404',None)],'video':[('sys','pjv-sys3')],'apps':[('lia','pjv-lia')],'integraciones':[('lia','pjv-lia')],'tienda':[('panueva','pjv-pa2')]}
 REL={k:v['rel'] for k,v in SES.items()}
 # tramo del viaje de cada servicio: la IA con el cerebro, la voz con las ondas, las webs con las láminas de cristal, el SEO con el globo y Marbella encendida, los anuncios con los pilares que suben...
 CINE={'asistentes':(24,72),'voz':(36,84),'formacion':(12,60),'integraciones':(48,96),'apps':(60,108),'seo':(72,120),'publicidad':(90,141),'tienda':(66,114),'redes':(102,141),'video':(108,141),'web':(54,102),'auditoria':(78,126)}
@@ -46,7 +46,7 @@ def prueba(l,k):
     P=proy(l); o=''
     for pj,v in PRU[k]:
         x=P[pj]; pv=dict(x['v']).get(v,'')
-        o+=(f'<article class="pj" data-ap>{visual(pj,v,pv,alt=x["t"])}<div><p class="pj-c">{e(x["cat"])}</p><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p>{f"<p class=nota>{e(pv)}.</p>" if pv else ""}<div class="acc">{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+pj)}</div></div></article>')
+        o+=(f'<article class="pj" data-ap>{visual(pj,v,pv,alt=x["t"])}<div><p class="pj-c">{e(x["cat"])}</p><h3>{e(x["t"].replace(" · ",chr(160)+"· "))}</h3><p>{e(x["d"])}</p>{f"<p class=nota>{e(pv)}.</p>" if pv else ""}<div class="acc">{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+pj)}</div></div></article>')
     return f'<section class="s m" data-z="prueba"><div class="w">{cab(t_("pru",l))}<div class="pjs">{o}</div></div></section>'
 def sectores(l,k):
     o=''.join(f'<li class="dl">{mun(SECT[c][1],"104px")}<h3><a href="{rc(c,l)}">{e(nc(c,l))}</a></h3><p>{e(SS[k][c][ix(l)])}</p></li>' for c in SECT)

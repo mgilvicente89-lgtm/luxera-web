@@ -2,7 +2,7 @@
 import json
 from base import *
 from portada_txt import P
-from proyectos import foto
+from proyectos import PIE_V
 # ancho de la línea más larga del titular, en veces el cuerpo de letra (Syne 800)
 def linea(t): return sum(ANCHO.get(c,310) for c in t)/1000-.035*len(t)
 ESF_REC=('seo','web','asistentes','integraciones')
@@ -48,18 +48,21 @@ def sectores7(l,h='',p='',cls='s n',tag='h3',ks=None):
 def resenas(l,p,cls='s m m2'):
     c=''.join(f'<article class="re vd{" "+k if k else ""}"><p>{e(t)}</p><footer><b>{e(n)}</b>{e(s)}</footer></article>' for k,t,n,s in p['res'])
     no=f'<p class="nota" style="margin-top:1.4rem">{p["res-nota"]}</p>' if p['res-nota'] else ''
-    return f'<section class="{cls}" data-z="resenas" data-f="116"{n_("n-res",l)}><div class="w"><div class="cab" data-ap><h2>{e(p["res-h"])}</h2><p class="po-p">{ESTR}<a href="{RES_URL}" target="_blank" rel="noopener">{u("res-media",l)}</a></p></div><div class="res" data-ap>{c}</div>{no}</div></section>'
+    return f'<section class="{cls}" data-z="resenas" data-f="106,119"{n_("n-res",l)}><div class="w"><div class="cab" data-ap><h2>{e(p["res-h"])}</h2><p class="po-p">{ESTR}<a href="{RES_URL}" target="_blank" rel="noopener">{u("res-media",l)}</a></p></div><div class="res" data-ap>{c}</div>{no}</div></section>'
 def metodo(l,p,cls='s',boton=True):
     gr=f' data-g="{e(p["met-g"])}"'
     f=''.join(f'<li class="fa{" pr" if not n else ""}"><h3{gr if not n else ""}>{e(t)}</h3><p>{e(d)}</p></li>' for n,(t,d) in enumerate(p['met']))
     bt=f'<div class="acc">{b(p["met-b"],r("/como-trabajamos/",l),"g")}{bdiag(l)}</div>' if boton else ''
     return f'<section class="{cls}" data-z="metodo" data-f="124"{n_("metodo",l)}><div class="w">{cab(p["met-h"],e(p["met-p"]),True)}<ol class="fas" data-ap>{f}</ol>{bt}</div></section>'
-def proyectos3(l,p):
+def trabajos(l,p):
+    'móviles en fila, cada uno con su vídeo en marcha: lo primero que se ve después del titular'
     o=''
-    for k,c,t,d,h,ht in p['pj']:
-        o+=(f'<article class="pj" data-ap><a class="pj-m" href="{r("/proyectos/",l)}#{k}" tabindex="-1" aria-hidden="true">{im(foto(k),"","(max-width:900px) 92vw, 56vw")}</a><div><p class="pj-c">{e(c)}</p><h3>{e(t)}</h3><p>{e(d)}</p>'
-            f'<div class="acc">{b(ht,h,"g",ext=True) if h else ""}{enl(u("pj-ver",l),r("/proyectos/",l)+"#"+k)}</div></div></article>')
-    return f'<section class="s m" data-z="proyectos" data-f="110"{n_("proyectos",l)}><div class="w">{cab(p["pj-h"],e(p["pj-p"]),True)}<div class="pjs">{o}</div><div class="acc" style="margin-top:3.4rem">{b(p["pj-b"],r("/proyectos/",l))}</div></div></section>'
+    for k,v,n,t in p['pj']:
+        w,h=PIE_V[v]; m=f'width="{w}" height="{h}"'
+        o+=(f'<li class="tj"><div class="tel"><img src="/assets/lx/{v}.webp" {m} alt="" loading="lazy" decoding="async"><video data-v="/assets/lx/{v}.mp4" {m} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>'
+            f'<h3><a href="{r("/proyectos/",l)}#{k}">{e(n)} <span>{e(t)}{F}</span></a></h3></li>')
+    return (f'<section class="s a tjx" id="trabajos" data-z="proyectos" data-f="5,10"{n_("proyectos",l)}><div class="w tjw">{cab(p["pj-h"],e(p["pj-p"]))}<ul class="tjs" data-ap>{o}</ul>'
+            f'<div class="acc" data-ap>{b(p["pj-b"],r("/proyectos/",l))}<button type="button" class="tj-b" data-t="{e(u("vids",l))}" hidden></button></div></div></section>')
 def equipo(l,p,cls='s m'):
     ps=''.join(f'<p>{e(x)}</p>' for x in p['eq-p'])
     return f'<section class="{cls}" data-z="equipo" data-f="130"{n_("n-eq",l)}><div class="w eq"><figure class="eq-f" data-ap><img src="/assets/v3/maria.webp" width="540" height="675" alt="{e(p["eq-alt"])}" loading="lazy" decoding="async"></figure><div data-ap><h2>{e(p["eq-h"])}</h2>{ps}<div class="acc">{b(p["eq-b"],r("/sobre-nosotros/",l))}</div></div></div></section>'
@@ -70,9 +73,9 @@ def portada(l):
     p=P[l]; h=p['h1']
     lin=''.join(f'<span class="l" style="--k:{linea(x)+.1:.2f}">{e(x)}{" " if n<len(h)-1 else ""}</span>' for n,x in enumerate(h))
     he=(f'<section class="po" data-z="portada" data-f="0,5"{n_("inicio",l)}><div class="w"><h1 class="dt"><span class="eb">{e(p["eb"])}</span> {lin}</h1><div class="po-f"><p>{e(p["p"])}</p><div class="acc">{bdiag(l)}<a class="b g" href="#selector">{e(p["b2"])}</a></div></div>'
-        f'<div class="po-b"><p class="po-p">{ESTR}<a href="{RES_URL}" target="_blank" rel="noopener">{u("res-media",l)}</a></p><a class="po-u" href="#recorrido">{e(u("uni-e",l))}<i aria-hidden="true"></i></a></div></div></section>')
+        f'<div class="po-b"><p class="po-p">{ESTR}<a href="{RES_URL}" target="_blank" rel="noopener">{u("res-media",l)}</a></p><a class="po-u" href="#trabajos">{e(u("uni-e",l))}<i aria-hidden="true"></i></a></div></div></section>')
     re_=''.join(f'<section class="pn"><div class="w"><div class="pn-x"><h2>{e(t)}</h2><p>{e(d)}</p>{pes([(k,rs(k,l),ns(k,l)) for k in ks])}</div><div class="pn-e" data-lente=".7">{esf(ESF_REC[n],"(max-width:899px) 80vw, 46vw")}</div></div></section>' for n,(t,d,ks) in enumerate(p['rec']))
     fq=faq(l,p['faq']).replace('data-z="faq"',f'data-z="faq" data-f="134"{n_("n-faq",l)}',1); ci=cierre(l).replace('data-z="cierre"',f'data-z="cierre"{n_("n-fin",l)}',1)
-    c=he+f'<div class="rec" id="recorrido" data-z="recorrido" data-f="10,45"{n_("n-dol",l)}>{re_}</div>'+selector(l,p)+orbita(l,p)+viaje(l,p)+proyectos3(l,p)+resenas(l,p)+metodo(l,p)+equipo(l,p)+fq+ci
+    c=he+trabajos(l,p)+f'<div class="rec" id="recorrido" data-z="recorrido" data-f="10,45"{n_("n-dol",l)}>{re_}</div>'+selector(l,p)+orbita(l,p)+viaje(l,p)+resenas(l,p)+metodo(l,p)+equipo(l,p)+fq+ci
     ld=grafo(r('/',l),l,p['title'],p['desc'],inicio=True,extra=[ld_faq(p['faq'])])
     return pagina('/',l,p['title'],p['desc'],c,ld=ld,js=f'<script defer src="/js/orbita.js?v={V}"></script>',cine=(0,141)).replace('<body',f'<body data-rail="{e(u("n-rail",l))}"',1)

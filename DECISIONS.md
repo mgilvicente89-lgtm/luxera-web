@@ -5,6 +5,17 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-25 · Trabajos de la portada
+
+85. **El alto de los móviles sale del alto de la ventana** (`--al` en `.tjs`), para que el título, los móviles y los nombres quepan en una pantalla. Los pies tienen
+    que caber en un renglón: si se cambia un texto de `pj` en `portada_txt.py`, que no pase de unas 28 letras.
+86. **Los vídeos de la fila no se piden hasta que se ve el 40 % del móvil,** y se paran al salir. Hay un botón para todos, no uno por móvil: así no tapa lo que se
+    enseña y cumple con poder parar lo que se mueve solo. Con «menos movimiento» o ahorro de datos no arrancan.
+87. **Cada animación de `css/lx.css` lleva un nombre distinto.** Había tres llamadas `flota` y el navegador solo hace caso a la última: en pantallas anchas cambiaba
+    las otras dos.
+88. **Las grabaciones de una web o de una app se miran cuadro a cuadro antes de publicarlas.** No pueden enseñar cifras, nombres ni avisos internos. De la web de un cliente
+    solo se describe lo que se ve funcionando en directo, sin datos que cambien, como el número de productos.
+
 ## 2026-12-25 · Colores del asistente de prueba
 
 84. **Los colores del chat se ponen en `css/lx.css`**, sobre la etiqueta `elevenlabs-convai`, y no en el agente. Así van con la web, se prueban antes de
