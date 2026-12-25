@@ -25,7 +25,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Comprobado en local:** ventanas de 1000, 1280 y 1536 de ancho y móvil; ratón en marcha, cambio de tamaño y pérdida de la tarjeta
   gráfica; los motores de Safari y Firefox; contraste de la portada sin renglones por debajo de lo exigido. Sin errores.
 - **Comprobado en la web publicada:** los 542 archivos que cambian son idénticos a los aprobados, y en las páginas solo cambia el número de versión.
-  Nueve páginas abiertas en ordenador y móvil, en 3D y con fotos, sin fallos ni archivos que falten. Con el ratón arriba, la cabeza llega a la barra.
+  Ocho páginas abiertas, unas en ordenador y otras en móvil (la portada, en los dos), en 3D y con fotos, sin fallos ni archivos que falten. Con el ratón arriba, la cabeza llega a la barra.
 - **Sin comprobar:** la fluidez de esta versión en una tarjeta gráfica de verdad. María puede medirla en su página privada.
 - **Archivos:** `js/mundo.js`, `js/universo.js` y las 540 páginas (versión 6 de los archivos). Decisiones 80 a 83.
 
