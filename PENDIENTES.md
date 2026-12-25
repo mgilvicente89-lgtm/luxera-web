@@ -79,8 +79,8 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 41 | Borrar los fotogramas de la película: `assets/v3/cine/` (66 MB) y `assets/cine/` (27 MB). Con el fondo nuevo no los usa ninguna página. | Bloqueado: falta el sí de María. No antes del 25-12-2026, por las páginas guardadas en los navegadores. Antes, cambiar `_generador/compartir.js`, que todavía saca de ahí las imágenes para compartir |
 | 42 | Fondo nuevo en 3D: cómo va en ordenadores y móviles reales. En la página privada de María hay un botón que mide la fluidez en su aparato. | Hecho el 24-12-2026. María: «El fondo va bien». Medido en un ordenador con Windows y gráfica integrada: 60 imágenes por segundo y ningún parón |
 | 43 | Fondo más nítido en ordenadores modestos, y portada sin el corte de la cabeza al mover el ratón. | Hecho el 25-12-2026: publicado con su sí (`16da3e0`). María: «Fondo fluido». Medido en su ordenador: 60 imágenes por segundo y ningún parón |
-| 44 | Ventana del asistente de prueba con los colores de la marca: hoy sale en blanco y negro. | Bloqueado: falta el sí de María para publicarlo. Está en la rama de trabajo |
-| 45 | Trabajos de la portada: cuatro móviles con vídeo justo después de la primera pantalla, sin Retiro 404 y con la web nueva de Pulso Arguto, que también entra en Proyectos. | Bloqueado: falta el sí de María para publicarlo. Está en la rama de trabajo |
+| 44 | Ventana del asistente de prueba con los colores de la marca: salía en blanco y negro. | Hecho el 25-12-2026: publicado con su sí (`55882c7`). Falta que María compruebe que LuXy contesta en la web: desde aquí no se llega a ElevenLabs |
+| 45 | Trabajos de la portada: cuatro móviles con vídeo justo después de la primera pantalla, sin Retiro 404 y con la web nueva de Pulso Arguto, que también entra en Proyectos. | Hecho el 25-12-2026: publicado con su sí (`55882c7`) |
 
 ## Hecho en esta revisión (2026-12-22)
 

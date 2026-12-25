@@ -7,8 +7,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-25 · Los trabajos de la portada: móviles con vídeo, justo después de la primera pantalla
 
-- **Estado:** sin publicar. Está en la rama de trabajo. La web sigue en `16da3e0`.
-- **Aprobado por:** pendiente. Publicarlo necesita un sí de María.
+- **Estado:** publicado el 25-12-2026. Versión `55882c7` en `main`; la anterior queda en `16da3e0`.
+- **Aprobado por:** María, 25-12-2026: «Publicar los cambios», a la pregunta de si publicaba los trabajos, el vídeo de la app y el chat de LuXy con sus colores.
 - **Pedido por:** María, 25-12-2026: «me gustaba más cómo estaba presentado en la antigua web. Como con los vídeos que se veían al principio», «ocupa
   muchísimo espacio en la entrada», «Yo quitaría, por ejemplo, el retiro y pondría otra cosa» y «la web de Pulso Arguto ha cambiado. Quiero mantener lo
   otro y poner también lo nuevo» (nombre corregido del dictado).
@@ -24,14 +24,16 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **De paso:** la flecha de la primera pantalla baja y sube sin el salto que daba en pantallas anchas, y el botón «¿Te oriento?» no se despliega encima de los trabajos.
 - **Comprobado en local:** portada en los cinco idiomas y en doce tamaños de pantalla, de 320 a 2560 puntos de ancho, sin nada cortado ni desplazamiento de lado.
   Los vídeos no se piden hasta que se ven, se paran al salir de la pantalla y no arrancan si el equipo pide menos movimiento. Teclado, contraste
-  y accesibilidad, sin avisos. 0 enlaces rotos en 540 páginas. Velocidad en móvil, en las mismas condiciones: 95 y 96 la publicada, 96 y 96 esta.
+  y accesibilidad, sin avisos. 0 enlaces rotos en 540 páginas. Velocidad en móvil, en las mismas condiciones: 95 y 96 la anterior; 94, 96 y 96 esta.
+- **Comprobado en directo:** 557 archivos iguales a los aprobados. Portada en los cinco idiomas, tres en ordenador y tres en móvil: los vídeos se mueven, se paran
+  y vuelven con el botón, y al tocar un móvil se abre su proyecto.
 - **Archivos:** `_generador/portada.py`, `proyectos.py`, `nosotros.py`, `servicios.py`, `sectores.py`, `textos/portada_txt.py`, `textos/ui.py`, `css/lx.css`, `js/lx.js`,
   vídeos e imágenes `pjv-…` y `pj-…` de `assets/lx/` y las páginas que los usan. Decisiones 85 a 88.
 
 ## 2026-12-25 · La ventana del asistente de prueba, con los colores de la marca
 
-- **Estado:** sin publicar. Está en la rama de trabajo. La web sigue en `16da3e0`.
-- **Aprobado por:** pendiente. Publicarlo necesita un sí de María.
+- **Estado:** publicado el 25-12-2026. Versión `55882c7` en `main`; la anterior queda en `16da3e0`.
+- **Aprobado por:** María, 25-12-2026: «Publicar los cambios», a la pregunta de si publicaba los trabajos, el vídeo de la app y el chat de LuXy con sus colores.
 - **Qué pasaba:** el chat de LuXy salía en blanco y negro. Los colores puestos en el agente son marfil y espresso, pero la versión actual
   del programa de ElevenLabs (0.35.0) ya no lee esos campos.
 - **Qué cambia:** una regla en `css/lx.css` le da fondo marfil, texto y botones espresso. El agente de ElevenLabs no se toca.
