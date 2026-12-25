@@ -69,9 +69,12 @@ function desliza(){$$('.gal').forEach(function(x){if(x.scrollWidth>x.clientWidth
 var bar=$('.bar'),mov=$('.mov'),orb=$('.ori-b'),ham=$('.ham'),caj=$('.cajon'),cie=$('.fi'),enCie=false;
 /* el cierre ha pasado de media pantalla: lo avisa el navegador, sin medir la página en cada movimiento */
 if(orb&&cie&&W.IntersectionObserver)new IntersectionObserver(function(es){es.forEach(function(e){enCie=e.isIntersecting||e.boundingClientRect.top<0});alBajar()},{rootMargin:'0px 0px -50% 0px'}).observe(cie);
+/* en la portada, el orientador no se despliega hasta haber pasado los trabajos: taparía el nombre del último */
+var enTj=!!($('.tjs')&&W.IntersectionObserver);
+if(enTj)new IntersectionObserver(function(es){es.forEach(function(e){enTj=e.boundingClientRect.top>0||e.intersectionRatio>.3});alBajar()},{threshold:[0,.3]}).observe($('.tjs'));
 /* lo que se mueve sin parar se queda quieto mientras no se ve */
 if(W.IntersectionObserver){var iq=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('pz',!e.isIntersecting)})},{rootMargin:'60px 0px'});$$('.po-u,.tri,.cua,.hue,.ast,.bv-t,.lz,.mapa').forEach(function(x){iq.observe(x)})}
-function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb){var o=v&&!enCie;orb.classList.toggle('ve',o);if(o&&!orb.LX){orb.LX=1;orb.classList.add('di');setTimeout(function(){orb.classList.remove('di')},5000)}}}
+function alBajar(){var y=W.scrollY;if(bar)bar.classList.toggle('fija',y>30);var v=y>W.innerHeight*.55&&!H.classList.contains('con-ck');if(mov)mov.classList.toggle('ve',v);if(orb){var o=v&&!enCie;orb.classList.toggle('ve',o);if(o&&!enTj&&!orb.LX){orb.LX=1;orb.classList.add('di');setTimeout(function(){orb.classList.remove('di')},5000)}}}
 alBajar();W.addEventListener('scroll',alBajar,{passive:true});
 function cierra(menos){$$('[data-panel][aria-expanded=true]').forEach(function(b){if(b===menos)return;b.setAttribute('aria-expanded','false');var p=D.getElementById(b.getAttribute('aria-controls'));if(p)(p.closest('.idi')||p).classList.remove('ab')})}
 $$('[data-panel]').forEach(function(b){var p=D.getElementById(b.getAttribute('aria-controls'));if(!p)return;var caja=p.closest('.idi')||p,t,h=0;
@@ -103,8 +106,20 @@ if(!quieto&&W.matchMedia('(hover:hover) and (pointer:fine)').matches){
     x.addEventListener('pointermove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;r=x.getBoundingClientRect();var a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;x.style.setProperty('--x',a*100+'%');x.style.setProperty('--y',b*100+'%');x.style.transform='rotateX('+((.5-b)*g).toFixed(2)+'deg) rotateY('+((a-.5)*g*1.15).toFixed(2)+'deg)'})});
     x.addEventListener('pointerleave',function(){x.classList.remove('va');x.style.transform=''})})}
 
+/* ---------- los trabajos de la portada ----------
+   Cada móvil se mueve mientras se ve de verdad, y un solo botón los para todos. Entran de uno en uno, para no dar un tirón al fondo. Con "reducir
+   movimiento" o ahorro de datos no se baja ningún vídeo hasta que la persona lo pide. */
+$$('.tjs').forEach(function(u){var V=$$('video',u),b=$('.tj-b',u.parentNode),L=(b&&b.dataset.t||'').split('|'),pa=quieto||!!(navigator.connection||{}).saveData;if(!W.IntersectionObserver)return;
+  function va(v,i){clearTimeout(v.LXt);v.closest('.tj').classList.toggle('mv',v.LXv&&!pa);if(!v.LXv||pa){if(!v.paused)v.pause();return}
+    v.LXt=setTimeout(function(){if(!v.src)v.src=v.dataset.v;var p=v.play();if(p&&p.catch)p.catch(function(){})},120+i*140)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;v.LXv=e.intersectionRatio>=.4;va(v,V.indexOf(v))})},{threshold:[0,.4]});
+  V.forEach(function(v){v.muted=true;v.addEventListener('playing',function(){v.classList.add('va')});io.observe(v)});
+  if(!b||L.length<2)return;
+  function pinta(){b.innerHTML='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="'+(pa?'M4 2.5v11l9-5.5z':'M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z')+'"/></svg>';b.appendChild(D.createElement('span')).textContent=L[pa?1:0]}
+  b.addEventListener('click',function(){pa=!pa;V.forEach(va);pinta()});pinta();b.hidden=false});
+
 /* ---------- vídeos: solo se cargan y se mueven cuando se ven ---------- */
-var vs=$$('video[data-v]');
+var vs=$$('video[data-v]').filter(function(v){return !v.closest('.tjs')});
 if(vs.length&&W.IntersectionObserver){var iv=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(quieto&&v.closest('.bv'))return;if(!v.src)v.src=v.dataset.v;if(!quieto&&!v.dataset.pa&&!$('dialog[open]')){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused)v.pause()})},{rootMargin:'120px'});
   vs.forEach(function(v){v.muted=true;if(quieto&&!v.closest('.bv'))v.controls=true;iv.observe(v);
     var t=v.closest('.tel,.bv'),L=(D.body.dataset.vid||'').split('|');if(!t||quieto||L.length<2)return;
