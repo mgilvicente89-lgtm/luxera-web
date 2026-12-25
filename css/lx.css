@@ -51,7 +51,10 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px;background:#bca696;scrollbar-color:#7a5f50 #dccabe}
 @media (max-width:899px){html{scroll-padding-bottom:6.6rem}}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@view-transition{navigation:auto}}
+/* el paso de una página a otra se activa en la cabecera (base.py); aquí, la nueva aparece encima de la anterior.
+   Con la animación propia del navegador se suma la luz de las dos y se ve un destello */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}::view-transition-old(root){animation:none}::view-transition-new(root){animation:pag-entra .28s ease both}}
+@keyframes pag-entra{from{opacity:0}}
 body{margin:0;font:400 1.0625rem/1.65 var(--f-x);color:var(--tx);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--f-t);font-weight:800;color:var(--fo);margin:0;text-wrap:balance;letter-spacing:-.035em;line-height:1.02;overflow-wrap:break-word}
 h1,h2{font-size:min(var(--fs,var(--t-2)),calc((100vw - var(--ma,2.6rem))/var(--k,1)))}
