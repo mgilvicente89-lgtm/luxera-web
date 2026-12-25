@@ -115,10 +115,14 @@ function nace(){var q=movil?'p':'g',A='/assets/v3/uni/',yo2=gl,mv=movil;U.modo='
    mide cuánto tarda en las más pesadas. Con eso se elige la calidad de una vez; mientras bajas solo cambia si va justo (ritmo) */
 function calibra(){var ks=[21,38,46,70,82,96,110,132,3].filter(function(k){return k>=K0-1&&k<=K1+1}),f=[],i;if(!ks.length)ks=[(K0+K1)/2];ks.push(K0);for(i=K0;i<=K1;i+=9)f.push(i);f.push(K1);est.nl=0;est.t=1;est.z=0;est.vel=0;est.noche=[.4,.2];
   function calienta(){if(!f.length)return;mu.talla(160,90,1,NIV[niv][1],1);mu.escena(f.shift(),1);mu.monta(est);return respira().then(calienta)}
-  function mide(n){niv=n;talla();var peor=0,j=0;return(function otra(){if(j>=ks.length)return peor;var k=ks[j++],a=mu.mide(function(){mu.escena(k,1+j);mu.monta(est)}),b=mu.mide(function(){mu.escena(k,1.02+j);mu.monta(est)});peor=Math.max(peor,Math.min(a,b));return respira().then(otra)})()}
+  /* los primeros dibujos no cuentan: a una tarjeta gráfica recién despertada le cuesta mucho más */
+  function mide(n){niv=n;talla();var peor=0,j=0,t=performance.now();return(function otra(){if(performance.now()-t<150){mu.mide(function(){mu.escena(ks[0],1);mu.monta(est)});return respira().then(otra)}if(j>=ks.length)return peor;var k=ks[j++],a=mu.mide(function(){mu.escena(k,1+j);mu.monta(est)}),b=mu.mide(function(){mu.escena(k,1.02+j);mu.monta(est)});peor=Math.max(peor,Math.min(a,b));return respira().then(otra)})()}
   niv=0;return Promise.resolve().then(calienta).then(calma).then(function(){if(W.LXdebug){niv=W.LXnivel||0;talla();return true}
     return mide(1).then(function(ms){var tope=9,n=0;ms/=NIV[1][4];U.coste=ms;while(n<NIV.length-1&&ms*NIV[n][4]>tope)n++;if(ms*NIV[n][4]>26)return false;if(n<2){niv=n;talla();return true}
-      return mide(n).then(function(m2){U.coste2=m2;while(m2>tope*1.25&&niv<NIV.length-1){m2*=NIV[niv+1][4]/NIV[niv][4];niv++}talla();return m2<26})})})}
+      function vale(m2){U.coste2=m2;while(m2>tope*1.25&&niv<NIV.length-1){m2*=NIV[niv+1][4]/NIV[niv][4];niv++}talla();return m2<30}
+      /* antes de quedarse con las fotos, lo prueba otra vez: el equipo podía estar ocupado con otra cosa. El tope es holgado porque medir
+         cuesta más que dibujar: con una gráfica integrada, 22 ms aquí fueron 60 cuadros por segundo de verdad; y si no, ya lo corrige ritmo */
+      return mide(n).then(function(m2){return vale(m2)||calma().then(function(){return mide(niv)}).then(vale)})})})}
 function talla(){var N=NIV[niv],d=W.devicePixelRatio||1;R=Math.min(d,movil?2.6:2,Math.sqrt((movil?2.7e6:5.2e6)/(CW*CH)));var a=Math.round(CW*R),b=Math.round(CH*R),e=Math.min(1,Math.sqrt((movil?1.7e6:3.2e6)/(a*b)));mu.espejo=N[3];mu.fino=N[2];mu.talla(a,b,Math.min(1,e)*N[0],N[1],R);est.css=[CW,CH]}
 function empieza(){mapa();ant=t1=performance.now();U.modo='completa';mueve()}
 /* si el equipo le quita la tarjeta gráfica (en el móvil pasa al cambiar de aplicación y volver), se ve la foto y se espera a que se la devuelva; si tarda
@@ -126,17 +130,23 @@ function empieza(){mapa();ant=t1=performance.now();U.modo='completa';mueve()}
 function pierde(e){if(e){if(e.target!==cv)return;e.preventDefault()}if(!gl)return;U.modo='espera';gl=mu=null;cv.style.transition='none';cv.classList.remove('on');H.classList.remove('tapada');mueve();idas=performance.now()-t1<6e4?idas+1:1;if(idas>3)return rinde();
   var v=0;clearInterval(ida);ida=setInterval(function(){if(D.hidden||++v<5)return;clearInterval(ida);var k=cv.cloneNode(false);k.classList.remove('on');cv.replaceWith(k);cv=k;if(tarjeta())nace();else rinde()},250)}
 function pinta(n,dt){var i,tm=(n-t0)/1000,hy=cierre?(cierre.getBoundingClientRect().top-BARRA)/CH:9,ls=U.lentes.concat(lentes),nl=Math.min(14,ls.length),fv=1-Math.min(1,Math.abs(vel)*5);
-  mu.punt[0]=pun[0];mu.punt[1]=pun[1];mu.deshace=X.m;mu.ola=(n-t1)/2600;mu.escena(p,tm);letras(n);for(i=0;i<nl;i++){fl[i*4]=ls[i][0]/CW;fl[i*4+1]=(ls[i][1]-BARRA)/CH;fl[i*4+2]=ls[i][2]/CH;fl[i*4+3]=ls[i][3]*(ls[i][4]?1:fv)}
+  mu.junta=lento>0&&!movil||p===meta&&!vel?1.5:.4;mu.punt[0]=pun[0];mu.punt[1]=pun[1];mu.deshace=X.m;mu.ola=(n-t1)/2600;mu.escena(p,tm);letras(n);for(i=0;i<nl;i++){fl[i*4]=ls[i][0]/CW;fl[i*4+1]=(ls[i][1]-BARRA)/CH;fl[i*4+2]=ls[i][2]/CH;fl[i*4+3]=ls[i][3]*(ls[i][4]?1:fv)}
   est.nl=nl;est.t=tm;est.z=Z;est.vel=vel;est.noche[0]=hy;est.noche[1]=Math.min(.24,190/CH);est.luz[0]=luz[0];est.luz[1]=luz[1];est.luz[2]=fLuz;est.equis[0]=X.x;est.equis[1]=X.y;est.equis[2]=X.s;est.equis[3]=X.m;mu.monta(est)}
 function rinde(){if(U.modo==='fotos')return;gl=mu=null;cv.classList.remove('on');H.classList.remove('uni','tapada');H.classList.add('fija');U.modo='fotos';mueve()}
+/* donde la escena se pinta más pequeña que la pantalla, al quedarse quieta el mundo junta varios cuadros y la enseña a toda la resolución. Cuesta un poco más.
+   Al bajar despacio solo se hace en ordenadores y si está probado que sobra: el primer segundo después de moverse se dibuja a todos los cuadros con la página
+   ya quieta, y ahí se ve sin que se note. lento: 1 si puede, 0 si aún no se sabe, -1 si se ha retrasado al bajar y ya no se intenta más */
+var lento=W.LXdebug?1:0,vis=0,tar=0;
 /* si de verdad va justo mientras bajas, aligera. La pantalla redondea los tiempos, así que baja de golpe lo que cuesta casi la mitad: con menos no se nota.
    Si sobra, prueba uno más de calidad; y si aligerar no sirve de nada, es que no es cosa de la tarjeta gráfica: lo devuelve y tarda cada vez más en insistir */
 var med=[],n0=0,mal=0,antes=null,fallos=0,listo=0,t1=0,activo=0;
-function ritmo(d,seguido,n){if(W.LXdebug)return;if(!seguido||n<listo||n0++<8){if(!seguido){n0=0;med=[]}return}med.push(d);if(med.length<24)return;med.sort(function(a,b){return a-b});for(var m=0,i=0;i<20;i++)m+=med[i]*50;med=[];n0=2;
+/* como: 0 si no van seguidos, 1 si la página se mueve, 2 si está quieta, o casi, y se han juntado cuadros */
+function ritmo(d,como,n){if(W.LXdebug)return;if(como&&mu.nitida&&lento>=0){var ta=d*1000>cad*1.5;if(como<2){if((tar=tar*.97+ta)>1.5)lento=-1}else if((vis=ta?0:vis+1)>23)lento=1}
+  if(como!==1||n<listo||n0++<8){if(como!==1){n0=0;med=[]}return}med.push(d);if(med.length<24)return;med.sort(function(a,b){return a-b});for(var m=0,i=0;i<20;i++)m+=med[i]*50;med=[];n0=2;
   var techo=Math.max(cad*1.3,18.5),fin=NIV.length-1,a=antes;antes=null;
   if(a&&a[1]){if(m>a[1]*.92){niv=a[0];listo=n+15000*Math.pow(3,fallos++);return talla()}if(m<=techo&&niv-a[0]>1){antes=[niv,0];niv--;return talla()}}
   else if(a&&m>techo){niv=a[0];return talla()}
-  mal=m>techo?mal+1:0;if(mal<2)return;mal=0;if(niv<fin){antes=[niv,m];do niv++;while(niv<fin&&NIV[niv][4]>NIV[antes[0]][4]*.6);talla()}else if(m>30)rinde()}
+  mal=m>techo?mal+1:0;if(mal<2)return;mal=0;if(lento>0){lento=-1;return}if(niv<fin){antes=[niv,m];do niv++;while(niv<fin&&NIV[niv][4]>NIV[antes[0]][4]*.6);talla()}else if(m>30)rinde()}
 
 /* ================= sin tarjeta gráfica, o mientras se prepara: fotos del mismo mundo que se acercan y se funden ================= */
 var EST=[0,6,12,18,24,30,36,42,48,54,60,66,72,78,84,90,96,102,108,114,120,126,132,141],FOC=[833,670,630,660,670,680,680,680,680,680,675,670,660,660,660,670,670,660,640,620,640,660,670,670],es={},caja=null,nom=[],AMP=1.21;
@@ -164,8 +174,8 @@ function bucle(n){raf=0;if(D.hidden)return;var act=n-ultimo<900||p!==meta||vel||
   /* quieta, la escena respira a la mitad de cuadros; en marcha, a todos */
   if(!act&&n<prox){raf=pide(2,bucle);return}prox=n+(movil?48:30);
   var real=(n-ant)/1000,dt=avanza(n),au=n-ultPun>2600,tm=(n-t0)/1000;if(au){punt[0]=Math.sin(tm*.31)*.6;punt[1]=Math.cos(tm*.23)*.35}var ka=1-Math.exp(-dt*(au?.9:4));pun[0]+=(punt[0]-pun[0])*ka;pun[1]+=(punt[1]-pun[1])*ka;luz[0]+=(luzT[0]-luz[0])*(1-Math.exp(-dt*7));luz[1]+=(luzT[1]-luz[1])*(1-Math.exp(-dt*7));fLuz+=((au?0:1)-fLuz)*(1-Math.exp(-dt*2.5));
-  Z+=dt*.010+vel*dt*1.1;equis(dt);mideLentes();ritmo(real,act&&activo,n);activo=act;if(U.modo!=='completa'||!mu)return;
-  pinta(n,dt);if(!cv.classList.contains('on')){cv.style.transition='';cv.classList.add('on');H.classList.add('uni');t1=n;/* cuando el mundo ya tapa la foto, se retira para que no cueste */setTimeout(function(){if(cv.classList.contains('on')){H.classList.add('tapada');recoge()}},1100)}
+  Z+=dt*.010+vel*dt*1.1;equis(dt);mideLentes();ritmo(real,act?activo:0,n);if(U.modo!=='completa'||!mu)return;
+  pinta(n,dt);activo=!act?0:mu.nitida&&(lento<1||p===meta&&!vel)?2:1;if(!cv.classList.contains('on')){cv.style.transition='';cv.classList.add('on');H.classList.add('uni');t1=n;/* cuando el mundo ya tapa la foto, se retira para que no cueste */setTimeout(function(){if(cv.classList.contains('on')){H.classList.add('tapada');recoge()}},1100)}
   raf=pide(2,bucle)}
 
 /* ---------- arranque: siempre después de que la página esté pintada ---------- */
