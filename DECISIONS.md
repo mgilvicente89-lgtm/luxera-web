@@ -21,6 +21,8 @@ subido `V`: quien tenga guardado el programa anterior ve el saludo en español d
 94. **Lo que el asistente contesta con botones se prueba con conversaciones de verdad.** Las pruebas automáticas de ElevenLabs no enseñan los botones, así que no avisan si falta la frase. Para probar una copia sin
 ponerla en marcha se pide a ElevenLabs una dirección firmada de esa rama y se abre en la ventana oficial, desde la página de la web, solo en el navegador de pruebas. Esa dirección es una credencial: no se guarda ni se
 copia aquí. Como no hay un ajuste que obligue a escribir la frase, la regla va en las instrucciones generales y en el paso de la conversación donde salen los botones.
+95. **El asistente dice de LuXera lo mismo que la web publicada, y nada más.** Para la zona, los proyectos y el contacto manda la web. Si cambian esas páginas, o la dirección de las cinco páginas de proyectos, hay
+que cambiar también sus instrucciones. No nombra a ningún cliente: para eso está la página de proyectos, donde cada trabajo ya está revisado.
 
 ## 2026-12-25 · Trabajos de la portada
 

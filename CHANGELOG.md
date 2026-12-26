@@ -5,6 +5,21 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-26 · El asistente de prueba no da nada por hecho ni habla de clientes sin confirmar
+
+- **Estado:** en marcha desde el 26-12-2026 en la cuenta de ElevenLabs. La web no cambia: sigue en `1382c55`.
+- **Aprobado por:** María, 26-12-2026: «Corregir LuXy», a la pregunta «¿Cambio las instrucciones de LuXy para que no suponga nada ni hable de clientes sin confirmar?».
+- **Qué pasaba:** a quien solo escribía «Hotel» le hablaba de «un hotel en Marbella». Y en neerlandés le decía que para hoteles se trabaja «a menudo» en ciertas cosas, como si ya hubiera clientes de ese sector.
+- **Qué cambia:** solo las instrucciones. Usa únicamente lo que la persona cuenta de su negocio y habla de lo que LuXera puede hacer por él, no de clientes ni de trabajos anteriores. Si le preguntan por ellos, enseña
+  la página de proyectos en el idioma de la persona. Si le preguntan por la zona, contesta lo mismo que la página de contacto: desde Marbella, en persona o por videollamada.
+- **Comprobado en la copia:** diez conversaciones abiertas desde las páginas en los cinco idiomas, una de ellas con cinco mensajes. En la larga apareció otra frase sin confirmar («proyectos de diferentes lugares»):
+  se corrigió y se repitió la pregunta en español y en alemán, ya bien. Los botones siguen llegando con su frase y no vuelve a salir «atraer».
+- **Comprobado con la versión en marcha:** dos mensajes en la página en inglés, con el mismo resultado. Las cinco páginas de proyectos que enlaza abren bien. Saludos, idiomas, plazo de 90 días, límites y webs
+  permitidas siguen igual.
+- **Límite:** es una instrucción que el asistente sigue, no un bloqueo. Conviene leer sus conversaciones de vez en cuando.
+- **Volver atrás:** en ElevenLabs, a la versión anterior del asistente.
+- **Archivos:** ninguno de la web. Decisión 95. Hecho el pendiente 56.
+
 ## 2026-12-26 · El asistente de prueba escribe siempre una frase y no habla de atraer clientes
 
 - **Estado:** en marcha desde el 26-12-2026 en la cuenta de ElevenLabs. La web no cambia: sigue en `1382c55`.
