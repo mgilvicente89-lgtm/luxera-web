@@ -1,7 +1,7 @@
 # PENDIENTES · luxera-digital.es
 
 Estado: **Hecho** · **Bloqueado** (falta un dato o una decisión de María) · **[POR CONFIRMAR]**.
-Última revisión: 2026-12-25. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
+Última revisión: 2026-12-26. Próxima: antes del 2027-01-15, o con el próximo cambio de la web.
 
 María tiene estas preguntas, con opciones para responder, en su página privada (pestaña «Decisiones»).
 
@@ -51,7 +51,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 |---|---|---|
 | 23 | Lectura de una persona nativa en inglés, alemán, neerlandés y francés, también de los artículos programados. En neerlandés, revisar «Marketing digitaal voor…», que parece un calco. | [POR CONFIRMAR] |
 | 24 | Portada en ruso: retirarla, revisarla o publicarla así. | [POR CONFIRMAR] |
-| 25 | Once artículos programados, uno cada sábado, del 26-12-2026 al 06-03-2027. Salen solos. | Aprobado por María el 23-12-2026 |
+| 25 | Once artículos programados, uno cada sábado, del 26-12-2026 al 06-03-2027. Salen solos. | Aprobado por María el 23-12-2026. El primero salió el 26-12-2026 y está comprobado |
 | 26 | Firma de los artículos: LuXera Digital o María. | [POR CONFIRMAR] |
 | 27 | Seis vídeos piden «comenta»: en la web llevan un botón de WhatsApp. | [POR CONFIRMAR] |
 
@@ -61,7 +61,10 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 |---|---|---|
 | 28 | Plazo de conservación de las conversaciones. | [POR CONFIRMAR] |
 | 29 | Saludo solo en español. | [POR CONFIRMAR] |
-| 47 | Ajustes del asistente, en ElevenLabs: conversación más larga (hoy, cuatro minutos) y despedida con WhatsApp, no hablar de posiciones, quitar el horario hasta confirmarlo (ver 14) y quitar los archivos adjuntos. | Bloqueado: falta el sí de María |
+| 47 | Ajustes del asistente, en ElevenLabs: conversación más larga y despedida con WhatsApp, no hablar de posiciones, quitar el horario hasta confirmarlo (ver 14) y quitar los archivos adjuntos. | Hecho el 26-12-2026, con el sí de María |
+| 48 | El asistente ofrece «atención inmediata» por WhatsApp; la página de Contacto dice 24–48 h laborables. Decidir cuál de las dos vale. | [POR CONFIRMAR] |
+| 49 | El asistente nombra la fotografía con IA entre los servicios. No está entre los doce de la web. | [POR CONFIRMAR] |
+| 50 | El asistente atiende dos conversaciones a la vez. Con quince minutos, una ventana olvidada ocupa su sitio más rato que antes. | Vigilar: solo importa si crecen las visitas |
 
 ## Técnico, sin urgencia
 

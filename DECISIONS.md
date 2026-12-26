@@ -5,6 +5,11 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-26 · Cambios en el asistente de prueba
+
+90. **El asistente se cambia en una copia, se prueba ahí y después pasa a la web.** En ElevenLabs se abre una rama sin tráfico, se hacen los cambios, se pasan las pruebas de conversación y se leen todas
+    las respuestas; el aprobado automático no basta. Antes de unirla a Main se compara la configuración entera, para que solo cambie lo aprobado. Sus instrucciones no se copian en este repositorio, que es público.
+
 ## 2026-12-25 · Trabajos de la portada
 
 85. **El alto de los móviles sale del alto de la ventana** (`--al` en `.tjs`), para que el título, los móviles y los nombres quepan en una pantalla. Los pies tienen

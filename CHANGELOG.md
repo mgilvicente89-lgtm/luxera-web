@@ -5,6 +5,26 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-26 · Ajustes del asistente de prueba (LuXy)
+
+- **Estado:** en marcha desde el 26-12-2026, en la cuenta de ElevenLabs. La web no cambia: sigue en la versión `4336930`.
+- **Aprobado por:** María, 25-12-2026: «Ajustar LuXy», a la pregunta «¿Ajusto LuXy en tu cuenta de ElevenLabs con esos cuatro cambios?».
+- **Qué cambia:**
+  - La conversación dura hasta quince minutos. Antes se cortaba a los cuatro, sin despedida. Al llegar al límite se despide en español y en inglés y da el WhatsApp.
+  - No habla de posicionar ni promete puestos en Google o clientes. Si alguien pide salir el primero, dice que eso nadie lo puede garantizar.
+  - No da días ni horas de atención: el horario no está confirmado (pendiente 14). Dice que lo confirma el equipo por WhatsApp o correo.
+  - Ya no se pueden adjuntar archivos.
+- **Comprobado:** los cambios se prepararon en una copia sin tráfico y se probaron ahí, en español y en inglés, antes de pasarlos. Después se comparó la configuración entera, campo por campo: solo cambian
+  esos cuatro puntos. Con el programa oficial del chat y una conversación simulada, el botón de adjuntar no sale y la despedida se lee bien, con el enlace a WhatsApp, en ordenador y en móvil.
+- **Sin comprobar:** la despedida en una conversación real de quince minutos. Desde el entorno de trabajo no se llega a ElevenLabs.
+- **Volver atrás:** en ElevenLabs, historial de la rama Main, versión del 01-12-2026 (`agtvrsn_0601m8r5cdave26stajmkybqyhjy`). La de ahora es `agtvrsn_4601marvwv3tepysq5p74s6bk39k`.
+- **Archivos:** ninguno de la web. Decisión 90. Quedan los pendientes 48 a 50.
+
+## 2026-12-26 · Sale el primer artículo programado
+
+- **Qué pasa:** «¿Cuánto cuesta una página web en Marbella?» aparece desde hoy en el blog, como estaba previsto. El calendario lo aprobó María el 23-12-2026. Quedan diez, uno cada sábado hasta el 06-03-2027.
+- **Comprobado en directo:** sale el primero de la lista en los cinco idiomas, con su fecha, sin errores ni archivos que falten.
+
 ## 2026-12-25 · El paso de una página a otra, suave y sin destello
 
 - **Estado:** publicado el 25-12-2026. Versión `4336930` en `main`; la anterior queda en `55882c7`.
