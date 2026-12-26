@@ -5,6 +5,14 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-26 · Copias de seguridad
+
+96. **Una copia está terminada cuando se ha descargado y recuperado, no cuando se ha subido.** Se guarda por piezas de menos de 7 MB, el máximo que admite la subida: zip independientes para la web, y el historial
+    como un solo archivo de Git (`git bundle create … --all`) cortado en trozos numerados, con una lista de huellas sha256 de todo. Después se baja cada archivo, se compara su huella, se monta la web y se clona el
+    historial. No se copian conversaciones de visitantes, contraseñas ni direcciones firmadas.
+97. **El generador necesita Python 3.12 o posterior, `beautifulsoup4` y `lxml`.** Con Python 3.11 falla. Se comprobó en entornos limpios al probar la copia: con 3.12 y 3.13 salen las 540 páginas idénticas.
+    `Pillow` solo hace falta para `compartir.py` y `mundo/estaciones.py`.
+
 ## 2026-12-26 · Cambios en el asistente de prueba
 
 90. **El asistente se cambia en una copia, se prueba ahí y después pasa a la web.** En ElevenLabs se abre una rama sin tráfico, se hacen los cambios, se pasan las pruebas de conversación y se leen todas

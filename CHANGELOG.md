@@ -5,6 +5,18 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-26 · Copia de seguridad completa
+
+- **Estado:** hecha el 26-12-2026. La web no cambia: sigue en `1382c55`.
+- **Pedida por:** María, 26-12-2026: «Necesito hacer una copia de seguridad de todo».
+- **Qué guarda:** la web publicada, el taller, el historial con sus tres ramas, la página privada de María, los textos y ajustes del asistente, las esferas originales y los ajustes del dominio. Está fuera de este
+  repositorio, en una cuenta privada de María, con un documento que explica cómo recuperarla.
+- **Qué no guarda:** contraseñas, las conversaciones de los visitantes con el asistente (se borran a los 90 días, como dice la página de privacidad) ni lo que está en otras cuentas.
+- **Comprobado:** se descargó entera otra vez y los 73 archivos eran idénticos a los originales. Con ellos se montó de nuevo la web: 1.775 archivos iguales a los publicados. El historial se recupera con todas sus
+  versiones, y el taller vuelve a fabricar las 540 páginas sin ninguna diferencia.
+- **Fuera de los zip de la web:** `assets/cine` y `assets/v3/cine`, que ninguna página usa. Están en el historial.
+- **Archivos:** ninguno de la web. Decisión 96.
+
 ## 2026-12-26 · El asistente de prueba no da nada por hecho ni habla de clientes sin confirmar
 
 - **Estado:** en marcha desde el 26-12-2026 en la cuenta de ElevenLabs. La web no cambia: sigue en `1382c55`.
