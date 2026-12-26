@@ -9,6 +9,8 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 90. **El asistente se cambia en una copia, se prueba ahí y después pasa a la web.** En ElevenLabs se abre una rama sin tráfico, se hacen los cambios, se pasan las pruebas de conversación y se leen todas
     las respuestas; el aprobado automático no basta. Antes de unirla a Main se compara la configuración entera, para que solo cambie lo aprobado. Sus instrucciones no se copian en este repositorio, que es público.
+91. **El asistente de prueba no pide datos personales: da el WhatsApp y el correo.** Nadie recibe un aviso de lo que se escribe en el chat, así que un contacto que se deja ahí se pierde. Si algún día hace
+    falta que los recoja, antes tiene que haber un aviso que funcione, un plazo de conservación y el visto bueno de María. Y nunca dice que el chat no guarda lo que se escribe, porque sí lo guarda.
 
 ## 2026-12-25 · Trabajos de la portada
 

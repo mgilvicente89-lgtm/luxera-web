@@ -62,10 +62,11 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 28 | Plazo de conservación de las conversaciones. | [POR CONFIRMAR] |
 | 29 | Saludo solo en español. | [POR CONFIRMAR] |
 | 47 | Ajustes del asistente, en ElevenLabs: conversación más larga y despedida con WhatsApp, no hablar de posiciones, quitar el horario hasta confirmarlo (ver 14) y quitar los archivos adjuntos. | Hecho el 26-12-2026, con el sí de María |
-| 48 | El asistente ofrece «atención inmediata» por WhatsApp; la página de Contacto dice 24–48 h laborables. Decidir cuál de las dos vale. | [POR CONFIRMAR] |
+| 48 | El asistente ofrece «atención inmediata» por WhatsApp; la página de Contacto dice 24–48 h laborables. Decidir cuál de las dos vale. | Hecho el 26-12-2026, con el sí de María: el asistente ya no lo promete (`aaae77f`) |
 | 49 | El asistente nombra la fotografía con IA entre los servicios. No está entre los doce de la web. | [POR CONFIRMAR] |
 | 50 | El asistente atiende dos conversaciones a la vez. Con quince minutos, una ventana olvidada ocupa su sitio más rato que antes. | Vigilar: solo importa si crecen las visitas |
-| 51 | El nombre y el correo que alguien deje en el chat se quedan en ElevenLabs, sin aviso. Propuesta: que el asistente lleve al WhatsApp y al correo de LuXera en vez de pedirlos, y ajustar entonces la frase de la página de la prueba en los cinco idiomas. | [POR CONFIRMAR] |
+| 51 | El nombre y el correo que alguien deje en el chat se quedan en ElevenLabs, sin aviso. Propuesta: que el asistente lleve al WhatsApp y al correo de LuXera en vez de pedirlos, y ajustar entonces la frase de la página de la prueba en los cinco idiomas. | Hecho el 26-12-2026, con el sí de María (`aaae77f`) |
+| 52 | Una de las pruebas automáticas que el asistente trae en ElevenLabs espera que consiga el nombre y el correo. Desde el 26-12-2026 no los pide, así que esa prueba fallará. Cambiarla o quitarla. | [POR CONFIRMAR]. Sin prisa: no afecta a las visitas |
 
 ## Técnico, sin urgencia
 

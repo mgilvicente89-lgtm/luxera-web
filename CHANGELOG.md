@@ -5,6 +5,27 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-26 · El asistente de prueba da el WhatsApp y el correo, y no pide datos
+
+- **Estado:** publicado el 26-12-2026. Versión `aaae77f` en `main`; la anterior queda en `4336930`. El asistente, en marcha desde el mismo día en la cuenta de ElevenLabs.
+- **Aprobado por:** María, 26-12-2026: «Cambiar LuXy», a la pregunta «¿Cambio LuXy para que dé tu WhatsApp y tu correo en vez de pedir datos, sin prometer «atención inmediata», y publico en tu
+  web esa frase corregida en los cinco idiomas?».
+- **Qué pasaba:** el asistente pedía el nombre y el correo, pero nadie recibe un aviso cuando alguien los deja en el chat: quien los daba podía quedarse esperando. También prometía «atención inmediata»,
+  y la página de Contacto dice 24–48 horas laborables.
+- **Qué cambia en el asistente:**
+  - Da el WhatsApp y el correo para que escriba el visitante. No pide nombre, correo, teléfono ni otros datos.
+  - Si alguien deja sus datos o pide que le llamen, le dice que el chat no avisa al equipo y que es mejor que escriba.
+  - No promete respuesta inmediata. Si preguntan, dice 24–48 horas laborables.
+  - Si preguntan qué pasa con lo que se escribe, dice la verdad: lo guarda ElevenLabs y LuXera Digital puede leerlo.
+- **Qué cambia en la web:** una frase de «Prueba un asistente», en los cinco idiomas. Antes: «Puede pedirte el nombre y el email: son opcionales». Ahora: «No hace falta que des tu nombre ni tu email».
+- **Corregido por el camino:** en las primeras pruebas el asistente explicaba que no pide datos porque el chat «no los guarda», y no es verdad. La prueba automática lo daba por bueno; se vio al leer las
+  respuestas y se corrigió antes de ponerlo en marcha.
+- **Comprobado:** conversaciones de prueba en español, inglés y alemán, leídas una a una. Configuración comparada campo por campo: solo cambia lo aprobado. En directo, los cinco archivos son iguales a los
+  aprobados y la frase se lee bien en los cinco idiomas, sin errores ni archivos que falten.
+- **Sin comprobar:** una conversación real desde la web. Desde el entorno de trabajo no se llega a ElevenLabs. Tampoco se probaron conversaciones en neerlandés ni en francés.
+- **Volver atrás:** web, `4336930`. Asistente, en ElevenLabs, historial de la rama Main, versión `agtvrsn_4601marvwv3tepysq5p74s6bk39k`. La de ahora es `agtvrsn_3201marxd66yezxvvkadethfgq0v`.
+- **Archivos:** `_generador/textos/media_txt.py` y las cinco páginas de la prueba. Decisión 91. Hechos los pendientes 48 y 51; nuevo, el 52.
+
 ## 2026-12-26 · Ajustes del asistente de prueba (LuXy)
 
 - **Estado:** en marcha desde el 26-12-2026, en la cuenta de ElevenLabs. La web no cambia: sigue en la versión `4336930`.
