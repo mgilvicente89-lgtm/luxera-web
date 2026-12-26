@@ -61,7 +61,9 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 |---|---|---|
 | 28 | Plazo de conservación de las conversaciones: 90 días, también para las que ya había. | Hecho el 26-12-2026, aprobado por María |
 | 53 | Comprobar que ElevenLabs borra de verdad la primera conversación que cumple los 90 días. | El 26-02-2027 o después |
-| 29 | Saludo solo en español. | [POR CONFIRMAR] |
+| 29 | Saludo en el idioma de cada página. | Hecho el 26-12-2026, aprobado por María |
+| 54 | Reforzar en el asistente que no hable de «atraer» clientes: se le escapó en dos de cinco pruebas. | [POR CONFIRMAR] |
+| 55 | Avisos de la ventana que ElevenLabs solo da en inglés, en las cinco páginas (se corta la conexión, se acaba el tiempo). Traducirlos. | [POR CONFIRMAR]. Sin prisa |
 | 47 | Ajustes del asistente, en ElevenLabs: conversación más larga y despedida con WhatsApp, no hablar de posiciones, quitar el horario hasta confirmarlo (ver 14) y quitar los archivos adjuntos. | Hecho el 26-12-2026, con el sí de María |
 | 48 | El asistente ofrece «atención inmediata» por WhatsApp; la página de Contacto dice 24–48 h laborables. Decidir cuál de las dos vale. | Hecho el 26-12-2026, con el sí de María: el asistente ya no lo promete (`aaae77f`) |
 | 49 | El asistente nombra la fotografía con IA entre los servicios. No está entre los doce de la web. | [POR CONFIRMAR] |

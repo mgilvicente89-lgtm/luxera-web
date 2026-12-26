@@ -5,6 +5,22 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-26 · El asistente de prueba saluda en el idioma de cada página
+
+- **Estado:** publicado el 26-12-2026. Versión `1382c55` en `main`; la anterior queda en `a287f67`. Los saludos, en marcha desde el mismo día en la cuenta de ElevenLabs.
+- **Aprobado por:** María, 26-12-2026: «Saludo en cinco idiomas», a la pregunta «¿Hago que LuXy salude en el idioma de cada página de tu web?».
+- **Qué pasaba:** contestaba en el idioma de quien escribía, pero saludaba siempre en español, también en las páginas en inglés, alemán, neerlandés y francés.
+- **Qué cambia en el asistente:** tiene un saludo para cada idioma. El español no cambia y pasa a ser el idioma de base. Desde la página se le puede pedir el idioma, y nada más: ni el saludo ni las instrucciones.
+- **Qué cambia en la web:** la página le dice a la ventana del chat en qué idioma está. En las cuatro páginas que no son en español se quita la frase que decía que saluda en español, y los avisos pequeños de la
+  ventana («Copiado», «1 mensaje nuevo»…) van en el idioma de la página.
+- **Corregido por el camino:** en neerlandés y en francés, si la persona contestaba con una sola palabra («Restaurant»), el asistente se pasaba al español; ahora sigue en el idioma del saludo. Y al ser el español
+  el idioma de base, esos avisos pequeños habrían salido en español en las otras cuatro páginas; por eso los pone la página.
+- **Comprobado:** tras el saludo en alemán, neerlandés y francés, a «Restaurant» contesta en ese idioma. Con la ventana oficial y la configuración real, en las cinco páginas sale su saludo, en móvil y en ordenador,
+  y el chat entero, hasta la valoración, va en un solo idioma. En directo, los cinco archivos son iguales a los aprobados y ninguna página dice ya que saluda en español.
+- **Sin comprobar:** una conversación real abierta desde la web.
+- **Volver atrás:** primero la web, a `a287f67`; después, los saludos en ElevenLabs.
+- **Archivos:** `js/paginas.js`, `_generador/media.py`, `_generador/textos/media_txt.py` y las páginas del asistente en inglés, alemán, neerlandés y francés. Decisión 93. Hecho el pendiente 29; nuevos, el 54 y el 55.
+
 ## 2026-12-26 · Las conversaciones del asistente de prueba se borran a los 90 días
 
 - **Estado:** publicado el 26-12-2026. Versión `a287f67` en `main`; la anterior queda en `aaae77f`. El plazo, en marcha desde el mismo día en la cuenta de ElevenLabs.

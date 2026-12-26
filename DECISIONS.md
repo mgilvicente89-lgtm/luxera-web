@@ -14,6 +14,10 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 92. **Las conversaciones del asistente se conservan 90 días.** Da tiempo a leerlas y no se guardan datos más de lo necesario. En ElevenLabs hacen falta tres cosas a la vez: los días, borrar el texto y borrar
     el audio; solo con los días, el texto podría quedarse. Ese ajuste no se guarda en una rama: hay que ponerlo en Main. Si se cambia el plazo, se cambia también en `legal_txt.py` (apartados 2 y 5 y los cuatro
     resúmenes), y se comprueba en la ficha de una conversación que la fecha de borrado es la que dice la web.
+93. **El saludo del asistente está en ElevenLabs y la página solo dice el idioma.** Hay un saludo por idioma en la configuración del asistente, y la página le pasa el suyo (`override-language`, con el de `<html lang>`).
+Desde fuera se puede cambiar el idioma y nada más. El de base es el español: si algo falla, saluda en español. Los avisos pequeños de la ventana los da ElevenLabs en español; en los otros cuatro idiomas los pone la
+página (`WT2` y `WX2` en `_generador/media.py`). Al publicar va antes ElevenLabs y después la web; para volver atrás, al revés: si la página pide un idioma que el asistente no permite, el chat no arranca. No se ha
+subido `V`: quien tenga guardado el programa anterior ve el saludo en español diez minutos como mucho, y así no cambian las otras 536 páginas.
 
 ## 2026-12-25 · Trabajos de la portada
 
