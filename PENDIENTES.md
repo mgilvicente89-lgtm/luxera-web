@@ -13,7 +13,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 |---|---|---|
 | 1 | Aprobación expresa de María para publicar. | Hecho el 23-12-2026 |
 | 2 | Visto bueno a los colores claros y a los titulares nuevos. | Hecho: dado con la publicación |
-| 3 | Páginas legales: el nombre de la titular está puesto desde el 23-12-2026. Faltan NIF, dirección, registro si procede, juzgados, proveedor de correo y plazos de conservación. La dirección queda para siempre en el historial público del repositorio: confirmarla antes de subirla. Están publicadas con los huecos marcados, como en la web anterior. Después, revisión de un profesional. El titular se cambia en un solo sitio: `TITULAR`, en `_generador/textos/legal_txt.py`. | En espera: María enviará los datos cuando los tenga |
+| 3 | Páginas legales: el nombre de la titular está puesto desde el 23-12-2026. Faltan NIF, dirección, registro si procede, juzgados, proveedor de correo y los demás plazos de conservación (el del asistente ya está: 90 días). La dirección queda para siempre en el historial público del repositorio: confirmarla antes de subirla. Están publicadas con los huecos marcados, como en la web anterior. Después, revisión de un profesional. El titular se cambia en un solo sitio: `TITULAR`, en `_generador/textos/legal_txt.py`. | En espera: María enviará los datos cuando los tenga |
 | 4 | Destino de los formularios: WhatsApp y correo (así está) o HubSpot. | [POR CONFIRMAR] |
 | 5 | Permiso de los clientes que aparecen con nombre en Proyectos: dado por bueno por María al publicar. Falta el de las personas que salen en fotos y vídeos. | [POR CONFIRMAR] |
 | 6 | Borrar los archivos de la web antigua que ya no se usan (CSS y JS de la raíz, tipografías e imágenes). Siguen en línea y ninguna página los carga. | [POR CONFIRMAR] |
@@ -59,7 +59,8 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 
 | # | Pendiente | Estado |
 |---|---|---|
-| 28 | Plazo de conservación de las conversaciones. | [POR CONFIRMAR] |
+| 28 | Plazo de conservación de las conversaciones: 90 días, también para las que ya había. | Hecho el 26-12-2026, aprobado por María |
+| 53 | Comprobar que ElevenLabs borra de verdad la primera conversación que cumple los 90 días. | El 26-02-2027 o después |
 | 29 | Saludo solo en español. | [POR CONFIRMAR] |
 | 47 | Ajustes del asistente, en ElevenLabs: conversación más larga y despedida con WhatsApp, no hablar de posiciones, quitar el horario hasta confirmarlo (ver 14) y quitar los archivos adjuntos. | Hecho el 26-12-2026, con el sí de María |
 | 48 | El asistente ofrece «atención inmediata» por WhatsApp; la página de Contacto dice 24–48 h laborables. Decidir cuál de las dos vale. | Hecho el 26-12-2026, con el sí de María: el asistente ya no lo promete (`aaae77f`) |

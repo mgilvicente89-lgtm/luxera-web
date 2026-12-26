@@ -11,6 +11,9 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     las respuestas; el aprobado automático no basta. Antes de unirla a Main se compara la configuración entera, para que solo cambie lo aprobado. Sus instrucciones no se copian en este repositorio, que es público.
 91. **El asistente de prueba no pide datos personales: da el WhatsApp y el correo.** Nadie recibe un aviso de lo que se escribe en el chat, así que un contacto que se deja ahí se pierde. Si algún día hace
     falta que los recoja, antes tiene que haber un aviso que funcione, un plazo de conservación y el visto bueno de María. Y nunca dice que el chat no guarda lo que se escribe, porque sí lo guarda.
+92. **Las conversaciones del asistente se conservan 90 días.** Da tiempo a leerlas y no se guardan datos más de lo necesario. En ElevenLabs hacen falta tres cosas a la vez: los días, borrar el texto y borrar
+    el audio; solo con los días, el texto podría quedarse. Ese ajuste no se guarda en una rama: hay que ponerlo en Main. Si se cambia el plazo, se cambia también en `legal_txt.py` (apartados 2 y 5 y los cuatro
+    resúmenes), y se comprueba en la ficha de una conversación que la fecha de borrado es la que dice la web.
 
 ## 2026-12-25 · Trabajos de la portada
 

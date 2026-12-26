@@ -5,6 +5,23 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-26 · Las conversaciones del asistente de prueba se borran a los 90 días
+
+- **Estado:** publicado el 26-12-2026. Versión `a287f67` en `main`; la anterior queda en `aaae77f`. El plazo, en marcha desde el mismo día en la cuenta de ElevenLabs.
+- **Aprobado por:** María, 26-12-2026: «Borrar chats viejos», a la pregunta «¿Hago que los chats de LuXy se borren solos a los 90 días y lo pongo en tu página de privacidad?».
+- **Qué pasaba:** las conversaciones se guardaban sin fecha de borrado, y en la página de privacidad ese plazo estaba sin rellenar.
+- **Qué cambia en el asistente:** cada conversación se borra a los 90 días de empezar, texto y audio incluidos. Vale también para las que ya había. Hoy no se ha borrado ninguna: la primera
+  llega a su fecha el 26-02-2027.
+- **Qué cambia en la web:** solo `/privacidad/`. El plazo está en los apartados 2 y 5 y en los resúmenes en inglés, alemán, neerlandés y francés. Cambia la fecha de la página y el aviso pasa de 8 a 7 datos
+  por confirmar.
+- **Corregido por el camino:** con el plazo puesto, las opciones de borrar el texto y el audio seguían desactivadas, así que al cumplirse podía quedarse guardado el texto. Se vio al leer la ficha de una
+  conversación y se activaron antes de publicar la frase.
+- **Comprobado:** la fecha de borrado de la conversación más antigua y la de la más reciente son su inicio más 90 días, con texto y audio marcados. Las que había siguen enteras. En la configuración del asistente
+  solo cambia el plazo. En directo, la página es igual a la aprobada y las frases se leen en los cinco idiomas, en móvil y en ordenador, sin errores.
+- **Sin comprobar:** el borrado en sí, hasta que llegue la primera fecha. Queda en el pendiente 53.
+- **Volver atrás:** web, `aaae77f`. Asistente: el plazo se cambia en ElevenLabs, en el apartado de privacidad. Lo que ya se haya borrado no se recupera.
+- **Archivos:** `_generador/textos/legal_txt.py` y `privacidad/index.html`. Decisión 92. Hecho el pendiente 28; nuevo, el 53.
+
 ## 2026-12-26 · El asistente de prueba da el WhatsApp y el correo, y no pide datos
 
 - **Estado:** publicado el 26-12-2026. Versión `aaae77f` en `main`; la anterior queda en `4336930`. El asistente, en marcha desde el mismo día en la cuenta de ElevenLabs.
