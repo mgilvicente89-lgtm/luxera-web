@@ -63,7 +63,7 @@ if(P&&caja){
   bo.addEventListener('click',function(){
     if(puesto==='si'){es_.textContent=P.ya;return}
     puesto=null;bo.disabled=true;es_.textContent=P.abriendo;track('demo_asistente',{estado:'abre'});
-    var w=d.createElement('elevenlabs-convai');w.setAttribute('agent-id',id);w.setAttribute('default-expanded','true');w.setAttribute('placement','bottom-right');w.setAttribute('text-contents',JSON.stringify(P.t));
+    var w=d.createElement('elevenlabs-convai');w.setAttribute('agent-id',id);w.setAttribute('override-language',H.lang);w.setAttribute('default-expanded','true');w.setAttribute('placement','bottom-right');w.setAttribute('text-contents',JSON.stringify(P.t));
     var tope=setTimeout(falla,9000),s=d.createElement('script');s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;s.onerror=function(){clearTimeout(tope);falla()};d.head.appendChild(s);
     customElements.whenDefined('elevenlabs-convai').then(function(){clearTimeout(tope);puesto='si';H.classList.add('con-luxy');d.body.appendChild(w);bo.disabled=false;es_.textContent=P.ya})});
 }
