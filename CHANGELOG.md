@@ -18,7 +18,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   esos cuatro puntos. Con el programa oficial del chat y una conversación simulada, el botón de adjuntar no sale y la despedida se lee bien, con el enlace a WhatsApp, en ordenador y en móvil.
 - **Sin comprobar:** la despedida en una conversación real de quince minutos. Desde el entorno de trabajo no se llega a ElevenLabs.
 - **Volver atrás:** en ElevenLabs, historial de la rama Main, versión del 01-12-2026 (`agtvrsn_0601m8r5cdave26stajmkybqyhjy`). La de ahora es `agtvrsn_4601marvwv3tepysq5p74s6bk39k`.
-- **Archivos:** ninguno de la web. Decisión 90. Quedan los pendientes 48 a 50.
+- **Archivos:** ninguno de la web. Decisión 90. Quedan los pendientes 48 a 51.
 
 ## 2026-12-26 · Sale el primer artículo programado
 

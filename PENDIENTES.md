@@ -65,6 +65,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 48 | El asistente ofrece «atención inmediata» por WhatsApp; la página de Contacto dice 24–48 h laborables. Decidir cuál de las dos vale. | [POR CONFIRMAR] |
 | 49 | El asistente nombra la fotografía con IA entre los servicios. No está entre los doce de la web. | [POR CONFIRMAR] |
 | 50 | El asistente atiende dos conversaciones a la vez. Con quince minutos, una ventana olvidada ocupa su sitio más rato que antes. | Vigilar: solo importa si crecen las visitas |
+| 51 | El nombre y el correo que alguien deje en el chat se quedan en ElevenLabs, sin aviso. Propuesta: que el asistente lleve al WhatsApp y al correo de LuXera en vez de pedirlos, y ajustar entonces la frase de la página de la prueba en los cinco idiomas. | [POR CONFIRMAR] |
 
 ## Técnico, sin urgencia
 
