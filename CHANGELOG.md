@@ -17,7 +17,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   el idioma de base, esos avisos pequeños habrían salido en español en las otras cuatro páginas; por eso los pone la página.
 - **Comprobado:** tras el saludo en alemán, neerlandés y francés, a «Restaurant» contesta en ese idioma. Con la ventana oficial y la configuración real, en las cinco páginas sale su saludo, en móvil y en ordenador,
   y el chat entero, hasta la valoración, va en un solo idioma. En directo, los cinco archivos son iguales a los aprobados y ninguna página dice ya que saluda en español.
-- **Sin comprobar:** una conversación real abierta desde la web.
+- **Comprobado con el servicio de verdad:** abierto en las cinco páginas de la web, cada una con su saludo. En la alemana se escribió un mensaje («Restaurant»): contesta en alemán y el cierre sale en alemán.
+- **Visto en esa conversación:** contestó solo con tres botones, sin una frase delante. En las pruebas anteriores con la misma palabra sí la escribía. No se ha tocado: queda en el pendiente 54.
 - **Volver atrás:** primero la web, a `a287f67`; después, los saludos en ElevenLabs.
 - **Archivos:** `js/paginas.js`, `_generador/media.py`, `_generador/textos/media_txt.py` y las páginas del asistente en inglés, alemán, neerlandés y francés. Decisión 93. Hecho el pendiente 29; nuevos, el 54 y el 55.
 
