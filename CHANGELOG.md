@@ -5,6 +5,22 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-26 · El asistente de prueba escribe siempre una frase y no habla de atraer clientes
+
+- **Estado:** en marcha desde el 26-12-2026 en la cuenta de ElevenLabs. La web no cambia: sigue en `1382c55`.
+- **Aprobado por:** María, 26-12-2026: «Reforzar LuXy», a la pregunta «¿Cambio las instrucciones de LuXy para que siempre escriba una frase antes de los botones y nunca hable de atraer clientes?».
+- **Qué pasaba:** en la conversación de prueba desde la web contestó solo con tres botones. La herramienta de ElevenLabs que los enseña lleva un hueco para el mensaje, y el asistente lo había dejado vacío. Además,
+  en dos de cinco pruebas dijo que un servicio sirve «para atraer» clientes.
+- **Qué cambia:** solo las instrucciones. Cada respuesta lleva un mensaje escrito, también cuando hay botones. Y no dice que LuXera atrae, capta o consigue clientes, en ninguno de los cinco idiomas, ni en sus
+  preguntas ni en los botones: habla de trabajar la visibilidad.
+- **Comprobado en la copia:** cuatro conversaciones abiertas desde las páginas en alemán, español, francés y neerlandés, seis respuestas en total, una de ellas tras pulsar un botón. En todas hay una frase antes de
+  los botones, en el idioma de la página, y ninguna de las palabras que se querían quitar. A «Quiero atraer más pacientes» contesta con la visibilidad en Google.
+- **Comprobado con la versión en marcha:** un mensaje en la página en inglés, con el mismo resultado. Saludos, idiomas, plazo de 90 días, límites y webs permitidas siguen igual.
+- **Sin comprobar:** conversaciones más largas. ElevenLabs no tiene un ajuste que obligue a escribir la frase: depende de que el asistente siga las instrucciones.
+- **Visto en esas conversaciones:** a veces da por hecho cosas que la persona no ha dicho, como que su hotel está en Marbella. No se ha tocado: queda en el pendiente 56.
+- **Volver atrás:** en ElevenLabs, a la versión anterior del asistente.
+- **Archivos:** ninguno de la web. Decisión 94. Hecho el pendiente 54; nuevo, el 56.
+
 ## 2026-12-26 · El asistente de prueba saluda en el idioma de cada página
 
 - **Estado:** publicado el 26-12-2026. Versión `1382c55` en `main`; la anterior queda en `a287f67`. Los saludos, en marcha desde el mismo día en la cuenta de ElevenLabs.

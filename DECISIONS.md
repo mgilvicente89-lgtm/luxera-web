@@ -18,6 +18,9 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 Desde fuera se puede cambiar el idioma y nada más. El de base es el español: si algo falla, saluda en español. Los avisos pequeños de la ventana los da ElevenLabs en español; en los otros cuatro idiomas los pone la
 página (`WT2` y `WX2` en `_generador/media.py`). Al publicar va antes ElevenLabs y después la web; para volver atrás, al revés: si la página pide un idioma que el asistente no permite, el chat no arranca. No se ha
 subido `V`: quien tenga guardado el programa anterior ve el saludo en español diez minutos como mucho, y así no cambian las otras 536 páginas.
+94. **Lo que el asistente contesta con botones se prueba con conversaciones de verdad.** Las pruebas automáticas de ElevenLabs no enseñan los botones, así que no avisan si falta la frase. Para probar una copia sin
+ponerla en marcha se pide a ElevenLabs una dirección firmada de esa rama y se abre en la ventana oficial, desde la página de la web, solo en el navegador de pruebas. Esa dirección es una credencial: no se guarda ni se
+copia aquí. Como no hay un ajuste que obligue a escribir la frase, la regla va en las instrucciones generales y en el paso de la conversación donde salen los botones.
 
 ## 2026-12-25 · Trabajos de la portada
 
