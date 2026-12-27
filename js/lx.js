@@ -128,7 +128,20 @@ if(vs.length&&W.IntersectionObserver){var iv=new IntersectionObserver(function(e
     b.addEventListener('click',function(){if(v.dataset.pa){delete v.dataset.pa;v.play()}else{v.dataset.pa=1;v.pause()}pinta()});pinta();t.appendChild(b)})}
 
 /* ---------- comparador antes / después ---------- */
-$$('.cmp').forEach(function(c){var i=$('input',c);function u(){c.style.setProperty('--c',i.value+'%')}i.addEventListener('input',u);i.addEventListener('change',function(){track('comparador',{valor:+i.value})});u()});
+/* se arrastra desde cualquier punto; con el dedo, solo si el gesto va de lado. La primera vez que se ve, la línea baja sola hasta la mitad */
+$$('.cmp').forEach(function(c){var i=$('input',c),id=0,x0=null,mv=0,tm=0;
+  function u(x){c.style.setProperty('--c',x+'%');c.classList.toggle('x0',x<18);c.classList.toggle('x1',x>82)}
+  function para(){clearTimeout(tm);cancelAnimationFrame(id)}
+  function fin(){track('comparador',{valor:Math.round(i.value)})}
+  function a(e){var r=c.getBoundingClientRect(),x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));i.value=x;u(x)}
+  i.addEventListener('input',function(){para();u(+i.value)});i.addEventListener('change',fin);
+  c.addEventListener('pointerdown',function(e){if(e.button)return;para();x0=e.clientX;mv=e.pointerType!=='touch';if(mv){c.setPointerCapture(e.pointerId);a(e)}});
+  c.addEventListener('pointermove',function(e){if(x0===null)return;if(!mv&&Math.abs(e.clientX-x0)<5)return;mv=1;a(e)});
+  c.addEventListener('pointerup',function(e){if(x0===null)return;a(e);x0=null;fin()});
+  c.addEventListener('pointercancel',function(){x0=null});
+  if(quieto||!W.IntersectionObserver)return u(+i.value);
+  u(100);new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();if(x0!==null)return;
+    tm=setTimeout(function(){var t0=0;id=requestAnimationFrame(function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1600),q=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;u(100-50*q);if(p<1)id=requestAnimationFrame(f)})},450)},{threshold:.5}).observe(c)});
 
 /* ---------- mensajes: WhatsApp, email o CRM ---------- */
 var LX=W.LX=W.LX||{};
