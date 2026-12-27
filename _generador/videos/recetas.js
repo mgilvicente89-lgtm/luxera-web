@@ -52,7 +52,7 @@ V['06']={esc:[
 V['07']={esc:[
  {z:'av',a:0,b:90,el:[LO(),{z:'tar',x:18,y:750,w:684,h:402,a:-20,ta:2,pie:62,ph:36,i:'asistentes',is:200,k:'ChatGPT',fk:30,t:'4 claves para|mejores|respuestas',fs:50}]},
  {z:'fs',a:90,b:240,bg:66,by:-60,bdy:-30,el:[TI('Dale cuatro|cosas',{y:84,a:91}),FI(312,176,'guia','Contexto','Qué pasa y quién eres',118),FI(502,176,'publicidad','Objetivo','Qué quieres conseguir',139),FI(692,176,'redes','Público','A quién va dirigido',153),FI(882,176,'pluma','Formato','Cómo lo quieres recibir',171)]},
- {z:'av',a:240,b:307,el:[{z:'tar',x:120,y:930,w:480,h:156,al:'c',k:'Comenta',fk:28,t:'PLANTILLA',fs:54,gap:4,pv:14,ta:250},{z:'logo',x:592,y:1112,w:122,h:140,r:32,lw:94}]}]};
+ {z:'av',a:240,b:307,el:[{z:'tar',x:120,y:930,w:480,h:156,al:'c',k:'Comenta',fk:28,t:'PLANTILLA',fs:54,gap:4,pv:14,ta:250},{z:'logo',x:592,y:1112,w:122,h:140,r:32,lw:94,sin:false},LO(40,44,{sin:true})]}]};
 
 V['08']={esc:[
  {z:'ini',a:0,b:50,t:'Premium no es|decoración'},
