@@ -200,15 +200,16 @@ V['31']={esc:[
 
 /* Miami (Sobre nosotros): se rehace con las fotos reales que ya están en la web; del original solo quedan la voz, la música y las tomas sin rótulos.
    Sin subtítulos incrustados: la página ya los pone en cada idioma. 24 fotogramas por segundo. */
+const AVI=(y,a,b)=>({z:'chip',x:360,al:'c',y,t:'Avatar de María, hecho con IA',fs:26,h:58,ph:26,tono:'c',a,b});
 const MI='/w/assets/autoridad/',FO=(img,pos,a,b,q={})=>({z:'foto',x:60,y:330,w:600,h:740,img:MI+img+'-miami.webp',pos,a,b,...q});
 V.miami={subs:null,esc:[
- {z:'fs',a:0,b:120,bg:102,by:-60,bdy:-30,el:[TI('Miami',{fs:118,y:84,t2:'LuXera Digital presenta',fs2:34,a:-20}),{z:'foto',x:60,y:330,w:600,h:640,sx:0,sy:36,sw:720,fr:58,a:-20,b:70},{z:'foto',x:60,y:330,w:600,h:640,sx:0,sy:90,sw:720,fa:64,fb:118,a:63}]},
- {z:'fs',a:120,b:255,bg:60,by:-70,bdy:-26,el:[TI('18 de|noviembre',{y:84,fs:84,t2:'Miami, Florida',fs2:34}),{z:'foto',x:60,y:366,w:600,h:720,sx:0,sy:20,sw:720,fa:121,fb:253,a:120,zo:0}]},
+ {z:'fs',a:0,b:120,bg:102,by:-60,bdy:-30,el:[TI('Miami',{fs:118,y:84,t2:'LuXera Digital presenta',fs2:34,a:-20}),{z:'foto',x:60,y:330,w:600,h:640,sx:0,sy:36,sw:720,fr:58,a:-20,b:70},{z:'foto',x:60,y:330,w:600,h:640,sx:0,sy:90,sw:720,fa:64,fb:118,a:63},AVI(888,66)]},
+ {z:'fs',a:120,b:255,bg:60,by:-70,bdy:-26,el:[TI('18 de|noviembre',{y:84,fs:84,t2:'Miami, Florida',fs2:34}),{z:'foto',x:60,y:366,w:600,h:720,sx:0,sy:20,sw:720,fa:121,fb:253,a:120,zo:0},AVI(1004,128)]},
  {z:'fs',a:255,b:360,bg:84,by:-60,bdy:-30,el:[TI('Una cita|muy especial',{y:84,fs:84,t2:'Miami · 18.11',fs2:34}),FO('vilma-ai','50% 40%',255,390,{y:366,h:720,esp:1})]},
  {z:'fs',a:360,b:552,bg:36,by:-60,bdy:-34,el:[TI('Una masterclass|con Vilma Núñez',{y:84,fs:66,t2:'Marketing · Negocios · Innovación',fs2:32}),FO('aula','30% 50%',360,464,{x:30,y:380,w:660,h:560}),{...FO('','50% 40%',457,582,{y:340,h:740}),img:MI+'taller-miami-2.webp'}]},
  {z:'fs',a:552,b:706,bg:18,by:-70,bdy:-24,el:[TI('Entre los mejores,|aprende de los mejores',{y:84,fs:54}),FO('certificado','50% 30%',552,736,{y:290,h:790})]},
  {z:'fs',a:706,b:849,bg:48,by:-60,bdy:-40,el:[TI('Learn',{y:90,fs:112,a:706,b:749}),TI('Connect',{y:90,fs:112,a:753,b:802}),TI('Evolve',{y:90,fs:112,a:806,b:875}),FO('aula','92% 50%',706,758,{y:290,h:790}),FO('ponencia','56% 40%',751,811,{y:290,h:790}),FO('certificado','50% 50%',804,879,{y:290,h:790,zb:1.6,or:'57% 72%'})]},
- {z:'fs',a:849,b:935,bg:66,by:-70,bdy:-26,el:[TI('Siempre|en evolución',{y:84,fs:84,t2:'LuXera Digital',fs2:34}),{z:'foto',x:60,y:366,w:600,h:720,sx:0,sy:20,sw:720,fa:856,fb:933,a:849,zo:0}]},
+ {z:'fs',a:849,b:935,bg:66,by:-70,bdy:-26,el:[TI('Siempre|en evolución',{y:84,fs:84,t2:'LuXera Digital',fs2:34}),{z:'foto',x:60,y:366,w:600,h:720,sx:0,sy:20,sw:720,fa:856,fb:933,a:849,zo:0},AVI(1004,857)]},
  {z:'fs',a:935,b:1002,bg:78,by:-60,bdy:-30,el:[TI('Learn. Connect.|Evolve.',{y:84,fs:78}),{z:'foto',x:30,y:360,w:660,h:488,sx:0,sy:300,sw:720,fa:938,fb:1000,a:935,zo:0}]},
  {z:'fin',a:1002,b:1087,t:'Miami · 18 de noviembre',t2:'con Vilma Núñez',fs:42}]};
 

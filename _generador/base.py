@@ -1,10 +1,10 @@
 """Piezas comunes: rutas entre idiomas, cabecera, menús, pie, cierre, imágenes y datos estructurados."""
-import json,os,re,html,sys,datetime
+import json,os,re,html,sys,datetime,hashlib
 AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys.path.insert(0,AQUI+'/textos')
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='10'; HOY=datetime.date(2026,12,24)
+DOM='https://luxera-digital.es'; V='10'; HOY=datetime.date(2026,12,27)
 VOG='3'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
@@ -289,12 +289,26 @@ def largas(h,l):
     def t(m): return m.group(1)+re.sub(r'(>|^)([^<]+)',lambda n:n.group(1)+r.sub(p,n.group(2)),m.group(2))+m.group(3)
     tr=re.split(r'(<(?:script|style)\b[\s\S]*?</(?:script|style)>)',h)
     return ''.join(x if i%2 else re.sub(r'(<h[1-4]\b[^>]*>)([\s\S]*?)(</h[1-4]>)',t,x) for i,x in enumerate(tr))
+# fecha de cada página: solo cambia cuando cambia lo que se lee en ella (título, descripción, texto y enlaces), no con los estilos ni con la cabecera
+FECHAS_=RAIZ+'/_generador/contenido/fechas.json'
+FE=json.load(open(FECHAS_,encoding='utf-8')) if os.path.exists(FECHAS_) else {}
+def huella(h):
+    m=re.search(r'<main.*?</main>',h,re.S); t=re.sub(r'<(script|style|svg)\b.*?</\1>',' ',m[0] if m else h,flags=re.S)
+    q=[x[1] for x in re.finditer(r'(?:<title>|<meta name="description" content=")([^<"]*)',h)]+sorted(set(re.findall(r'href="([^"]+)"',t)))
+    return hashlib.sha1(re.sub(r'\s+',' ',html.unescape('|'.join(q)+re.sub(r'<[^>]+>',' ',t)).replace('\u00ad','')).encode()).hexdigest()[:12]
+def fecha(url,h):
+    n=huella(h)
+    if url not in FE or FE[url][0]!=n: FE[url]=[n,str(HOY)]
+    return FE[url][1]
+def guarda_fechas():
+    with open(FECHAS_,'w',encoding='utf-8') as f: f.write('{\n'+',\n'.join(f'{json.dumps(k,ensure_ascii=False)}:{json.dumps(v)}' for k,v in sorted(FE.items()) if k in TODAS)+'\n}\n')
 def escribe(url,h):
     l=url[1:3] if url[3:4]=='/' else 'es'
     h=dos(h,l)
     if l=='fr': h=frances(h)
     h=encaja(h,l)
     if url[:4] in ('/de/','/nl/'): h=largas(h,url[1:3])
+    f=fecha(url,h); h=re.sub(r'@@MOD:([\d-]+)@@',lambda m:max(f,m[1]),h)
     p=RAIZ+(url+'index.html' if url.endswith('/') else url); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(h)
 # ---------- piezas de contenido ----------
 def cab(h,p='',dos=False,tag='h2',ide=''): return f'<div class="cab{" dos" if dos else ""}" data-ap><{tag}{f" id={ide}" if ide else ""}>{e(h)}</{tag}>{f"<p>{p}</p>" if p else ""}</div>'

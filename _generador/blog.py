@@ -93,7 +93,7 @@ def post(s,l):
     c+=faq(l,[(a,e(x)) for a,x in q])
     c+=f'<section class="s a" data-z="mas"><div class="w">{cab(b_("mas",l))}<ul class="tcs">{"".join(ficha(p,l) for p in otros(s))}</ul><p class="bl-t">{enl(b_("todos",l),r("/blog/",l))}</p></div></section>'
     c+=cierre(l)
-    ld=[{'@type':'BlogPosting','@id':DOM+url+'#articulo','headline':h1(s,l)[:110],'description':d,'inLanguage':l,'datePublished':cuando(s),'dateModified':max(str(HOY),cuando(s)),'wordCount':np,'articleSection':b_('t-'+BM[s][0],l),'mainEntityOfPage':{'@id':DOM+url+'#page'},'author':{'@id':DOM+'/#org'},'publisher':{'@id':DOM+'/#org'},'image':DOM+OG_(s)}]
+    ld=[{'@type':'BlogPosting','@id':DOM+url+'#articulo','headline':h1(s,l)[:110],'description':d,'inLanguage':l,'datePublished':cuando(s),'dateModified':f'@@MOD:{cuando(s)}@@','wordCount':np,'articleSection':b_('t-'+BM[s][0],l),'mainEntityOfPage':{'@id':DOM+url+'#page'},'author':{'@id':DOM+'/#org'},'publisher':{'@id':DOM+'/#org'},'image':DOM+OG_(s)}]
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,ld),js=js_paginas(),cine=BM[s][3],og=OG_(s),og_tipo='article')
 DC=('Copiado. Pégalo donde quieras.','Copied. Paste it wherever you like.','Kopiert. Fügen Sie den Text ein, wo Sie möchten.','Gekopieerd. Plak de tekst waar je wilt.','Copié. Collez le texte où vous voulez.')
 def OG_(s): p=f'/assets/og/{BM[s][1].replace("m:","")}.jpg'; return p if existe(p) else '/assets/og/luxera-digital.jpg'

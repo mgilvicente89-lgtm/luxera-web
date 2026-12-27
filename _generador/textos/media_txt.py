@@ -35,7 +35,7 @@ M={
 'v-cp':('Los hacemos con IA, sin sesiones de grabación, en el idioma de tus clientes y siempre diciendo que son IA.','We make them with AI, with no filming sessions, in your clients’ language and always labelled as AI.','Wir erstellen sie mit KI, ohne Drehtage, in der Sprache Ihrer Kunden und immer als KI gekennzeichnet.','We maken ze met AI, zonder filmdagen, in de taal van je klanten en altijd herkenbaar als AI.','Nous les créons avec l’IA, sans tournage, dans la langue de vos clients et toujours signalées comme IA.'),
 'v-cb':('Ver cómo los hacemos','See how we make them','So entstehen sie','Zo maken we ze','Voir comment nous les faisons'),
 'v-es-t':('ideas en español','ideas in Spanish','Ideen auf Spanisch','ideeën in het Spaans','idées en espagnol'),
-'v-mi':('Incluye el avatar de María, creado con IA','Includes María’s avatar, made with AI','Mit Marías Avatar, erstellt mit KI','Met de avatar van María, gemaakt met AI','Avec l’avatar de María, créé avec l’IA'),
+'v-mi':('El vídeo incluye el avatar de María, creado con IA.','The video includes María’s avatar, made with AI.','Das Video zeigt Marías Avatar, erstellt mit KI.','In de video zie je de avatar van María, gemaakt met AI.','La vidéo montre l’avatar de María, créé avec l’IA.'),
 'v-al':('Avatar de María, creado con IA','María’s avatar, made with AI','Marías Avatar, erstellt mit KI','Avatar van María, gemaakt met AI','Avatar de María, créé avec l’IA'),
 # ---------- prueba un asistente ----------
 'd-t':('Prueba un asistente de IA en directo','Try an AI assistant live','KI-Assistent live testen','Probeer een AI-assistent live','Essayez un assistant IA en direct'),

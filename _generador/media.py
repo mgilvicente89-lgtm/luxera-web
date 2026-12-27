@@ -25,7 +25,7 @@ def vtt():
     for k,c in DICE.items():
         for l in IDI: open(f'{RAIZ}/assets/videos/subs/{k}-{l}.vtt','w',encoding='utf-8').write('WEBVTT\n\n'+'\n\n'.join(f'{h(x[0])} --> {h(x[1])}\n{x[2+("es","en","de","nl","fr").index(l)]}' for x in c)+'\n')
 def frases(k,l): return [[x[0],x[2+('es','en','de','nl','fr').index(l)]] for x in DICE[k]]
-def poster(k,ya=False): return f'<picture><source type="image/avif" srcset="/assets/v3/vid/{k}.avif"><img src="/assets/v3/vid/{k}.webp" width="480" height="854" alt="" {"" if ya else "loading=lazy "}decoding="async"></picture>'
+def poster(k,ya=False): return f'<picture><source type="image/avif" srcset="/assets/v3/vid/{k}.avif"><img src="/assets/v3/vid/{k}.webp" width="600" height="1067" alt="" {"" if ya else "loading=lazy "}decoding="async"></picture>'
 def videos(l):
     vtt(); es='/videos/'; url=r(es,l); m=camino(l,(None,u('videos',l))); t,d=tit(m_('v-t',l)),m_('v-d',l); O=orden(l)
     bola=(f'<div class="bv"><button class="bv-b" type="button" data-vid="{O[0]}" aria-label="{e(m_("v-ver",l))}: {e(V[O[0]]["t"][l])}"><span class="bv-c"><video data-v="/assets/v3/vid/hola.mp4" poster="/assets/v3/vid/hola.webp" width="600" height="600" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>{esf("astro","(max-width:899px) 78vw, 40vw",True)}<span class="bv-p">{PLAY}</span></button>'

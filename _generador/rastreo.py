@@ -5,7 +5,7 @@ FUERA=set()   # páginas noindex: las apunta pagina()
 def mapa_sitio(urls):
     'todas las páginas indexables, con la fecha del último cambio'
     o=sorted(urls,key=lambda x:(x!='/',bool(re.match(r'/(en|de|nl|fr|ru)/',x)),x))
-    open(RAIZ+'/sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM+x}</loc><lastmod>{HOY}</lastmod></url>\n' for x in o)+'</urlset>\n'); return len(o)
+    open(RAIZ+'/sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM+x}</loc><lastmod>{FE[x][1]}</lastmod></url>\n' for x in o)+'</urlset>\n'); guarda_fechas(); return len(o)
 BOTS=('GPTBot','OAI-SearchBot','ChatGPT-User','PerplexityBot','ClaudeBot','Claude-SearchBot','Google-Extended','Applebot-Extended','CCBot')
 def robots():
     n='Disallow: /_generador/\nDisallow: /audit-api/\n'

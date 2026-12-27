@@ -12,7 +12,8 @@ from proyectos import proy,movil,visual,foto
 from sectores import tarjetas
 def n_(k,l): return NT[k][ix(l)]
 def tx(n): return n.get_text(' ',strip=True)
-MIA=(('certificado-miami',825,1100),('taller-miami-1',750,1000),('ponencia-miami',750,1000),('vilma-ai-miami',750,1000),('aula-miami',1200,900),('taller-miami-2',750,1000))
+MIA_AL=('certificado-miami','taller-miami-1','ponencia-miami','vilma-ai-miami','aula-miami','taller-miami-2')   # orden de los textos alternativos heredados
+MIA=(('certificado-miami',825,1100,''),('ponencia-miami',750,1000,''),('vilma-ai-miami',750,1000,'esp'),('taller-miami-2',750,1000,''),('aula-miami',1200,900,'anc'))   # taller-miami-1 fuera: en el portátil se ve el logo antiguo
 AG={'es':('una firma digital con sede','una agencia de marketing digital e inteligencia artificial con sede'),'en':('a digital firm based','a digital marketing and AI agency based'),'de':('einer digitalen Firma mit Sitz','einer Agentur für digitales Marketing und KI mit Sitz'),'nl':('een digitaal bureau gevestigd','een bureau voor digitale marketing en AI, gevestigd'),'fr':('une maison digitale basée','une agence de marketing digital et d’IA basée')}
 ROL=(('equis',('redes','video')),('asistentes',()),('web',('web','apps','tienda')),('cita',()),('video',('video','redes')),('seo',('seo','publicidad','auditoria')))
 def retrato(l):
@@ -26,9 +27,9 @@ def sobre(l):
         ch=chips([(rs(z,l),ns(z,l)) for z in sv]) if sv else ''.join(f'<li class="chip" lang="{z}">{z.upper()}</li>' for z in IDI) if k=='asistentes' else chips([(r('/contacto/',l),u('contacto',l)),(r('/planes/',l),u('planes',l))])
         rs_+=f'<li class="vd rol">{esfp(k)}<h3>{e(n)}</h3><ul class="chs">{ch}</ul></li>'
     cr=W.find(class_='who-cred'); ci=[tx(z) for z in cr.find_all('li')]; mv=W.find(class_='who-media'); al=[i['alt'].replace("'",'’') for i in mv.find_all('img')]; cap=tx(mv.find('figcaption')); av=mv.video['aria-label']
-    ga=[f'<li><img src="/assets/autoridad/{k}-w600.webp" srcset="/assets/autoridad/{k}-w600.webp 600w,/assets/autoridad/{k}.webp {w}w" sizes="(max-width:899px) 62vw, 21vw" width="{w}" height="{h}" alt="{e(a)}" loading="lazy" decoding="async"></li>' for (k,w,h),a in zip(MIA,al)]
+    al=dict(zip(MIA_AL,al)); ga=[f'<li{f" class={c_}" if c_ else ""}><img src="/assets/autoridad/{k}-w600.webp" srcset="/assets/autoridad/{k}-w600.webp 600w,/assets/autoridad/{k}.webp {w}w" sizes="(max-width:899px) 62vw, {43 if c_=="anc" else 21}vw" width="{w}" height="{h}" alt="{e(al[k])}" loading="lazy" decoding="async"></li>' for k,w,h,c_ in MIA]
     pis=''.join(f'<track kind="{"captions" if z=="es" else "subtitles"}" srclang="{z}" label="{NL[z]}" src="/assets/videos/subs/miami-{z}.vtt"{" default" if z==l!="es" else ""}>' for z in dict.fromkeys((l,'es')))
-    vi=f'<li class="gal-v"><video controls playsinline preload="none" poster="/assets/autoridad/video-poster.webp" width="478" height="850" aria-label="{e(av)}"><source src="/assets/autoridad/masterclass-miami.mp4" type="video/mp4">{pis}</video><p>{e(MT["v-mi"][ix(l)])}</p></li>'
+    vi=f'<li class="gal-v"><video controls playsinline preload="none" poster="/assets/autoridad/video-poster.webp" width="720" height="1280" aria-label="{e(av)}"><source src="/assets/autoridad/masterclass-miami.mp4" type="video/mp4">{pis}</video></li>'
     S=B[3]; no=[tx(z) for z in S.find(class_='no').find_all('li')]; ye=[tx(z) for z in S.find(class_='yes').find_all('li')]
     ar=W.find(class_='sp-tr').find_all(class_='sp-g'); q=[(a,e(z)) for a,z in n_('so-q',l)]
     ac=''.join(f'<details class="fq"><summary>{e(AREAS[l][i] if l in AREAS else tx(g.h4))}</summary><div>{lis([e(tx(z).rstrip(".")) for z in g.find_all("li")])}</div></details>' for i,g in enumerate(ar))
@@ -36,7 +37,7 @@ def sobre(l):
        +f'<section class="s m" data-z="maria"><div class="w bio"><div data-ap><h2>{e(n_("so-yo",l))}</h2><p class="eb">{e(n_("so-ca",l))}</p></div><div class="tx" data-ap><p class="en1">{e(ps[0])}</p><p>{e(ps[1])}</p><p>{e(ps[3])}</p></div></div></section>'
        +f'<section class="s a" data-z="estandar"><div class="w std"><div data-ap><h2 class="eb">{e(tx(S.h2))}</h2><ul class="std-n">{"".join(f"<li>{e(z)}</li>" for z in no)}</ul></div><div><p class="eb" data-ap>{e(n_("so-si",l))}</p><ul class="std-s" style="--k:{ancho(" ".join(ye))+.15:.2f}">{"".join(f"<li data-ap style={chr(34)}--i:{i}{chr(34)}>{e(z)}</li>" for i,z in enumerate(ye))}</ul></div></div></section>'
        +f'<section class="s" data-z="equipo"><div class="w">{cab(n_("so-eq",l),e(ps[2]),True)}<ul class="ent" data-ap>{rs_}</ul></div></section>'
-       +f'<section class="s m m2" data-z="formacion"><div class="w"><div class="cab dos" data-ap><h2>{e(tx(cr.h3))}</h2><p>{e(ci[0])}. {e(ci[1])}</p></div><ul class="gal" data-ap>{"".join(ga[:3]+[vi]+ga[3:])}</ul><div class="gal-p" data-ap><p>{e(cap)}</p>{lis([e(tx(cr.find(class_="cr-n"))),e(ci[2]),e(ci[3].rstrip("."))])}</div></div></section>'
+       +f'<section class="s m m2" data-z="formacion"><div class="w"><div class="cab dos" data-ap><h2>{e(tx(cr.h3))}</h2><p>{e(ci[0])}. {e(ci[1])}</p></div><ul class="gal" data-ap>{vi+"".join(ga)}</ul><div class="gal-p" data-ap><div><p>{e(cap)}</p><p class="nota">{e(MT["v-mi"][ix(l)])}</p></div>{lis([e(tx(cr.find(class_="cr-n"))),e(ci[2]),e(ci[3].rstrip("."))])}</div></div></section>'
        +f'<section class="s" data-z="areas"><div class="w fqg">{cab(n_("so-ar",l))}<div class="fqs" data-ap>{ac}</div></div></section>'
        +resenas(l,P[l],'s m')
        +faq(l,q)
