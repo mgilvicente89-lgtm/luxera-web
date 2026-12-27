@@ -5,6 +5,29 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-27 · Vídeos con el logo y las letras de ahora, y retratos con IA
+
+- **Estado:** preparado en la rama de trabajo. Sin publicar: falta el sí de María.
+- **Pedido por:** María, 27-12-2026: «revisa todos los vídeos y hazlos bien. Quita el logo antiguo de todos lados y las tipografías de antes con todo lo nuevo en los vídeos» y «Hago retratos IA».
+- **Vídeos:** rehechos los 30 de la página de vídeos y el de Miami de «Sobre nosotros». Fuera el logo dorado antiguo, las letras de antes y los subtítulos pegados a la imagen. Dentro: el logo de la web, Syne en los
+  titulares, Inter en los subtítulos, y los colores y las esferas de la web. María sale igual: no se ha tocado su cara, su cuerpo ni su voz. El audio es el mismo, bit a bit, y cada vídeo dura lo mismo que antes.
+  En el 27 había además una hoja en la pared con la letra de antes: queda en blanco.
+- **Subtítulos:** cada palabra se ilumina cuando se dice, con el tiempo medido en el audio.
+- **Miami:** montado de nuevo con las fotos reales del evento, a 720 × 1280 (antes, 478 × 850). Los subtítulos en los cinco idiomas siguen siendo los de la página. Donde sale el avatar pone «Avatar de María, hecho con IA».
+- **Portadas:** nuevas las 30 y la de Miami, sacadas de los vídeos nuevos, más grandes que las anteriores y todas con el logo de ahora.
+- **Página de vídeos:** el título, el idioma y la duración van debajo de la portada, con el botón al lado. Antes iban encima y tapaban el logo y las letras del vídeo.
+- **Galería de «Sobre nosotros»:** sale una foto del taller en la que se veía el logo antiguo en la pantalla del portátil. Hay otra casi igual, que se queda. El vídeo va el primero, en el hueco alto y sin recortar, y la foto del
+  aula ocupa dos huecos. El aviso del avatar pasa de estar encima del vídeo a ir dentro de él y al pie, en los cinco idiomas.
+- **Retratos con IA:** sección nueva en «Vídeo, foto y avatares con IA», en los cinco idiomas: qué manda el cliente, qué recibe, permiso por escrito de cada persona y la última palabra para quien sale. Cuatro escenas de María,
+  sacadas de sus propios vídeos y rotuladas «Con IA». Cambian también la entrada de la página, una tarjeta, una pregunta frecuente, de qué depende el precio (sin cifras), la línea de consultores y el orientador.
+- **Mapa del sitio:** cada página lleva la fecha de su último cambio de verdad. Antes llevaban todas la misma (pendiente 58).
+- **Comprobado:** los 31 vídeos tienen los mismos fotogramas, la misma duración y el mismo audio que los originales. Lectura automática de letras en los 31 definitivos y en los fondos: no queda nada de lo antiguo. Reproductor y vista previa al pasar el
+  ratón, bien. Accesibilidad (axe) sin avisos en las páginas que cambian, a 1280 y 390. Lighthouse en móvil, en local: vídeos 97/100/100/100, servicio 98/100/100/100, «Sobre nosotros» 99/100/100/100. Sin enlaces rotos en las 540 páginas.
+- **[POR CONFIRMAR]:** con qué herramienta se hacen los retratos de clientes y cuánto tiempo se guardan sus fotos. Hay que decírselo por escrito a cada cliente (pendiente 59).
+- **Volver atrás:** a `38de3ce`.
+- **Archivos:** `_generador/videos/` (motor, recetas, subtítulos), `_generador/textos/foto_txt.py`, `servicios.py`, `nosotros.py`, `media.py`, `rastreo.py`, `base.py`, `blog.py`, `contenido/fechas.json` (nuevo), textos de servicios,
+  `css/lx.css`, `js/paginas.js`, `assets/videos/`, `assets/v3/vid/`, `assets/v3/ret-*`, `assets/autoridad/` y las páginas. Versión de estilos y programas: 10. Decisiones 102 a 107.
+
 ## 2026-12-27 · Fotografía con IA en la web
 
 - **Estado:** en directo desde el 27-12-2026 (`38de3ce`).
@@ -22,7 +45,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Comprobado en directo:** los 553 archivos publicados son idénticos a los preparados. Quince páginas, en ordenador y en móvil, sin errores y sin nada que se salga. El comparador, el enlace al vídeo y el orientador en los
   cinco idiomas funcionan.
 - **Volver atrás:** a `1382c55`.
-- **[POR CONFIRMAR]:** si también se ofrecen retratos o fotos de personas con IA. La web no lo dice.
+- **Retratos:** María confirmó el mismo día que también los hace. Van en la entrada de arriba.
 - **Archivos:** `_generador/textos/foto_txt.py` (nuevo), `servicios.py`, `orientador.py`, textos de servicios, `css/lx.css`, `js/lx.js`, `js/orientador.js`, cuatro imágenes `assets/v3/foto-*` y las páginas. Versión de
   estilos y programas: 9. Decisiones 98 a 101. Pendiente 49.
 

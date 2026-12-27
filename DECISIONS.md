@@ -5,6 +5,23 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-27 · Vídeos con la identidad de ahora, retratos y fechas del mapa
+
+102. **Los vídeos se rehacen con un motor propio, no con un editor.** `_generador/videos/`: `recetas.js` dice qué sale en cada vídeo y cuándo, `motor.html` lo dibuja con las letras y el logo de la web, y `pinta.js` graba fotograma
+    a fotograma con Chromium y ffmpeg. Si cambia el logo o un color, se cambia en un sitio y se vuelven a sacar los 31. Parte siempre de los originales, que se leen de la versión `38de3ce` de Git: así no se comprime dos veces ni se
+    pierde el material. Uso: `node _generador/videos/pinta.js <carpeta> v14 v15 miami` (`--portada` para la imagen de portada, `--ver 0,20,45` para ver fotogramas sueltos). No lanzar a la vez dos trabajos con el
+    mismo vídeo y la misma carpeta de salida: comparten los fotogramas.
+103. **Solo cambian los grafismos.** De la imagen de María se usa el vídeo original tal cual, recortado o tapado por tarjetas donde había letras antiguas. Ni retoque, ni ampliación con IA, ni cambio de voz. El audio se copia sin
+    volver a comprimir.
+104. **Los subtítulos van dentro del vídeo, con el tiempo de cada palabra medido en el audio.** Los de Miami no: esa página ya tiene pistas en cinco idiomas y saldrían dos veces.
+105. **Los retratos son fotogramas de sus propios vídeos, recortados y sin retocar.** Es la misma persona en cuatro escenas, que es justo lo que se vende, y ya eran públicos. Llevan el rótulo «Con IA» y al pie se dice de dónde
+    salen. No hay retratos de clientes ni de personas inventadas. Para una cara no se usa ningún ampliador.
+106. **La fecha de cada página en el mapa del sitio sale de lo que se lee en ella.** El generador resume título, descripción, texto y enlaces del contenido; si el resumen cambia, la fecha pasa a ser la del día (`HOY` en `base.py`), y
+    si no, se queda la que tenía. Se guarda en `_generador/contenido/fechas.json`. Un cambio de estilos o de la cabecera no cuenta. El punto de partida se sacó del historial publicado. Los artículos del blog usan la misma fecha.
+
+107. **La portada de un vídeo no lleva nada encima.** El rótulo de la web va debajo. La portada se dibuja en un momento en el que el original no tenía subtítulo (lista `PO` en `recetas.js`), porque se saca sin el subtítulo nuevo y, si no,
+    asomaría el antiguo.
+
 ## 2026-12-27 · Fotografía con IA
 
 98. **La fotografía con IA va dentro del servicio de vídeo y avatares, no en una página nueva.** Es la misma forma de trabajar (material real del cliente, IA y revisión de una persona), la dirección que Google ya conoce no se
