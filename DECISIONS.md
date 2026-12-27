@@ -13,7 +13,7 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     la línea. Si se cambian, las dos fotos tienen que medir lo mismo y tener el producto en el mismo sitio. Solo valen demostraciones propias o trabajos con permiso, y siempre dicho al pie.
 100. **El comparador se arrastra desde cualquier punto y no secuestra el scroll.** Con el dedo solo responde cuando el gesto va de lado (5 puntos); hacia arriba o hacia abajo se mueve la página. Debajo hay un control
     deslizante de verdad para el teclado y los lectores de pantalla. Las imágenes llevan `pointer-events:none`: sin eso, el navegador intenta arrastrarlas como archivos y el ratón se queda parado. La primera vez que se ve, la línea
-    baja sola hasta la mitad para enseñar que se mueve; con «menos movimiento» está quieta. Su clase es `cmp-a`; `an` es de la página del diagnóstico y las dos chocaban.
+    baja sola hasta la mitad para enseñar que se mueve; con «menos movimiento» está quieta. Los rótulos van arriba: abajo, el botón flotante podía tapar «Con IA». La clase de la foto normal es `cmp-a`; `an` es de la página del diagnóstico y las dos chocaban.
 101. **En las palabras del orientador, un punto al final quiere decir «solo la frase entera».** «van mij.» no salta con «van mijn», ni «una foto.» con «una fotógrafa». Las frases sin punto siguen valiendo como principio de palabra.
 
 ## 2026-12-26 · Copias de seguridad
