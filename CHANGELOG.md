@@ -7,7 +7,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-27 · Vídeos con el logo y las letras de ahora, y retratos con IA
 
-- **Estado:** preparado en la rama de trabajo. Sin publicar: falta el sí de María.
+- **Estado:** en directo desde el 27-12-2026 (`a4efc96`). Aprobado por María: «Sí, públicalo.»
 - **Pedido por:** María, 27-12-2026: «revisa todos los vídeos y hazlos bien. Quita el logo antiguo de todos lados y las tipografías de antes con todo lo nuevo en los vídeos» y «Hago retratos IA».
 - **Vídeos:** rehechos los 30 de la página de vídeos y el de Miami de «Sobre nosotros». Fuera el logo dorado antiguo, las letras de antes y los subtítulos pegados a la imagen. Dentro: el logo de la web, Syne en los
   titulares, Inter en los subtítulos, y los colores y las esferas de la web. María sale igual: no se ha tocado su cara, su cuerpo ni su voz. El audio es el mismo, bit a bit, y cada vídeo dura lo mismo que antes.
@@ -24,6 +24,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Comprobado:** los 31 vídeos tienen los mismos fotogramas, la misma duración y el mismo audio que los originales. Lectura automática de letras en los 31 definitivos y en los fondos: no queda nada de lo antiguo. Reproductor y vista previa al pasar el
   ratón, bien. Accesibilidad (axe) sin avisos en las páginas que cambian, a 1280 y 390. Lighthouse en móvil, en local: vídeos 97/100/100/100, servicio 98/100/100/100, «Sobre nosotros» 99/100/100/100. Sin enlaces rotos en las 540 páginas.
 - **[POR CONFIRMAR]:** con qué herramienta se hacen los retratos de clientes y cuánto tiempo se guardan sus fotos. Hay que decírselo por escrito a cada cliente (pendiente 59).
+- **Comprobado en directo:** los 679 archivos que cambian son idénticos a los aprobados. A 1280 y 390: las 30 portadas cargan, los vídeos arrancan al pulsarlos, la galería y los cuatro retratos salen completos, sin errores.
 - **Volver atrás:** a `38de3ce`.
 - **Archivos:** `_generador/videos/` (motor, recetas, subtítulos), `_generador/textos/foto_txt.py`, `servicios.py`, `nosotros.py`, `media.py`, `rastreo.py`, `base.py`, `blog.py`, `contenido/fechas.json` (nuevo), textos de servicios,
   `css/lx.css`, `js/paginas.js`, `assets/videos/`, `assets/v3/vid/`, `assets/v3/ret-*`, `assets/autoridad/` y las páginas. Versión de estilos y programas: 10. Decisiones 102 a 107.
