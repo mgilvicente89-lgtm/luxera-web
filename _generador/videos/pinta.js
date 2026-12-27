@@ -15,8 +15,8 @@ const T={'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':
   const N=fs.readdirSync(F).length,p=await nav.newPage({viewport:{width:720,height:1280}});p.on('pageerror',e=>console.log(v,'ERROR',String(e).slice(0,300)));
   await p.goto(B+'/g/motor.html');const av=await p.evaluate(([id,n])=>{V[id].n=n;return monta(id)},[v.slice(1),N]);av.forEach(x=>console.log(v,'AVISO',x));
   const c=await p.context().newCDPSession(p),foto=async q=>Buffer.from((await c.send('Page.captureScreenshot',{format:'jpeg',quality:q,optimizeForSpeed:true})).data,'base64');
-  const ver=opt('--ver')||opt('--cada');
-  if(ver){const L=opt('--ver')?ver.split(',').map(Number):Array.from({length:Math.ceil(N/ver)},(_,i)=>Math.min(N-1,i*ver+(ver>>1)));for(const n of L){await p.evaluate(n=>pinta(n),n);fs.writeFileSync(`${S}/${v}-${String(n).padStart(4,'0')}.jpg`,await foto(93))}}
+  const ver=opt('--ver')||opt('--cada')||opt('--esc');
+  if(ver){const L=opt('--ver')?ver.split(',').map(Number):opt('--esc')?await p.evaluate(id=>V[id].esc.flatMap(s=>{const d=s.b-s.a;return (d>110?[.2,.5,.93]:d>45?[.3,.9]:[.72]).map(u=>Math.min(s.b-1,Math.round(s.a+d*u)))}),v.slice(1)):Array.from({length:Math.ceil(N/ver)},(_,i)=>Math.min(N-1,i*ver+(ver>>1)));for(const n of L){await p.evaluate(n=>pinta(n),n);fs.writeFileSync(`${S}/${v}-${String(n).padStart(4,'0')}.jpg`,await foto(93))}}
   else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','25','-i','-','-i',org,'-map','0:v','-map','1:a?','-vf','scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf',opt('--crf')||'22','-profile:v','high','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-g','50','-c:a','copy','-movflags','+faststart',`${S}/${v}.mp4`],{stdio:['pipe','inherit','inherit']});
    for(let n=0;n<N;n++){await p.evaluate(n=>pinta(n),n);if(!ff.stdin.write(await foto(98)))await new Promise(r=>ff.stdin.once('drain',r))}
    ff.stdin.end();await new Promise(r=>ff.on('close',r))}
