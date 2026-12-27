@@ -50,7 +50,7 @@ if(V&&dl&&dl.showModal){
   // al pasar el ratón, la ficha se mueve sin sonido
   if(!quieto&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!(navigator.connection&&navigator.connection.saveData))
     $$('.vc a').forEach(function(a){var es,v;
-      a.addEventListener('pointerenter',function(){es=setTimeout(function(){v=d.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.src=a.getAttribute('href');v.setAttribute('aria-hidden','true');v.addEventListener('playing',function(){v.classList.add('ve')});a.insertBefore(v,$('.vc-p',a));var p=v.play();if(p&&p.catch)p.catch(function(){})},260)});
+      a.addEventListener('pointerenter',function(){es=setTimeout(function(){v=d.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.src=a.getAttribute('href');v.setAttribute('aria-hidden','true');v.addEventListener('playing',function(){v.classList.add('ve')});a.insertBefore(v,$('.vc-t',a));var p=v.play();if(p&&p.catch)p.catch(function(){})},260)});
       a.addEventListener('pointerleave',function(){clearTimeout(es);if(v){v.pause();v.removeAttribute('src');v.load();v.remove();v=null}})});
 }
 
