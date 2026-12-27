@@ -20,7 +20,7 @@ LuXera Digital, a marketing, web design and artificial intelligence agency in Ma
 - [Publicidad en Meta y Google](https://luxera-digital.es/servicios/publicidad-meta-google-ads/): Anuncios que llevan a una página preparada, con cada contacto medido.
 - [Redes sociales y branding](https://luxera-digital.es/servicios/gestion-redes-sociales/): Una marca que se reconoce en cada publicación, no solo un perfil con fotos.
 - [Diseño web](https://luxera-digital.es/servicios/diseno-web-marbella/): Una web que se entiende en cinco segundos y deja claro el siguiente paso.
-- [Vídeo y avatares con IA](https://luxera-digital.es/servicios/videos-avatares-ia/): Vídeo con tu imagen y tu voz, sin vivir delante de una cámara.
+- [Vídeo, foto y avatares con IA](https://luxera-digital.es/servicios/videos-avatares-ia/): Vídeo con tu imagen y tu voz, y fotos de campaña a partir de una foto normal.
 - [Tiendas online](https://luxera-digital.es/servicios/tiendas-online/): Comprar sin dudas: fichas claras, pagos seguros y envíos configurados.
 - [Asistentes de IA 24/7](https://luxera-digital.es/servicios/asistentes-ia-whatsapp/): WhatsApp, web e Instagram contestados al momento, también de madrugada.
 - [Asistente de voz para llamadas](https://luxera-digital.es/servicios/asistente-voz-ia-llamadas/): El teléfono contestado siempre, aunque estés con otro cliente.
@@ -60,7 +60,7 @@ LuXera Digital, a marketing, web design and artificial intelligence agency in Ma
 - [Meta and Google Ads](https://luxera-digital.es/en/services/meta-google-ads/): Ads that lead to a page built for them, with every enquiry measured.
 - [Social media and branding](https://luxera-digital.es/en/services/social-media-management/): A brand people recognise in every post, not just a feed of photos.
 - [Web design](https://luxera-digital.es/en/services/web-design-marbella/): A website people understand in five seconds, with an obvious next step.
-- [AI video and avatars](https://luxera-digital.es/en/services/ai-videos-avatars/): Video with your face and your voice, without living in front of a camera.
+- [AI video, photos and avatars](https://luxera-digital.es/en/services/ai-videos-avatars/): Video with your face and your voice, and campaign photos from an ordinary one.
 - [Online shops](https://luxera-digital.es/en/services/online-shops/): Buying without doubts: clear product pages, secure payments, shipping set up.
 - [24/7 AI assistants](https://luxera-digital.es/en/services/ai-assistants-whatsapp/): WhatsApp, website and Instagram answered straight away, even at 3 am.
 - [AI voice assistant for calls](https://luxera-digital.es/en/services/ai-voice-assistant-calls/): The phone always answered, even while you are with another client.

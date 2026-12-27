@@ -6,7 +6,7 @@ from hoy import HAZ,HOY_T
 def nor(s):
     s=unicodedata.normalize('NFD',s.lower().replace('ß','ss')); s=''.join(c for c in s if not unicodedata.combining(c))
     return re.sub(r'\s+',' ',re.sub(r'[^a-z0-9/ -]+',' ',re.sub("[’']",' ',s))).strip()
-def ks(t,i): return [('~' if x.strip()[0]=='~' else '')+nor(x) for x in t[i].split(',') if x.strip()]   # ~ = palabra poco precisa, pesa menos
+def ks(t,i): return [('~' if x.strip()[0]=='~' else '')+nor(x)+(' ' if x.strip()[-1]=='.' else '') for x in t[i].split(',') if x.strip()]   # ~ = palabra poco precisa, pesa menos; punto al final = la frase solo vale entera («van mij», no «van mijn»)
 ENL={'demo':'/demo-asistente-ia/','planes':'/planes/','metodo':'/como-trabajamos/','contacto':'/contacto/','priv':'/privacidad/','proyectos':'/proyectos/','guia':'/guia-gratis/','blog':'/blog/','herramientas':'/herramientas/'}
 def datos(l):
     i=ix(l)

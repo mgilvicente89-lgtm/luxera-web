@@ -5,6 +5,17 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-27 · Fotografía con IA
+
+98. **La fotografía con IA va dentro del servicio de vídeo y avatares, no en una página nueva.** Es la misma forma de trabajar (material real del cliente, IA y revisión de una persona), la dirección que Google ya conoce no se
+    toca y no hay dos páginas compitiendo por la misma búsqueda. Si algún día hay trabajos de clientes que enseñar, puede tener la suya.
+99. **El antes y después sale de un vídeo propio, no de una imagen nueva.** Son dos fotogramas del vídeo 06, ampliados aquí con un modelo libre, sin servicios de pago, y alineados para que el frasco coincida a los dos lados de
+    la línea. Si se cambian, las dos fotos tienen que medir lo mismo y tener el producto en el mismo sitio. Solo valen demostraciones propias o trabajos con permiso, y siempre dicho al pie.
+100. **El comparador se arrastra desde cualquier punto y no secuestra el scroll.** Con el dedo solo responde cuando el gesto va de lado (5 puntos); hacia arriba o hacia abajo se mueve la página. Debajo hay un control
+    deslizante de verdad para el teclado y los lectores de pantalla. Las imágenes llevan `pointer-events:none`: sin eso, el navegador intenta arrastrarlas como archivos y el ratón se queda parado. La primera vez que se ve, la línea
+    baja sola hasta la mitad para enseñar que se mueve; con «menos movimiento» está quieta. Su clase es `cmp-a`; `an` es de la página del diagnóstico y las dos chocaban.
+101. **En las palabras del orientador, un punto al final quiere decir «solo la frase entera».** «van mij.» no salta con «van mijn», ni «una foto.» con «una fotógrafa». Las frases sin punto siguen valiendo como principio de palabra.
+
 ## 2026-12-26 · Copias de seguridad
 
 96. **Una copia está terminada cuando se ha descargado y recuperado, no cuando se ha subido.** Se guarda por piezas de menos de 7 MB, el máximo que admite la subida: zip independientes para la web, y el historial

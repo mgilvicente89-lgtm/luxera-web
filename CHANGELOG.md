@@ -5,6 +5,24 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-27 · Fotografía con IA en la web
+
+- **Estado:** preparada en la rama de trabajo, **sin publicar**. En directo sigue `1382c55`. Falta el sí de María para publicarla.
+- **Confirmado por:** María, 27-12-2026: «Ofrezco fotografía IA». El asistente de prueba ya la nombraba y la web no.
+- **Dónde está:** dentro del servicio que ya había. «Vídeo y avatares con IA» pasa a llamarse «Vídeo, foto y avatares con IA» en los cinco idiomas. Siguen siendo doce servicios y la dirección de la página no cambia.
+- **Qué hay de nuevo en esa página:** una sección con un antes y después que se mueve con el ratón, con el dedo o con el teclado; qué fotos se hacen (producto, espacios y villas, formatos); una tarjeta en «Qué recibes»; de
+  qué depende el precio, sin cifras; y dos preguntas frecuentes: si sirve una foto del móvil y si la imagen se parece al producto.
+- **El ejemplo es nuestro:** las dos fotos salen del vídeo 06 de la página de vídeos. Al pie se dice que es una demostración y no un encargo, y la imagen hecha con IA lleva su rótulo.
+- **El aviso de IA:** la página ya decía que hay que etiquetar los vídeos. Ahora dice también las imágenes, como pide el artículo 50 del Reglamento europeo de IA.
+- **Lo demás:** la línea de restaurantes habla de fotos y de reels, el consejo gratuito añade cómo hacer una buena foto de producto y el orientador entiende a quien pregunta por fotos.
+- **De paso:** en las doce páginas de servicio en inglés, el título «What the price depends on» dejaba la palabra «on» sola y en pequeño. Corregido. Y el orientador confundía «van mijn» (neerlandés) y «à moins»
+  (francés) con la pregunta de a quién pertenece la web. Corregido.
+- **Comprobado:** 540 páginas fabricadas. En 514 solo cambian el nombre del servicio, su frase y el número de versión; las otras 26 son las previstas. El comparador, con ratón, teclado, dedo y «menos movimiento». Los cinco
+  idiomas a 320, 390 y 1280 de ancho, sin nada cortado. Cero avisos de accesibilidad y cero errores. Velocidad en móvil: 99. Enlaces e imágenes, bien.
+- **[POR CONFIRMAR]:** si también se ofrecen retratos o fotos de personas con IA. La web no lo dice.
+- **Archivos:** `_generador/textos/foto_txt.py` (nuevo), `servicios.py`, `orientador.py`, textos de servicios, `css/lx.css`, `js/lx.js`, `js/orientador.js`, cuatro imágenes `assets/v3/foto-*` y las páginas. Versión de
+  estilos y programas: 9. Decisiones 98 a 101. Pendiente 49.
+
 ## 2026-12-26 · Copia de seguridad completa
 
 - **Estado:** hecha el 26-12-2026. La web no cambia: sigue en `1382c55`.

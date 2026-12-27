@@ -67,7 +67,7 @@ def equipo(l,p,cls='s m'):
     ps=''.join(f'<p>{e(x)}</p>' for x in p['eq-p'])
     return f'<section class="{cls}" data-z="equipo" data-f="130"{n_("n-eq",l)}><div class="w eq"><figure class="eq-f" data-ap><img src="/assets/v3/maria.webp" width="540" height="675" alt="{e(p["eq-alt"])}" loading="lazy" decoding="async"></figure><div data-ap><h2>{e(p["eq-h"])}</h2>{ps}<div class="acc">{b(p["eq-b"],r("/sobre-nosotros/",l))}</div></div></div></section>'
 def comparador(l,c):
-    return (f'<section class="s m m2" data-z="comparador"><div class="w">{cab(c["h"],e(c["p"]),True)}<div class="cmp" data-ap><img src="/assets/v3/web-ahora.webp" width="1600" height="1000" alt="{e(c["ahora"])}" loading="lazy" decoding="async"><img class="an" src="/assets/v3/web-antes.webp" width="1600" height="1000" alt="{e(c["antes"])}" loading="lazy" decoding="async">'
+    return (f'<section class="s m m2" data-z="comparador"><div class="w">{cab(c["h"],e(c["p"]),True)}<div class="cmp" data-ap><img src="/assets/v3/web-ahora.webp" width="1600" height="1000" alt="{e(c["ahora"])}" loading="lazy" decoding="async"><img class="cmp-a" src="/assets/v3/web-antes.webp" width="1600" height="1000" alt="{e(c["antes"])}" loading="lazy" decoding="async">'
       f'<input type="range" min="0" max="100" value="50" aria-label="{e(c["aria"])}"><i></i><b>{e(c["b1"])}</b><b>{e(c["b2"])}</b></div><p class="cmp-p">{e(c["n"])}</p></div></section>')
 def portada(l):
     p=P[l]; h=p['h1']

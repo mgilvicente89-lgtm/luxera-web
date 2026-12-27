@@ -30,7 +30,7 @@ function dolor(k,i){var d=X.c[k].d[i];burbuja(d[1]+'. '+d[2]);opciones([enlace('
 function vuelve(){burbuja(T.hola);opciones(inicio());campo.focus({preventScroll:true})}
 
 /* ---------- buscar la respuesta que mejor encaja con lo que escriben ---------- */
-function puntos(ks,txt,pal){var n=0;ks.forEach(function(k){var g=k.charAt(0)==='~';if(g)k=k.slice(1);if(k.indexOf(' ')>-1){if((' '+txt).indexOf(' '+k)>-1)n+=g?.5:2.4}else if(pal.some(function(p){return p===k||(k.length>3&&p.indexOf(k)===0)}))n+=g?.5:k.length>5?1.2:1});return n}
+function puntos(ks,txt,pal){var n=0;ks.forEach(function(k){var g=k.charAt(0)==='~';if(g)k=k.slice(1);if(k.indexOf(' ')>-1){if((' '+txt+' ').indexOf(' '+k)>-1)n+=g?.5:2.4}else if(pal.some(function(p){return p===k||(k.length>3&&p.indexOf(k)===0)}))n+=g?.5:k.length>5?1.2:1});return n}
 function busca(q){var txt=nor(q),pal=txt.split(' '),r=[];
   [['g',general],['s',servicio],['c',sector]].forEach(function(z){Object.keys(X[z[0]]).forEach(function(k){var x=X[z[0]][k],p=puntos(x.k,txt,pal);if(p&&(k==='saludo'||k==='gracias'))p=.4;if(p)r.push({p:p,n:x.n,f:function(){z[1](k)}})})});
   r.sort(function(a,b){return b.p-a.p});return r}
