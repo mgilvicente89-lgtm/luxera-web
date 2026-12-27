@@ -13,13 +13,16 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
     mismo vídeo y la misma carpeta de salida: comparten los fotogramas.
 103. **Solo cambian los grafismos.** De la imagen de María se usa el vídeo original tal cual, recortado o tapado por tarjetas donde había letras antiguas. Ni retoque, ni ampliación con IA, ni cambio de voz. El audio se copia sin
     volver a comprimir.
-104. **Los subtítulos van dentro del vídeo, con el tiempo de cada palabra medido en el audio.** Los de Miami no: esa página ya tiene pistas en cinco idiomas y saldrían dos veces.
+104. **Los subtítulos van dentro del vídeo, con el tiempo de cada palabra medido en el audio.** Los de Miami no: esa página ya tiene pistas en cinco idiomas y saldrían dos veces. (Cambiada el mismo día por la 108: María los quiere en el idioma de la página.)
 105. **Los retratos son fotogramas de sus propios vídeos, recortados y sin retocar.** Es la misma persona en cuatro escenas, que es justo lo que se vende, y ya eran públicos. Llevan el rótulo «Con IA» y al pie se dice de dónde
     salen. No hay retratos de clientes ni de personas inventadas. Para una cara no se usa ningún ampliador.
 106. **La fecha de cada página en el mapa del sitio sale de lo que se lee en ella.** El generador resume título, descripción, texto y enlaces del contenido; si el resumen cambia, la fecha pasa a ser la del día (`HOY` en `base.py`), y
     si no, se queda la que tenía. Se guarda en `_generador/contenido/fechas.json`. Un cambio de estilos o de la cabecera no cuenta. El punto de partida se sacó del historial publicado. Los artículos del blog usan la misma fecha.
 
 107. **La portada de un vídeo no lleva nada encima.** El rótulo de la web va debajo. La portada se dibuja en un momento en el que el original no tenía subtítulo (lista `PO` en `recetas.js`), porque se saca sin el subtítulo nuevo y, si no,
+108. **Los subtítulos ya no van dentro del vídeo: los pone la página, en su idioma, y solo hay uno.** Sustituye a la 104. Un archivo por vídeo e idioma en `assets/videos/subs/`, que sale de `_generador/subtitulos.py` con los tiempos de la voz (`_generador/contenido/voz.json`).
+109. **La página dibuja el subtítulo encima del vídeo y la pista del navegador queda oculta.** Así se controla la letra, el sitio y que no quede debajo de los mandos. A pantalla completa se enciende la pista del navegador, porque ahí la página no puede dibujar. Nunca están las dos a la vez.
+110. **Los vídeos de la web se dibujan con `pinta.js --sin`** (sin subtítulo dentro y con una base oscura donde estaba el antiguo). Los de redes sociales sí lo llevan dentro, porque allí no hay página que lo ponga.
     asomaría el antiguo.
 
 ## 2026-12-27 · Fotografía con IA

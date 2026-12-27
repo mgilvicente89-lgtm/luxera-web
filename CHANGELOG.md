@@ -5,6 +5,21 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-27 · Subtítulos de los vídeos: una sola vez y en el idioma de la página
+
+- **Estado:** en directo desde el 27-12-2026 (`6b4401e`). Encargo de María: «Permito todo». Comprobado en la web publicada: los 729 archivos son iguales a los de aquí y hay un solo subtítulo en los cinco idiomas.
+- **Pedido por:** María, 27-12-2026: «los subtítulos de los vídeos salen repetidos 2 veces en español» y «tienen que ir los subtítulos en cada versión que esté la página, en el idioma que esté». Aclaró después: «Si el vídeo está
+  en español y la página la han puesto en inglés, pues pones los subtítulos en inglés».
+- **Qué pasaba:** cada vídeo llevaba su subtítulo dibujado dentro y, además, el reproductor ponía otro encima.
+- **Qué hay ahora:** un solo subtítulo, que pone la página en su idioma (español, inglés, alemán, neerlandés o francés), hable el vídeo el idioma que hable. Vale para los 30 de la página de vídeos y para el de Miami de
+  «Sobre nosotros».
+- **Vídeos:** hechos otra vez los 30 sin el subtítulo dentro. Lo demás es igual: mismas tarjetas, mismo logo, misma voz y misma duración. Donde iba el subtítulo antiguo hay una franja oscura.
+- **Tiempos:** cada frase dura lo que dura la voz. Cuando el vídeo habla el idioma de la página, cada palabra se ilumina al decirse. En los otros idiomas la traducción se reparte en trozos cortos dentro del tiempo de su frase.
+- **Mandos del vídeo:** al tocarlo o mover el ratón, el subtítulo sube para no quedar debajo de los botones. A pantalla completa lo pone el propio reproductor. Se pueden quitar y volver a poner desde el menú del vídeo.
+- **Vídeo redondo de la página «Vídeos»:** en el fondo asomaba una esquina del cartel con el logo antiguo. Montado de nuevo con otro encuadre.
+- **Vídeos para redes (fuera de la web):** nueve recetas nuevas en `_generador/videos/redes.js` y salida a 1080 × 1920. Estos sí llevan el subtítulo dentro.
+- **Cómo se deshace:** volver a la versión anterior de la web, `a4efc96`.
+
 ## 2026-12-27 · Vídeos con el logo y las letras de ahora, y retratos con IA
 
 - **Estado:** en directo desde el 27-12-2026 (`a4efc96`). Aprobado por María: «Sí, públicalo.»
