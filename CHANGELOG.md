@@ -7,8 +7,8 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-27 · Fotografía con IA en la web
 
-- **Estado:** preparada en la rama de trabajo, **sin publicar**. En directo sigue `1382c55`. Falta el sí de María para publicarla.
-- **Confirmado por:** María, 27-12-2026: «Ofrezco fotografía IA». El asistente de prueba ya la nombraba y la web no.
+- **Estado:** en directo desde el 27-12-2026 (`38de3ce`).
+- **Aprobado por:** María, 27-12-2026: «Publicar fotografía IA», después de ver una imagen y un vídeo. Antes confirmó el servicio: «Ofrezco fotografía IA». El asistente de prueba ya la nombraba y la web no.
 - **Dónde está:** dentro del servicio que ya había. «Vídeo y avatares con IA» pasa a llamarse «Vídeo, foto y avatares con IA» en los cinco idiomas. Siguen siendo doce servicios y la dirección de la página no cambia.
 - **Qué hay de nuevo en esa página:** una sección con un antes y después que se mueve con el ratón, con el dedo o con el teclado; qué fotos se hacen (producto, espacios y villas, formatos); una tarjeta en «Qué recibes»; de
   qué depende el precio, sin cifras; y dos preguntas frecuentes: si sirve una foto del móvil y si la imagen se parece al producto.
@@ -19,6 +19,9 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
   (francés) con la pregunta de a quién pertenece la web. Corregido.
 - **Comprobado:** 540 páginas fabricadas. En 514 solo cambian el nombre del servicio, su frase y el número de versión; las otras 26 son las previstas. El comparador, con ratón, teclado, dedo y «menos movimiento». Los cinco
   idiomas a 320, 390 y 1280 de ancho, sin nada cortado. Cero avisos de accesibilidad y cero errores. Velocidad en móvil: 99. Enlaces e imágenes, bien.
+- **Comprobado en directo:** los 553 archivos publicados son idénticos a los preparados. Quince páginas, en ordenador y en móvil, sin errores y sin nada que se salga. El comparador, el enlace al vídeo y el orientador en los
+  cinco idiomas funcionan.
+- **Volver atrás:** a `1382c55`.
 - **[POR CONFIRMAR]:** si también se ofrecen retratos o fotos de personas con IA. La web no lo dice.
 - **Archivos:** `_generador/textos/foto_txt.py` (nuevo), `servicios.py`, `orientador.py`, textos de servicios, `css/lx.css`, `js/lx.js`, `js/orientador.js`, cuatro imágenes `assets/v3/foto-*` y las páginas. Versión de
   estilos y programas: 9. Decisiones 98 a 101. Pendiente 49.
