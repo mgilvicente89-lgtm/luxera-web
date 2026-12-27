@@ -19,7 +19,7 @@ V['01']={esc:[
 
 V['02']={esc:[
  {z:'ini',a:0,b:25,t:'Your whole business,|connected',fs:46},
- {z:'av',a:25,b:107,el:[LO(),{z:'caja',x:226,y:783,w:84,h:13,r:7,col:'#2a1d15',a:0},{z:'caja',x:420,y:783,w:74,h:13,r:7,col:'#2a1d15',a:0},{z:'caja',x:226,y:977,w:86,h:13,r:7,col:'#2a1d15',a:0},{z:'caja',x:414,y:977,w:80,h:13,r:7,col:'#2a1d15',a:0},CU(10,697,226,186,'pluma','Email',28),CU(484,697,226,186,'asistentes','WhatsApp',32),CU(10,895,226,190,'cita','Calendar',36),CU(484,895,226,190,'calculo','Spreadsheet',40)]},
+ {z:'av',a:25,b:107,cp:[[222,785,90,9],[408,785,90,9],[222,979,90,9],[408,979,90,9]],el:[LO(),CU(10,697,226,186,'pluma','Email',28),CU(484,697,226,186,'asistentes','WhatsApp',32),CU(10,895,226,190,'cita','Calendar',36),CU(484,895,226,190,'calculo','Spreadsheet',40)]},
  {z:'fs',a:107,b:232,bg:6,by:-60,bdy:-30,el:[TI('Everything|connected',{a:108}),{z:'traz',d:'M190 470 C230 560 250 600 300 640',a:122,du:16,pu:0,gr:3},{z:'traz',d:'M540 520 C520 580 480 610 430 650',a:132,du:16,pu:0,gr:3},{z:'traz',d:'M190 900 C230 850 260 820 300 780',a:142,du:16,pu:0,gr:3},{z:'traz',d:'M540 930 C510 860 470 820 430 780',a:152,du:16,pu:0,gr:3},{z:'esf',i:'integraciones',x:360,y:712,s:320,a:112},{z:'chip',x:48,y:400,t:'Enquiries',a:118,fl:5,h:76,fs:34},{z:'chip',x:672,al:'r',y:452,t:'Calendar',a:128,fl:5,h:76,fs:34,tono:'c'},{z:'chip',x:48,y:900,t:'Follow-up',a:138,fl:5,h:76,fs:34,tono:'c'},{z:'chip',x:672,al:'r',y:932,t:'Payments',a:148,fl:5,h:76,fs:34},{z:'tar',x:40,y:1050,w:640,h:150,al:'c',t:'One clear view',fs:50,a:166}]},
  {z:'av',a:232,b:336,el:[LO(),{z:'tar',x:384,y:682,w:326,h:470,pie:62,ph:26,pv:20,ic:1,i:'integraciones',is:158,fs:34,lis:[[240,'Connected'],[266,'Automated'],[309,'Room to grow']]}]},
  {z:'fin',a:336,b:364,t:'Your tools should|work as one',fs:48,ra:-4,rt:0,rw:2}]};
@@ -168,10 +168,10 @@ V['26']={esc:[
  {z:'av',a:142,b:200,el:[LO(),{z:'tar',x:66,y:846,w:588,h:306,pie:62,al:'c',t:'Comment VISUAL',s:'I’ll send you my prompt',fs:52,fss:30,ta:148}]}]};
 
 V['27']={esc:[
- {z:'av',a:0,b:57,el:[LO(),{z:'tar',x:-20,y:420,w:760,h:148,r:0,a:-20,ta:2,al:'c',ph:50,pv:14,t:'AI should work for you',fs:54}]},
+ {z:'av',a:0,b:57,el:[/* la hoja de la pared, detrás de María, llevaba letras de antes: queda en blanco */{z:'caja',x:79,y:286,w:152,h:118,r:6,bl:5,col:'linear-gradient(97deg,rgb(200,190,184),rgb(204,194,189) 50%,rgb(208,199,196))',zo:[.8468,30.7,50.2,0,15]},LO(),{z:'tar',x:-20,y:420,w:760,h:148,r:0,a:-20,ta:2,al:'c',ph:50,pv:14,t:'AI should work for you',fs:54}]},
  {z:'fs',a:57,b:143,bg:54,by:-60,bdy:-22,el:[TI('More done,|less time',{a:58}),FI(342,206,'asistentes','Inbox','Answered and sorted',68),FI(568,206,'guia','Data entry','Typed only once',84),FI(794,206,'cita','Calendar','No more clashes',98)]},
  {z:'fs',a:143,b:300,bg:6,by:-60,bdy:-30,el:[TI('Technology that|works for you',{fs:68,a:144}),FI(302,234,'integraciones','Smarter|workflows',null,154,{fs:46}),FI(556,234,'demo','Automated|processes',null,180,{fs:46}),FI(810,234,'estrella','Better|experiences',null,211,{fs:46})]},
- {z:'av',a:300,b:402,el:[LO(),{z:'tar',x:-26,y:606,w:380,h:218,ph:48,fs:42,cam:[[303,{t:'AI works|for you'}],[368,{t:'Not the other|way around'}]]}]},
+ {z:'av',a:300,b:402,el:[{z:'caja',x:121,y:304,w:129,h:100,r:6,bl:5,col:'linear-gradient(97deg,rgb(200,190,184),rgb(204,194,189) 50%,rgb(208,199,196))'},LO(),{z:'tar',x:-26,y:606,w:380,h:218,ph:48,fs:42,cam:[[303,{t:'AI works|for you'}],[368,{t:'Not the other|way around'}]]}]},
  {z:'fin',a:402,b:423,t:'Smart strategy.|Intelligent growth.',fs:48,ra:-8,rt:-2,rw:0}]};
 
 const HU=(y,a,mv)=>[{z:'tar',x:40,y,w:640,h:136,tono:'v',a,mv},{z:'caja',x:66,y:y+28,w:80,h:80,r:22,a:a+2,mv},{z:'caja',x:172,y:y+40,w:260,h:20,a:a+2,mv},{z:'caja',x:172,y:y+78,w:380,h:15,a:a+2,mv}];
@@ -226,7 +226,7 @@ const BD={
 '27':{0:[52,44,37,30,24,18,13]},'28':{0:[48,42,36,29,23,17,12],235:[48,39,23,14]},'29':{0:[46,36,26,17]},
 '30':{23:[51,43,36,28,22,15,12]},'31':{0:[48,38,29,19]}};
 for(const k in BD)for(const a in BD[k]){const s=V[k].esc.find(s=>s.a==a&&s.z==='av');if(!s)throw Error('BD '+k+' '+a);s.bd=BD[k][a];if(k==='07')s.bk=34;if(k==='13')s.bk=20}
-/* fotograma de la portada de cada vídeo (se dibuja sin subtítulo) */
-const PO={'01':58,'02':105,'03':50,'04':270,'05':39,'06':54,'07':88,'08':163,'09':101,'10':249,'11':225,'12':268,'13':70,'14':74,'15':106,'16':99,'17':180,'19':71,'20':104,'21':75,'22':59,'23':45,'24':158,'25':41,'26':198,'27':55,'28':316,'29':54,'30':60,'31':215,miami:100};
+/* fotograma de la portada de cada vídeo: se dibuja sin subtítulo, así que tiene que ser un momento en el que el original tampoco lo lleve */
+const PO={'01':58,'02':105,'03':50,'04':270,'05':136,'06':54,'07':214,'08':163,'09':101,'10':249,'11':219,'12':274,'13':70,'14':74,'15':106,'16':99,'17':180,'19':71,'20':104,'21':200,'22':59,'23':45,'24':158,'25':176,'26':198,'27':55,'28':316,'29':54,'30':94,'31':48,miami:100};
 for(const k in PO)V[k].po=PO[k];
 if(typeof module!=='undefined'){for(const k in V)if(V[k].subs===undefined)V[k].subs=S[k];module.exports=V}
