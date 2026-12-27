@@ -19,7 +19,7 @@ V['01']={esc:[
 
 V['02']={esc:[
  {z:'ini',a:0,b:25,t:'Your whole business,|connected',fs:46},
- {z:'av',a:25,b:107,el:[LO(),{z:'caja',x:226,y:783,w:84,h:13,r:7,col:'#2a1d15',a:0},{z:'caja',x:420,y:783,w:74,h:13,r:7,col:'#2a1d15',a:0},CU(10,697,226,186,'pluma','Email',28),CU(484,697,226,186,'asistentes','WhatsApp',32),CU(10,895,226,190,'cita','Calendar',36),CU(484,895,226,190,'calculo','Spreadsheet',40)]},
+ {z:'av',a:25,b:107,el:[LO(),{z:'caja',x:226,y:783,w:84,h:13,r:7,col:'#2a1d15',a:0},{z:'caja',x:420,y:783,w:74,h:13,r:7,col:'#2a1d15',a:0},{z:'caja',x:226,y:977,w:86,h:13,r:7,col:'#2a1d15',a:0},{z:'caja',x:414,y:977,w:80,h:13,r:7,col:'#2a1d15',a:0},CU(10,697,226,186,'pluma','Email',28),CU(484,697,226,186,'asistentes','WhatsApp',32),CU(10,895,226,190,'cita','Calendar',36),CU(484,895,226,190,'calculo','Spreadsheet',40)]},
  {z:'fs',a:107,b:232,bg:6,by:-60,bdy:-30,el:[TI('Everything|connected',{a:108}),{z:'traz',d:'M190 470 C230 560 250 600 300 640',a:122,du:16,pu:0,gr:3},{z:'traz',d:'M540 520 C520 580 480 610 430 650',a:132,du:16,pu:0,gr:3},{z:'traz',d:'M190 900 C230 850 260 820 300 780',a:142,du:16,pu:0,gr:3},{z:'traz',d:'M540 930 C510 860 470 820 430 780',a:152,du:16,pu:0,gr:3},{z:'esf',i:'integraciones',x:360,y:712,s:320,a:112},{z:'chip',x:48,y:400,t:'Enquiries',a:118,fl:5,h:76,fs:34},{z:'chip',x:672,al:'r',y:452,t:'Calendar',a:128,fl:5,h:76,fs:34,tono:'c'},{z:'chip',x:48,y:900,t:'Follow-up',a:138,fl:5,h:76,fs:34,tono:'c'},{z:'chip',x:672,al:'r',y:932,t:'Payments',a:148,fl:5,h:76,fs:34},{z:'tar',x:40,y:1050,w:640,h:150,al:'c',t:'One clear view',fs:50,a:166}]},
  {z:'av',a:232,b:336,el:[LO(),{z:'tar',x:384,y:682,w:326,h:470,pie:62,ph:26,pv:20,ic:1,i:'integraciones',is:158,fs:34,lis:[[240,'Connected'],[266,'Automated'],[309,'Room to grow']]}]},
  {z:'fin',a:336,b:364,t:'Your tools should|work as one',fs:48,ra:-4,rt:0,rw:2}]};
@@ -74,14 +74,14 @@ V['10']={esc:[
  {z:'ini',a:0,b:110,t:'A brand|with soul',fs:64},
  {z:'av',a:110,b:251,el:[LO(),{z:'tar',x:50,y:944,w:620,h:270,pie:108,al:'c',fs:54,cam:[[114,{t:'Welcome'}],[160,{t:'Quiet confidence'}],[190,{t:'Thoughtful detail'}],[218,{t:'Modern luxury'}]]}]},
  {z:'av',a:251,b:421,el:[LO()]},
- {z:'av',a:421,b:597,el:[LO(),MAR(422,894,288,346,{pie:136,is:124,logo:178})]},
+ {z:'av',a:421,b:597,el:[LO(),MAR(392,862,322,378,{pie:150,is:132,logo:190})]},
  {z:'av',a:597,b:773,el:[LO()]},
  {z:'av',a:773,b:956,rec:[52,30,668],el:[LO(),{z:'tar',x:-24,y:880,w:330,h:390,pie:166,ph:58,fs:42,cam:[[784,{t:'Softer|ambition'}],[832,{t:'Clarity'}],[853,{t:'Craft'}],[880,{t:'A point|of view'}],[916,{t:'Personality'}]]}]},
  {z:'av',a:956,b:1095,el:[LO()]},
  {z:'fin',a:1095,b:1182,t:'Made to be felt,|remembered and lived in',fs:46}]};
 
 V['11']={esc:[
- {z:'av',a:0,b:227,el:[MAR(500,30,214,222),{z:'chip',x:44,y:548,w:252,h:92,t:'Google',fs:38,a:80},{z:'chip',x:298,y:678,w:384,h:92,t:'AI answers',fs:38,a:80,tono:'c'},{z:'chip',x:64,y:806,w:308,h:92,t:'Google Maps',fs:38,a:80},{z:'tar',x:36,y:544,w:648,h:390,a:-20,b:106,i:'seo',is:200,ph:36,fs:62,cam:[[3,{t:'People|now ask AI'}],[54,{t:'Does AI|name you?'}]]}]},
+ {z:'av',a:0,b:227,fb:225,el:[MAR(500,30,214,222),{z:'chip',x:44,y:548,w:252,h:92,t:'Google',fs:38,a:80},{z:'chip',x:298,y:678,w:384,h:92,t:'AI answers',fs:38,a:80,tono:'c'},{z:'chip',x:64,y:806,w:308,h:92,t:'Google Maps',fs:38,a:80},{z:'tar',x:36,y:544,w:648,h:390,a:-20,b:106,i:'seo',is:200,ph:36,fs:62,cam:[[3,{t:'People|now ask AI'}],[54,{t:'Does AI|name you?'}]]}]},
  {z:'fin',a:227,b:326,t:'Strategic visibility|for a new digital era',fs:46,rt:32,rw:44}]};
 
 V['12']={esc:[
@@ -198,6 +198,20 @@ V['31']={esc:[
  {z:'av',a:141,b:222,el:[LO(),{z:'tar',x:2,y:508,w:294,h:276,al:'c',ph:12,t:'Understood|everywhere',fs:40,ta:148}]},
  {z:'fin',a:222,b:287,t:'Your market is bigger|than your language',fs:44}]};
 
+/* Miami (Sobre nosotros): se rehace con las fotos reales que ya están en la web; del original solo quedan la voz, la música y las tomas sin rótulos.
+   Sin subtítulos incrustados: la página ya los pone en cada idioma. 24 fotogramas por segundo. */
+const MI='/w/assets/autoridad/',FO=(img,pos,a,b,q={})=>({z:'foto',x:60,y:330,w:600,h:740,img:MI+img+'-miami.webp',pos,a,b,...q});
+V.miami={subs:null,esc:[
+ {z:'fs',a:0,b:120,bg:102,by:-60,bdy:-30,el:[TI('Miami',{fs:118,y:84,t2:'LuXera Digital presenta',fs2:34,a:-20}),{z:'foto',x:60,y:330,w:600,h:640,sx:0,sy:36,sw:720,fr:58,a:-20,b:70},{z:'foto',x:60,y:330,w:600,h:640,sx:0,sy:90,sw:720,fa:64,fb:118,a:63}]},
+ {z:'fs',a:120,b:255,bg:60,by:-70,bdy:-26,el:[TI('18 de|noviembre',{y:84,fs:84,t2:'Miami, Florida',fs2:34}),{z:'foto',x:60,y:366,w:600,h:720,sx:0,sy:20,sw:720,fa:121,fb:253,a:120,zo:0}]},
+ {z:'fs',a:255,b:360,bg:84,by:-60,bdy:-30,el:[TI('Una cita|muy especial',{y:84,fs:84,t2:'Miami · 18.11',fs2:34}),FO('vilma-ai','50% 40%',255,390,{y:366,h:720,esp:1})]},
+ {z:'fs',a:360,b:552,bg:36,by:-60,bdy:-34,el:[TI('Una masterclass|con Vilma Núñez',{y:84,fs:66,t2:'Marketing · Negocios · Innovación',fs2:32}),FO('aula','30% 50%',360,464,{x:30,y:380,w:660,h:560}),{...FO('','50% 40%',457,582,{y:340,h:740}),img:MI+'taller-miami-2.webp'}]},
+ {z:'fs',a:552,b:706,bg:18,by:-70,bdy:-24,el:[TI('Entre los mejores,|aprende de los mejores',{y:84,fs:54}),FO('certificado','50% 30%',552,736,{y:290,h:790})]},
+ {z:'fs',a:706,b:849,bg:48,by:-60,bdy:-40,el:[TI('Learn',{y:90,fs:112,a:706,b:749}),TI('Connect',{y:90,fs:112,a:753,b:802}),TI('Evolve',{y:90,fs:112,a:806,b:875}),FO('aula','92% 50%',706,758,{y:290,h:790}),FO('ponencia','56% 40%',751,811,{y:290,h:790}),FO('certificado','50% 50%',804,879,{y:290,h:790,zb:1.6,or:'57% 72%'})]},
+ {z:'fs',a:849,b:935,bg:66,by:-70,bdy:-26,el:[TI('Siempre|en evolución',{y:84,fs:84,t2:'LuXera Digital',fs2:34}),{z:'foto',x:60,y:366,w:600,h:720,sx:0,sy:20,sw:720,fa:856,fb:933,a:849,zo:0}]},
+ {z:'fs',a:935,b:1002,bg:78,by:-60,bdy:-30,el:[TI('Learn. Connect.|Evolve.',{y:84,fs:78}),{z:'foto',x:30,y:360,w:660,h:488,sx:0,sy:300,sw:720,fa:938,fb:1000,a:935,zo:0}]},
+ {z:'fin',a:1002,b:1087,t:'Miami · 18 de noviembre',t2:'con Vilma Núñez',fs:42}]};
+
 /* franja «estirada» que el original trae arriba al empezar algunas escenas (alto en píxeles, fotograma a fotograma): ver bd en motor.html */
 const BD={
 '01':{0:[49,39,30,22,13]},'04':{0:[47,37,27,18]},'05':{0:[53,43,36,23,17,14]},
@@ -211,4 +225,7 @@ const BD={
 '27':{0:[52,44,37,30,24,18,13]},'28':{0:[48,42,36,29,23,17,12],235:[48,39,23,14]},'29':{0:[46,36,26,17]},
 '30':{23:[51,43,36,28,22,15,12]},'31':{0:[48,38,29,19]}};
 for(const k in BD)for(const a in BD[k]){const s=V[k].esc.find(s=>s.a==a&&s.z==='av');if(!s)throw Error('BD '+k+' '+a);s.bd=BD[k][a];if(k==='07')s.bk=34;if(k==='13')s.bk=20}
+/* fotograma de la portada de cada vídeo (se dibuja sin subtítulo) */
+const PO={'01':58,'02':105,'03':50,'04':270,'05':39,'06':54,'07':88,'08':163,'09':101,'10':249,'11':225,'12':268,'13':70,'14':74,'15':106,'16':99,'17':180,'19':71,'20':104,'21':75,'22':59,'23':45,'24':158,'25':41,'26':198,'27':55,'28':316,'29':54,'30':60,'31':215,miami:100};
+for(const k in PO)V[k].po=PO[k];
 if(typeof module!=='undefined'){for(const k in V)if(V[k].subs===undefined)V[k].subs=S[k];module.exports=V}

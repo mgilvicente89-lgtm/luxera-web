@@ -5,7 +5,7 @@ from serv_en import S as SEN
 from serv_otros import O
 from serv_sect import SS
 from hoy import HOY_T,HAZ
-from foto_txt import F as FOTO
+from foto_txt import F as FOTO,RE as RETR
 from proyectos import proy,visual
 L={
 'sect':('Qué resuelve en tu sector','What it solves in your sector','Was es in Ihrer Branche löst','Wat het oplost in jouw sector','Ce que cela règle dans votre secteur'),
@@ -55,6 +55,11 @@ def fotos(l):
     return (f'<section class="s m" id="fotos" data-z="fotos"><div class="w fts"><div class="fts-a" data-ap><h2>{e(x["h"])}</h2><p class="g1">{e(x["p"][0])}</p></div>'
       f'<div class="fts-c" data-ap><div class="cmp v">{im("foto-ia",x["b1"])}{im("foto-antes",x["a1"]," class=cmp-a")}<input type="range" min="0" max="100" value="50" aria-label="{e(x["ar"])}"><i></i><b>{e(x["a"])}</b><b>{e(x["b"])}</b></div><p class="cmp-p">{e(x["n"])} <a href="{r("/videos/",l)}#v06">{e(x["v"])}</a></p></div>'
       f'<div class="fts-b" data-ap><p>{e(x["p"][1])}</p>{lis([e(y) for y in x["li"]])}</div></div></section>')
+def retratos(l):
+    'la misma persona en cuatro escenas: fotogramas de los vídeos de María, sin retocar; solo en «Vídeo, foto y avatares con IA»'
+    x=RETR[l]; o=''.join(f'<li><picture><source type="image/avif" srcset="/assets/v3/ret-{n}.avif"><img src="/assets/v3/ret-{n}.webp" width="560" height="700" alt="{e(a)}" loading="lazy" decoding="async"></picture></li>' for n,a in enumerate(x['al'],1))
+    return (f'<section class="s" id="retratos" data-z="retratos"><div class="w">{cab(x["h"],e(x["p"][0]),True)}<div class="rets" data-ap><ul>{o}</ul><b>{e(x["c"])}</b></div>'
+      f'<p class="cmp-p" data-ap>{e(x["n"])} <a href="{r("/videos/",l)}">{e(x["v"])}</a></p><div class="rets-b" data-ap><p>{e(x["p"][1])}</p>{lis([e(y) for y in x["li"]])}</div></div></section>')
 def sectores(l,k):
     o=''.join(f'<li class="dl">{mun(SECT[c][1],"104px")}<h3><a href="{rc(c,l)}">{e(nc(c,l))}</a></h3><p>{e(SS[k][c][ix(l)])}</p></li>' for c in SECT)
     return f'<section class="s n" data-z="sectores"><div class="w">{cab(t_("sect",l))}<ul class="dls ic" data-ap>{o}</ul></div></section>'
@@ -68,9 +73,9 @@ def textos(k,l):
     if l=='en': return {**SEN[k],'rel':REL[k]}
     t,d,h,lead,ph=O[k][l]; B=H[rs(k,l)]['b']; c=[x for x in B if x['t']=='cols'][0]['c']; q=[x for x in B if x['t']=='faq'][0]['q']
     inc=list(c[0].get('l') or [])
-    if k=='video': inc.insert(3,FOTO[l]['inc'])
+    if k=='video': inc[3:3]=[FOTO[l]['inc'],RETR[l]['inc']]
     if k=='web': inc[1]={'de':'Die Sprachen Ihrer Kunden, jede Version eigens geschrieben','nl':'De talen van je klanten, elke versie apart geschreven','fr':'Les langues de vos clients, chaque version écrite pour elles'}[l]
-    return {'t':t,'d':d,'h':h,'l':lead,'ph':ph,'pp':[[x for x in B if x['t']=='int'][0]['p']]+([FOTO[l]['pp']] if k=='video' else []),'inc':[(x,'') for x in inc],'ideal':c[1].get('l') or [],'pas':[(x,'') for x in (c[2].get('o') or c[2].get('l'))],'q':[tuple(x) for x in q[:2]]+([FOTO[l]['q']] if k=='video' else []),'rel':REL[k]}
+    return {'t':t,'d':d,'h':h,'l':lead,'ph':ph,'pp':[[x for x in B if x['t']=='int'][0]['p']]+([FOTO[l]['pp']] if k=='video' else []),'inc':[(x,'') for x in inc],'ideal':c[1].get('l') or [],'pas':[(x,'') for x in (c[2].get('o') or c[2].get('l'))],'q':[tuple(x) for x in q[:2]]+([FOTO[l]['q'],RETR[l]['q']] if k=='video' else []),'rel':REL[k]}
 def servicio(k,l):
     x=textos(k,l); url=rs(k,l); m=[(r('/',l),u('inicio',l)),(r('/servicios/',l),u('servicios',l)),(None,ns(k,l))]
     he=cabeza(l,m,x['h'],e(x['l']),'',bdiag(l)+bwa(l,u('wa-hola',l)+ns(k,l)+'.'),esfera=esf(k,'(max-width:899px) 72vw, 41vw',True))
@@ -84,7 +89,7 @@ def servicio(k,l):
         ex=(f'<section class="s m m2" data-z="saber"><div class="w">{cab(x["sh"])}<div class="sab">'+''.join(f'<article data-ap><h3>{e(a)}</h3><p>{e(c)}</p></article>' for a,c in x['sab'])+f'</div>{fu}</div></section>'
             f'<section class="s n" data-z="precio"><div class="w col3" data-ap>'+''.join(f'<div class="vd"><h2>{e(t_(a,l))}</h2>{lis([e(y) for y in x[a]],c)}{f"<p class=nota>{e(t_(chr(112)+chr(114)+chr(101)+chr(45)+chr(110),l))}</p>" if a=="pre" else ""}</div>' for a,c in(('pre',''),('pid',''),('no','no')))+'</div></section>')
     q=[(a,e(c)) for a,c in x['q']]
-    c=he+pr+(fotos(l) if k=='video' else '')+sectores(l,k)+inc+prueba(l,k)+ex+faq(l,q)+relac(l,x['rel'])+cierre(l)
+    c=he+pr+(fotos(l)+retratos(l) if k=='video' else '')+sectores(l,k)+inc+prueba(l,k)+ex+faq(l,q)+relac(l,x['rel'])+cierre(l)
     sv={'@type':'Service','@id':DOM+url+'#service','name':ns(k,l),'serviceType':ns(k,l),'description':x['d'],'url':DOM+url,'provider':{'@id':DOM+'/#org'},'areaServed':[{'@type':'City','name':n} for _,n in ZONAS]+[{'@type':'AdministrativeArea','name':'Costa del Sol'}],'audience':{'@type':'BusinessAudience','audienceType':', '.join(nc(s,l) for s in SECT)}}
     return pagina('/servicios/'+SERV[k][0]+'/',l,x['t'],x['d'],c,ld=grafo(url,l,x['t'],x['d'],m,[sv,ld_faq(x['q'])]),cine=CINE[k])
 def indice(l):

@@ -48,3 +48,43 @@ F={
  inc='Photos de produit avec un nouveau fond et une nouvelle lumière',
  q=('Une photo prise avec mon téléphone suffit-elle ?','Oui, si elle est nette et bien éclairée. Nous vous expliquons avant comment la prendre.')),
 }
+# Retratos con IA (María lo confirmó el 27-12-2026). Los cuatro retratos son fotogramas de sus propios vídeos, sin retocar: la misma persona en cuatro escenas.
+# al descripción de cada retrato · c etiqueta · n nota · v enlace · inc y q completan de, nl y fr
+RE={
+'es':dict(
+ h='Retratos con IA sin ir al estudio',
+ p=['Nos mandas varias fotos tuyas, de las que ya tienes en el móvil. De ahí salen retratos con otra luz, otro fondo y otra ropa, para tu web, tu perfil profesional y tus redes.','Cambia la escena, no la cara. Y la última palabra es tuya: si no te reconoces en un retrato, no se usa.'],
+ li=['Para ti: web, perfil profesional, redes y prensa','Para tu equipo, todos con el mismo estilo','Siempre con el permiso por escrito de cada persona'],
+ c='Con IA',al=['María Gil en un estudio, con jersey claro de cuello alto','María Gil en un salón luminoso, con jersey marrón','María Gil junto a una ventana, con jersey beige','María Gil en un jardín con olivos'],
+ n='Es María, la fundadora, en vídeos hechos con IA.',v='Ver los vídeos'),
+'en':dict(
+ h='AI portraits without a studio session',
+ p=['You send us several photos of yourself, the ones already on your phone. From those we make portraits with different light, a different background and different clothes, for your website, your professional profile and social media.','The scene changes, your face doesn’t. And you have the last word: if you don’t recognise yourself in a portrait, it isn’t used.'],
+ li=['For you: website, professional profile, social media and press','For your team, all in the same style','Always with each person’s written permission'],
+ c='With AI',al=['María Gil in a studio, wearing a pale roll-neck jumper','María Gil in a bright living room, wearing a brown top','María Gil by a window, wearing a beige jumper','María Gil in a garden with olive trees'],
+ n='This is María, our founder, in videos made with AI.',v='Watch the videos'),
+'de':dict(
+ h='Porträts mit KI ohne Fotostudio',
+ p=['Sie schicken uns mehrere Fotos von sich, die Sie schon auf dem Handy haben. Daraus entstehen Porträts mit anderem Licht, anderem Hintergrund und anderer Kleidung, für Website, berufliches Profil und soziale Netzwerke.','Die Szene ändert sich, das Gesicht nicht. Und Sie haben das letzte Wort: Erkennen Sie sich in einem Porträt nicht wieder, wird es nicht verwendet.'],
+ li=['Für Sie: Website, berufliches Profil, soziale Netzwerke und Presse','Für Ihr Team, alle im selben Stil','Immer mit schriftlicher Einwilligung jeder Person'],
+ c='Mit KI',al=['María Gil in einem Studio, mit hellem Rollkragenpullover','María Gil in einem hellen Wohnzimmer, mit braunem Oberteil','María Gil am Fenster, mit beigem Pullover','María Gil in einem Garten mit Olivenbäumen'],
+ n='Das ist María, die Gründerin, in Videos, die mit KI entstanden sind.',v='Videos ansehen',
+ inc='Porträts für Website, berufliches Profil und soziale Netzwerke',
+ q=('Welche Fotos brauchen Sie für ein Porträt?','Mehrere aktuelle, scharfe Fotos mit gutem Licht und ohne Filter, aus verschiedenen Blickwinkeln. Vorher sagen wir Ihnen, welche sich eignen.')),
+'nl':dict(
+ h='Portretten met AI zonder fotostudio',
+ p=['Je stuurt ons een paar foto’s van jezelf die al op je telefoon staan. Daar maken we portretten van met ander licht, een andere achtergrond en andere kleding, voor je website, je zakelijke profiel en sociale media.','De scène verandert, je gezicht niet. En jij hebt het laatste woord: herken je jezelf niet in een portret, dan gebruiken we het niet.'],
+ li=['Voor jou: website, zakelijk profiel, sociale media en pers','Voor je team, allemaal in dezelfde stijl','Altijd met schriftelijke toestemming van iedereen'],
+ c='Met AI',al=['María Gil in een studio, met een lichte coltrui','María Gil in een lichte woonkamer, met een bruine top','María Gil bij een raam, met een beige trui','María Gil in een tuin met olijfbomen'],
+ n='Dit is María, de oprichter, in video’s die met AI zijn gemaakt.',v='Bekijk de video’s',
+ inc='Portretten voor je website, zakelijke profiel en sociale media',
+ q=('Welke foto’s zijn er nodig voor een portret?','Meerdere recente, scherpe foto’s met goed licht en zonder filters, vanuit verschillende hoeken. Vooraf zeggen we je welke geschikt zijn.')),
+'fr':dict(
+ h='Portraits avec l’IA sans passer par le studio',
+ p=['Vous nous envoyez plusieurs photos de vous, celles que vous avez déjà sur votre téléphone. Nous en tirons des portraits avec une autre lumière, un autre fond et une autre tenue, pour votre site, votre profil professionnel et vos réseaux.','La scène change, pas le visage. Et vous avez le dernier mot : si vous ne vous reconnaissez pas dans un portrait, il n’est pas utilisé.'],
+ li=['Pour vous : site, profil professionnel, réseaux et presse','Pour votre équipe, tous dans le même style','Toujours avec l’accord écrit de chaque personne'],
+ c='Avec l’IA',al=['María Gil dans un studio, en pull clair à col roulé','María Gil dans un salon lumineux, en haut marron','María Gil près d’une fenêtre, en pull beige','María Gil dans un jardin planté d’oliviers'],
+ n='C’est María, la fondatrice, dans des vidéos créées avec l’IA.',v='Voir les vidéos',
+ inc='Portraits pour votre site, votre profil professionnel et vos réseaux',
+ q=('Quelles photos faut-il pour un portrait ?','Plusieurs photos récentes, nettes, bien éclairées et sans filtre, sous différents angles. Nous vous disons avant de commencer lesquelles conviennent.')),
+}

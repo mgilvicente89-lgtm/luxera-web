@@ -486,6 +486,10 @@ body.quieta{overflow:hidden}
 .cmp.x0 b:first-of-type,.cmp.x1 b:last-of-type{opacity:0}
 .cmp.v{aspect-ratio:3/5;max-width:25rem;margin-inline:auto;box-shadow:0 40px 90px -50px rgba(74,50,38,.8)}
 .cmp-p{margin-top:1rem;font-size:.96rem;color:var(--tx-2)}
+/* retratos con IA: la misma persona en cuatro escenas */
+.rets{position:relative}.rets ul{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.rets li{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--mar-2);box-shadow:0 34px 70px -46px rgba(74,50,38,.8)}.rets img{width:100%;height:100%;object-fit:cover;display:block}
+.rets b{position:absolute;top:.8rem;left:.8rem;padding:.36rem .85rem;border-radius:99px;background:rgba(42,29,21,.86);color:var(--mar);font-weight:600;font-size:.88rem}.rets-b{margin-top:2rem}.rets-b p{max-width:36em}.rets-b .lis{margin-top:1.3rem}
+@media (min-width:900px){.rets ul{grid-template-columns:repeat(4,1fr);gap:1.2rem}.rets li{border-radius:26px}.rets li:nth-child(even){translate:0 2.4rem}.rets+.cmp-p{margin-top:3.6rem}.rets-b{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,6rem);margin-top:2.6rem}.rets-b .lis{margin-top:0}}
 .fts{display:grid;gap:2.2rem}.fts-a .g1{margin-top:1.3rem;max-width:32em;font-size:var(--t-4);line-height:1.5}.fts-b .lis{margin-top:1.4rem}.fts-b p{max-width:36em}.fts-c .cmp-p{max-width:25rem;margin-inline:auto;text-align:center}.fts-c .cmp-p a{display:block;width:fit-content;margin:.4rem auto 0}
 @media (min-width:900px){.fts{grid-template:auto auto/1fr minmax(0,25rem);gap:2.2rem clamp(2.5rem,6vw,6rem)}.fts-a{align-self:end}.fts .dt>.tg{line-height:1}.fts-b{align-self:start}.fts-c{grid-area:1/2/3/3}.fts h2{--wd:calc(var(--an) - 25rem - clamp(2.5rem,6vw,6rem))}}
 
