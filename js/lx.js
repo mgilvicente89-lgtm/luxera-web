@@ -127,6 +127,34 @@ if(vs.length&&W.IntersectionObserver){var iv=new IntersectionObserver(function(e
     function pinta(){b.setAttribute('aria-label',v.dataset.pa?L[1]:L[0]);b.innerHTML='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="'+(v.dataset.pa?'M4 2.5v11l9-5.5z':'M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z')+'"/></svg>'}
     b.addEventListener('click',function(){if(v.dataset.pa){delete v.dataset.pa;v.play()}else{v.dataset.pa=1;v.pause()}pinta()});pinta();t.appendChild(b)})}
 
+/* ---------- subtítulos de los vídeos: una sola vez y en el idioma de la página ---------- */
+/* los pinta la página sobre el vídeo (dentro de .sv); a pantalla completa, donde la página no llega, los pone el propio reproductor */
+var LX=W.LX=W.LX||{};
+LX.subt=function(v){var c=v.parentNode,p=D.createElement('p'),k=null,q=null,w=[],si=true,na=false,id=0,tm=0;
+  p.className='su';p.hidden=true;p.setAttribute('aria-hidden','true');c.appendChild(p);
+  function modo(){if(k)k.mode=na?(si?'showing':'disabled'):'hidden'}
+  function pon(){var a=k&&!na&&si&&k.activeCues&&k.activeCues[0]||null,t=v.currentTime;
+    if(a!==q){q=a;w=[];p.hidden=!a;p.textContent='';
+      if(a){p.classList.toggle('al',typeof a.line==='number'&&!a.snapToLines&&a.line<85);
+        a.text.split(/<(?=\d\d:)/).forEach(function(x){var m=x.match(/^(\d\d):(\d\d):([\d.]+)>/),s=D.createElement('span');s.textContent=m?x.slice(m[0].length):x;p.appendChild(s);w.push([m?m[1]*3600+m[2]*60+ +m[3]:0,s])})}}
+    if(q)w.forEach(function(x){x[1].classList.toggle('no',!quieto&&x[0]>t+.03)})}
+  function gira(){pon();id=v.paused||v.ended?0:requestAnimationFrame(gira)}
+  /* con los mandos del vídeo a la vista, el subtítulo sube para no quedar debajo */
+  function mandos(){c.classList.add('ct');clearTimeout(tm);tm=setTimeout(function(){if(!v.paused)c.classList.remove('ct')},3200)}
+  ['pointermove','pointerdown','keydown','focusin'].forEach(function(e){c.addEventListener(e,mandos,{passive:true})});
+  v.addEventListener('pause',mandos);v.addEventListener('play',function(){mandos();if(!id)gira()});
+  ['seeked','timeupdate','loadeddata'].forEach(function(e){v.addEventListener(e,pon)});
+  /* quien los quite o los ponga desde el menú del reproductor manda; y nunca salen dos a la vez */
+  v.textTracks.addEventListener('change',function(){if(!k||na)return;if(k.mode==='showing'){si=true;modo()}else if(k.mode==='disabled')si=false;pon()});
+  function llena(x){if(x===na)return;na=x;modo();pon()}
+  ['fullscreenchange','webkitfullscreenchange'].forEach(function(e){D.addEventListener(e,function(){llena((D.fullscreenElement||D.webkitFullscreenElement)===v)})});
+  v.addEventListener('webkitbeginfullscreen',function(){llena(true)});v.addEventListener('webkitendfullscreen',function(){llena(false)});
+  /* pone la pista del idioma de la página: x = {l: idioma, n: nombre, s: archivo, c: el vídeo habla ese idioma} */
+  return function(x){$$('track',v).forEach(function(t){v.removeChild(t)});k=q=null;w=[];p.hidden=true;si=true;if(!x)return;
+    var t=D.createElement('track');t.kind=x.c?'captions':'subtitles';t.srclang=x.l;t.label=x.n;t.src=x.s;v.appendChild(t);k=t.track;modo();
+    k.addEventListener('cuechange',pon);t.addEventListener('load',pon)}};
+$$('.sv video[data-sub]').forEach(function(v){var x=v.dataset.sub.split('|');LX.subt(v)({l:x[0],n:x[1],s:x[2],c:x[3]==='1'})});
+
 /* ---------- comparador antes / después ---------- */
 /* se arrastra desde cualquier punto; con el dedo, solo si el gesto va de lado. La primera vez que se ve, la línea baja sola hasta la mitad */
 $$('.cmp').forEach(function(c){var i=$('input',c),id=0,x0=null,mv=0,tm=0;
@@ -144,7 +172,6 @@ $$('.cmp').forEach(function(c){var i=$('input',c),id=0,x0=null,mv=0,tm=0;
     tm=setTimeout(function(){var t0=0;id=requestAnimationFrame(function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1600),q=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;u(100-50*q);if(p<1)id=requestAnimationFrame(f)})},450)},{threshold:.5}).observe(c)});
 
 /* ---------- mensajes: WhatsApp, email o CRM ---------- */
-var LX=W.LX=W.LX||{};
 LX.tel='34711297128';LX.mail='info@luxera-digital.es';LX.T=T;LX.track=track;
 LX.wa=function(t){return 'https://wa.me/'+LX.tel+'?text='+encodeURIComponent(t)};
 LX.correo=function(a,t){return 'mailto:'+LX.mail+'?subject='+encodeURIComponent(a)+'&body='+encodeURIComponent(t)};

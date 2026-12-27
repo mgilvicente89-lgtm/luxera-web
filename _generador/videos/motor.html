@@ -40,6 +40,8 @@ body{width:720px;height:1280px;overflow:hidden;background:#d8c7bb;color:var(--es
 .sub{z-index:50;left:0;top:0;width:720px;height:1280px}
 .sub .pi{position:absolute;border-radius:26px;background:linear-gradient(160deg,rgba(60,43,33,.985),rgba(35,24,17,.99));box-shadow:0 14px 34px -14px rgba(20,12,7,.65),inset 0 0 0 1.5px rgba(246,240,230,.17);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
 .sub .tx{position:absolute;left:0;width:720px;text-align:center;font-weight:600;color:var(--ma);letter-spacing:-.008em;line-height:1.24;white-space:nowrap}
+/* sin subtítulo dentro (los pone la página en su idioma): base oscura donde estaba el antiguo */
+.base{left:0;top:0;width:720px;height:1280px;background:linear-gradient(180deg,rgba(37,27,20,0) calc(var(--y) - 172px),rgba(37,27,20,.1) calc(var(--y) - 132px),rgba(37,27,20,.36) calc(var(--y) - 86px),rgba(37,27,20,.72) calc(var(--y) - 44px),rgba(37,27,20,.94) calc(var(--y) - 14px),#251b14 var(--y))}
 /* segunda línea del subtítulo: la traducción, más pequeña */
 .sub .tr{display:inline-block;font-size:.72em;font-weight:500;letter-spacing:0;opacity:.8;margin-top:.14em}
 .foto{overflow:hidden;border-radius:34px;box-shadow:0 30px 70px -26px rgba(42,29,21,.62),0 0 0 2px rgba(255,255,255,.6)}
@@ -114,7 +116,7 @@ function fondo(E,o){const f=$('div','fo',E),i=im(`/w/assets/v3/uni/m-${String(o.
 
 const ESC={
 /* bd: alto, fotograma a fotograma, de la franja de arriba que el original traía «estirada»; se rellena con el reflejo de lo de debajo o, si el pelo queda muy cerca (bk), alargando los bk píxeles de debajo */
-av(o,E){const c=$('canvas','v');c.width=720*X;c.height=1280*X;E.prepend(c);const x=c.getContext('2d');x.scale(X,X);x.imageSmoothingQuality='high';const P=(o.par||[]).map(q=>({q,i:(lista.push(carga('/g/parches/'+q[0]).then(i=>q.i=i)),q)}));
+av(o,E){const c=$('canvas','v');c.width=720*X;c.height=1280*X;E.prepend(c);if(window.SIN){const b=$('div','e base');b.style.setProperty('--y',(o.base||window.SIN)+'px');c.after(b)}const x=c.getContext('2d');x.scale(X,X);x.imageSmoothingQuality='high';const P=(o.par||[]).map(q=>({q,i:(lista.push(carga('/g/parches/'+q[0]).then(i=>q.i=i)),q)}));
  G.dib.push({o,f:n=>cl(o.fr??n+(o.de||0),o.a+(o.de||0),(o.fb??o.b-1)),d:(g,n)=>{const K=g.naturalWidth/720,dib=(sx,sy,sw,sh,...d)=>x.drawImage(g,sx*K,sy*K,sw*K,sh*K,...d);const y=o.cr?paso(o.cr.map(q=>[q[0],0,q[1]]),n)[1]:0;if(y>0){const h=1280-y,w=h*.5625;dib((720-w)/2,y,w,h,0,0,720,1280)}else if(o.rec)dib(o.rec[0],o.rec[1],o.rec[2],o.rec[2]*16/9,0,0,720,1280);else x.drawImage(g,0,0,720,1280);const bd=o.bd&&!o.cr&&!o.rec?o.bd[n-o.a]||0:0;if(bd&&o.bk)dib(0,bd,720,o.bk,0,0,720,bd+o.bk);else if(bd){x.save();x.scale(1,-1);dib(0,bd,720,bd,0,-bd,720,bd);x.restore()}/* cp:[x,y,ancho,alto]: borra una línea fina con lo que hay justo encima y debajo */(o.cp||[]).forEach(([X,Y,W,H])=>{dib(X,Y-H,W,H,X,Y,W,H);x.globalAlpha=.5;dib(X,Y+H,W,H,X,Y,W,H);x.globalAlpha=1});P.forEach(({q})=>{if(n>=(q[3]??-1)&&n<(q[4]??1e9))x.drawImage(q.i,q[1],q[2])})}})},
 fs(o,E){fondo(E,o)},
 fin(o,E){fondo(E,{bg:o.bg??132,by:o.by??-60,bz:[1.1,1.02],...o,velo:o.velo||'linear-gradient(180deg,rgba(247,240,232,.34),rgba(247,240,232,.2) 38%,rgba(247,240,232,.62) 62%,rgba(247,240,232,.5))'});
@@ -139,6 +141,6 @@ function subs(S,E,sy,N,esc){const av=q=>esc.some(s=>s.z==='av'&&s.a<q.b+6&&s.b>q
 
 window.monta=async(id)=>{const R=V[id];if(R.subs===undefined)R.subs=S[id];const r=document.getElementById('r');r.innerHTML='';G.pin=[];G.dib=[];G.fin=[];G.avisos=[];lista.length=0;await document.fonts.ready;await Promise.all(['500 20px Syne','700 20px Syne','800 20px Syne','400 20px Inter','500 20px Inter','600 20px Inter'].map(f=>document.fonts.load(f,'áé')));
  R.esc.forEach((s,k)=>{const E=$('div','esc',r);E.o=s;s.E=E;E.style.zIndex=k+1;const pre=s.en??(k?6:0);ESC[s.z](s,E);(s.el||[]).forEach(o=>{const q={...o};q.a??=s.a-30;q.b??=s.b+30;TIPO[q.z](q,E)});const sig=R.esc[k+1];const fn=s.b+(sig?(sig.en??6):0);G.pin.push(n=>{const v=n>=s.a&&n<fn;E.style.display=v?'':'none';E.vi=v;if(v)E.style.opacity=pre?sal((n-s.a+1)/pre):1});G.dib.forEach(d=>d.E??=E)});
- if(R.subs)subs(R.subs,r,R.sy||1152,R.n,R.esc);await Promise.all(lista);G.fin.forEach(f=>f());return G.avisos};
+ if(R.subs&&!window.SIN)subs(R.subs,r,R.sy||1152,R.n,R.esc);await Promise.all(lista);G.fin.forEach(f=>f());return G.avisos};
 window.pinta=async n=>{G.pin.forEach(f=>f(n));const D=G.dib.filter(d=>d.E.vi&&!(d.o.z&&(n<d.o.a||n>=d.o.b)));await Promise.all(D.map(async d=>{const k=Math.round(d.f(n));d.d(await cuadro(k),k)}));for(const u of [...G.img.keys()])if(u.startsWith('/f/')&&G.img.size>60)G.img.delete(u);await new Promise(r=>requestAnimationFrame(()=>r()))};
 </script></body></html>
