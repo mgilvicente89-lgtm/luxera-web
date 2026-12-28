@@ -7,7 +7,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-28 · SEO local, limpieza de marca, fotos de María y asistente
 
-- **Estado:** en directo desde el 28-12-2026 (`980068c`; las fotos, `b1613a0`). Comprobado en la web publicada: los archivos cambiados son iguales a los de aquí.
+- **Estado:** en directo desde el 28-12-2026 (`980068c`; las fotos, `b1613a0` y, con más detalle, `e993f19`). Comprobado en la web publicada: los archivos cambiados son iguales a los de aquí.
 - **Pedido por:** María, 28-12-2026: SEO para clientes locales de Marbella, San Pedro, Estepona y la Costa del Sol; fuera cualquier rastro de la marca anterior, de equipo inventado y de precios cerrados; lista de lo que falta fuera de la
   web; y revisión del asistente. Y después: «la imagen esta mía de María en la presentación se ve con muy mala calidad».
 - **Páginas nuevas, en los cinco idiomas:** «Branding en Marbella» y «Agencia de marketing digital en San Pedro Alcántara». Son 550 páginas.
@@ -25,7 +25,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Fuera de la web:** lista paso a paso para la ficha de Google, reseñas, Bing, directorios gratuitos y redes, con cada texto listo para pegar. María la tiene en una página privada.
 - **Comprobado:** 550 páginas sin títulos ni descripciones repetidos o largos, un solo `h1`, todas las imágenes con texto alternativo, idiomas y canónicas bien, datos estructurados sin errores, enlaces sin roturas, 0 avisos de accesibilidad
   en diez páginas y ningún desbordamiento en 150 vistas.
-- **Cómo se deshace:** volver a `6b4401e` quita todo lo de la web; volver a `980068c`, solo las fotos. La versión anterior del asistente está guardada en ElevenLabs.
+- **Cómo se deshace:** volver a `6b4401e` quita todo lo de la web; volver a `980068c`, solo las fotos; volver a `b1613a0`, solo la segunda mejora de las fotos. La versión anterior del asistente está guardada en ElevenLabs.
 
 ## 2026-12-27 · Subtítulos de los vídeos: una sola vez y en el idioma de la página
 

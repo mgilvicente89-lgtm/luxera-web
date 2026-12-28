@@ -74,8 +74,10 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 61 | Foto del taller de Miami con el logo antiguo en el portátil: fuera de la galería. Los archivos `taller-miami-1*` y `retrato-maria*` siguen en la web sin que nadie los use. | Borrarlos junto con los demás archivos antiguos, con el sí de María |
 | 62 | Vídeos 18 y 32: no están en la web. Hechos con lo nuevo para redes. | Se pueden añadir a la página de vídeos si María quiere |
 | 63 | Subtítulos de los vídeos: una sola vez y en el idioma de la página. | Hecho y en directo desde el 27-12-2026 (`6b4401e`). Para deshacerlo: `a4efc96` |
-| 64 | SEO local, limpieza de marca y fotos de María. | Hecho y en directo desde el 28-12-2026 (`980068c` y `b1613a0`). Para deshacerlo: `6b4401e` |
+| 64 | SEO local, limpieza de marca y fotos de María. | Hecho y en directo desde el 28-12-2026 (`980068c`, `b1613a0` y `e993f19`). Para deshacerlo: `6b4401e` |
 | 65 | Ficha de Google, reseñas, Bing, directorios y redes: lista con los textos para pegar. | Entregada el 28-12-2026 en una página privada. La va haciendo María; la descripción y los servicios se pueden poner desde aquí con su sí |
+| 71 | Ficha de Google: 17 publicaciones programadas llevan la imagen con las letras antiguas. Las 17 imágenes nuevas están hechas. | Bloqueado: falta el sí de María para cambiarlas en su ficha. La primera sale el 29-12-2026 a las 10:00 |
+| 72 | Ficha de Google: 27 fotos y 6 vídeos con la imagen antigua. | Bloqueado: borrarlos no se puede deshacer; falta el sí de María |
 | 66 | Search Console cuenta dos páginas no encontradas (404). Desde el 2-12-2026 no se ha borrado ninguna página ni ha habido enlaces rotos: vienen de antes o de otra web. | Bloqueado: faltan las dos direcciones. Con ellas se redirigen |
 | 67 | Equipo en la web: solo aparece María. | [POR CONFIRMAR]: si quiere enseñar a su equipo, decir quién y con qué nombre |
 | 68 | La voz de algunos vídeos dice «LuXera» y no «LuXera Digital». | [POR CONFIRMAR]. Pide grabar otra vez |
