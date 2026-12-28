@@ -19,7 +19,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Marca:** «LuXera Digital» completo en todos los textos. Los subtítulos de los vídeos repiten lo que dice la voz, que a veces dice «LuXera».
 - **Equipo:** fuera las frases que hablaban de un equipo sin nombres. Queda María Gil, fundadora, que dirige cada proyecto.
 - **Archivos borrados, con restos de la marca anterior y sin uso:** `script.js`, `styles.css` y `assets/backgrounds/desk-atelier.webp`. En el generador se han vaciado diez textos heredados que ya no salían en ninguna página.
-- **Fotos de María:** el doble de resolución en la portada y en Sobre LuXera Digital. Misma cara, misma luz y mismo color. Salen de la única copia que hay; si aparece el original, se pueden mejorar más.
+- **Fotos de María:** el doble de resolución en la portada y en Sobre LuXera Digital. Misma cara, misma luz y mismo color. Rehechas el mismo día desde una copia más grande (1398 × 1404), con más detalle de verdad en la piel y el pelo; si aparece el original, se pueden mejorar más.
 - **Asistente (LuXy):** habla como LuXera Digital, ofrece el diagnóstico gratuito, no da precios ni horquillas, y presupuestos, reuniones, quejas, facturas y colaboraciones los pasa a María con su WhatsApp y su correo. Probado antes de
   publicarlo y otra vez después.
 - **Fuera de la web:** lista paso a paso para la ficha de Google, reseñas, Bing, directorios gratuitos y redes, con cada texto listo para pegar. María la tiene en una página privada.

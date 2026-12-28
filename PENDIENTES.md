@@ -75,11 +75,11 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 62 | Vídeos 18 y 32: no están en la web. Hechos con lo nuevo para redes. | Se pueden añadir a la página de vídeos si María quiere |
 | 63 | Subtítulos de los vídeos: una sola vez y en el idioma de la página. | Hecho y en directo desde el 27-12-2026 (`6b4401e`). Para deshacerlo: `a4efc96` |
 | 64 | SEO local, limpieza de marca y fotos de María. | Hecho y en directo desde el 28-12-2026 (`980068c` y `b1613a0`). Para deshacerlo: `6b4401e` |
-| 65 | Ficha de Google, reseñas, Bing, directorios y redes: lista con los textos para pegar. | Entregada el 28-12-2026 en una página privada. La va haciendo María; la descripción, los servicios y las zonas se pueden poner desde aquí con su sí |
+| 65 | Ficha de Google, reseñas, Bing, directorios y redes: lista con los textos para pegar. | Entregada el 28-12-2026 en una página privada. La va haciendo María; la descripción y los servicios se pueden poner desde aquí con su sí |
 | 66 | Search Console cuenta dos páginas no encontradas (404). Desde el 2-12-2026 no se ha borrado ninguna página ni ha habido enlaces rotos: vienen de antes o de otra web. | Bloqueado: faltan las dos direcciones. Con ellas se redirigen |
 | 67 | Equipo en la web: solo aparece María. | [POR CONFIRMAR]: si quiere enseñar a su equipo, decir quién y con qué nombre |
 | 68 | La voz de algunos vídeos dice «LuXera» y no «LuXera Digital». | [POR CONFIRMAR]. Pide grabar otra vez |
-| 69 | Fotos de María: hechas desde la única copia que hay (540 × 675). | Se pueden mejorar si aparece el archivo original |
+| 69 | Fotos de María: hechas desde la copia más grande que hay (1398 × 1404, con el retrato en una parte). | Se pueden mejorar si aparece el archivo original |
 | 70 | El asistente da el contacto de María, pero no la avisa. | Tal como está. Avisarla pediría otra herramienta y mandar datos fuera: lo decide María |
 | 58 | El mapa del sitio dice que todas las páginas cambiaron el 24-12-2026. Las que se han cambiado después deberían llevar su fecha, para que Google las revise antes. | Hecho y en directo desde el 27-12-2026 (`a4efc96`) |
 | 50 | El asistente atiende dos conversaciones a la vez. Con quince minutos, una ventana olvidada ocupa su sitio más rato que antes. | Vigilar: solo importa si crecen las visitas |
