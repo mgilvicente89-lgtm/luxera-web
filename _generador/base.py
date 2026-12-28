@@ -188,7 +188,7 @@ OGK=re.compile(r'class="ph-e[^>]*>(?!<span class="tri">)<picture><source[^>]*?sr
 def og_de(c):
     'imagen para compartir: la esfera o el mundo que preside la página'
     m=OGK.search(c); p=f'/assets/og/{m.group(1)}.jpg' if m else ''; return p if p and existe(p) else '/assets/og/luxera-digital.jpg'
-TODAS=set(); NOINDEX=set()   # para el mapa del sitio
+TODAS=set(); VIDEOS={}; NOINDEX=set()   # para el mapa del sitio
 def pagina(es,l,titulo,desc,cuerpo,url=None,og=None,ld=None,noindex=False,css='',js='',pre='',cls='',og_tipo='website',alt=None,cine=(0,40),cab_='',pie_=''):
     url=url or r(es,l); a=alt if alt is not None else ALT.get(es,{}); titulo=tit(TIT[url]) if url in TIT else titulo; desc=DES.get(url,desc); (NOINDEX if noindex else TODAS).add(url)
     hl=''.join(f'<link rel="alternate" hreflang="{k}" href="{DOM+a[k]}">' for k in (*IDI,'ru') if k in a) if len(a)>1 else ''

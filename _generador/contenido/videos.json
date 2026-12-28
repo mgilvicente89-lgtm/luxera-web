@@ -15,7 +15,14 @@
 "fr": "Arrêtez de publier pour publier : les données qui montrent ce qui attire des clients et où votre budget rapporte."
 },
 "l": "en",
-"s": 10
+"s": 10,
+"u": {
+"es": "mide-lo-que-de-verdad-funciona",
+"en": "measure-what-actually-works",
+"de": "messen-was-wirklich-wirkt",
+"nl": "meet-wat-echt-werkt",
+"fr": "mesurez-ce-qui-fonctionne-vraiment"
+}
 },
 "02": {
 "t": {
@@ -33,7 +40,14 @@
 "fr": "Site, CRM, agenda et ventes dans un seul système, avec le travail répétitif automatisé."
 },
 "l": "en",
-"s": 15
+"s": 15,
+"u": {
+"es": "todo-tu-negocio-conectado",
+"en": "your-whole-business-connected",
+"de": "ihr-ganzes-unternehmen-vernetzt",
+"nl": "je-hele-bedrijf-verbonden",
+"fr": "toute-votre-entreprise-connectee"
+}
 },
 "03": {
 "t": {
@@ -51,7 +65,14 @@
 "fr": "Pourquoi une marque premium se voit dans chaque interaction, pas seulement dans le logo."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "el-lujo-esta-en-los-detalles",
+"en": "luxury-is-in-the-details",
+"de": "luxus-steckt-im-detail",
+"nl": "luxe-zit-in-de-details",
+"fr": "le-luxe-est-dans-les-details"
+}
 },
 "04": {
 "t": {
@@ -69,7 +90,14 @@
 "fr": "Votre site est la première impression : comment le concevoir pour inspirer confiance et convertir."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "tu-web-habla-antes-que-tu",
+"en": "your-website-speaks-before-you-do",
+"de": "ihre-website-spricht-zuerst",
+"nl": "je-website-spreekt-eerst",
+"fr": "votre-site-parle-avant-vous"
+}
 },
 "05": {
 "t": {
@@ -87,7 +115,14 @@
 "fr": "Un agent IA répond et prend des rendez-vous en dehors des horaires."
 },
 "l": "en",
-"s": 12
+"s": 12,
+"u": {
+"es": "tu-negocio-abierto-24-7",
+"en": "your-business-open-24-7",
+"de": "ihr-unternehmen-rund-um-die-uhr",
+"nl": "je-bedrijf-24-7-open",
+"fr": "votre-entreprise-ouverte-24-h-24"
+}
 },
 "06": {
 "t": {
@@ -105,7 +140,14 @@
 "fr": "Comment transformer une simple photo produit en visuel de campagne avec l’IA."
 },
 "l": "es",
-"s": 9
+"s": 9,
+"u": {
+"es": "de-foto-normal-a-campana-con-ia",
+"en": "from-plain-photo-to-ai-campaign",
+"de": "vom-einfachen-foto-zur-ki-kampagne",
+"nl": "van-gewone-foto-naar-ai-campagne",
+"fr": "d-une-photo-simple-a-une-campagne-ia"
+}
 },
 "07": {
 "t": {
@@ -123,7 +165,14 @@
 "fr": "Contexte, objectif, public et format : la structure de prompt qui fait la différence."
 },
 "l": "es",
-"s": 12
+"s": 12,
+"u": {
+"es": "chatgpt-4-claves-para-mejores-respuestas",
+"en": "chatgpt-4-keys-to-better-answers",
+"de": "chatgpt-4-schluessel-fuer-bessere-antworten",
+"nl": "chatgpt-4-sleutels-voor-betere-antwoorden",
+"fr": "chatgpt-4-cles-pour-de-meilleures-reponses"
+}
 },
 "08": {
 "t": {
@@ -141,7 +190,14 @@
 "fr": "Une marque de luxe ne tient pas à la dorure mais à votre communication, présentation et perception."
 },
 "l": "es",
-"s": 27
+"s": 27,
+"u": {
+"es": "premium-no-es-decoracion",
+"en": "premium-is-not-decoration",
+"de": "premium-ist-keine-dekoration",
+"nl": "premium-is-geen-decoratie",
+"fr": "premium-n-est-pas-decoration"
+}
 },
 "09": {
 "t": {
@@ -159,7 +215,14 @@
 "fr": "Une propriété d’exception mérite un site et des visuels à sa hauteur pour séduire les acheteurs internationaux."
 },
 "l": "es",
-"s": 19
+"s": 19,
+"u": {
+"es": "inmobiliaria-mas-que-fotografias",
+"en": "real-estate-more-than-photos",
+"de": "immobilien-mehr-als-fotos",
+"nl": "vastgoed-meer-dan-fotos",
+"fr": "immobilier-plus-que-des-photos"
+}
 },
 "10": {
 "t": {
@@ -177,7 +240,14 @@
 "fr": "Textures, calme et détail : une identité de marque que l’on ressent."
 },
 "l": "en",
-"s": 47
+"s": 47,
+"u": {
+"es": "una-marca-con-alma",
+"en": "a-brand-with-soul",
+"de": "eine-marke-mit-seele",
+"nl": "een-merk-met-ziel",
+"fr": "une-marque-qui-a-une-ame"
+}
 },
 "11": {
 "t": {
@@ -195,7 +265,14 @@
 "fr": "On demande désormais à ChatGPT et à l’IA de Google : comment y faire apparaître votre marque."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "visibilidad-en-las-respuestas-de-ia",
+"en": "visibility-in-ai-answers",
+"de": "sichtbar-in-ki-antworten",
+"nl": "zichtbaar-in-ai-antwoorden",
+"fr": "visible-dans-les-reponses-de-l-ia"
+}
 },
 "12": {
 "t": {
@@ -213,7 +290,14 @@
 "fr": "Votre site doit convertir : un design qui a un but et une stratégie pour grandir."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "una-web-bonita-no-basta",
+"en": "a-beautiful-website-is-not-enough",
+"de": "schoen-allein-reicht-nicht",
+"nl": "mooi-alleen-is-niet-genoeg",
+"fr": "un-beau-site-ne-suffit-pas"
+}
 },
 "13": {
 "t": {
@@ -231,7 +315,14 @@
 "fr": "Comment l’IA répond, prend rendez-vous, enregistre les clients dans le CRM et synchronise les processus."
 },
 "l": "es",
-"s": 12
+"s": 12,
+"u": {
+"es": "tu-negocio-mas-inteligente",
+"en": "a-smarter-business",
+"de": "ein-smarteres-unternehmen",
+"nl": "een-slimmer-bedrijf",
+"fr": "une-entreprise-plus-intelligente"
+}
 },
 "14": {
 "t": {
@@ -249,7 +340,14 @@
 "fr": "Traduire ne suffit pas : il faut communiquer, se positionner et inspirer confiance sur chaque marché."
 },
 "l": "es",
-"s": 13
+"s": 13,
+"u": {
+"es": "llegar-a-clientes-internacionales",
+"en": "reaching-international-clients",
+"de": "internationale-kunden-erreichen",
+"nl": "internationale-klanten-bereiken",
+"fr": "toucher-des-clients-internationaux"
+}
 },
 "15": {
 "t": {
@@ -267,7 +365,14 @@
 "fr": "Un site confus ou lent fait perdre des clients sans que vous le voyiez. Chaque interaction compte."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "la-fuga-silenciosa",
+"en": "the-silent-leak",
+"de": "das-stille-leck",
+"nl": "het-stille-lek",
+"fr": "la-fuite-silencieuse"
+}
 },
 "16": {
 "t": {
@@ -285,7 +390,14 @@
 "fr": "Des solutions digitales pensées autour de vos objectifs, pas des modèles génériques."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "tu-negocio-no-es-una-plantilla",
+"en": "your-business-is-not-a-template",
+"de": "ihr-unternehmen-ist-keine-vorlage",
+"nl": "je-bedrijf-is-geen-template",
+"fr": "votre-entreprise-n-est-pas-un-modele"
+}
 },
 "17": {
 "t": {
@@ -303,7 +415,14 @@
 "fr": "Votre marque a besoin d’une identité distinctive pour qu’on s’en souvienne."
 },
 "l": "en",
-"s": 7
+"s": 7,
+"u": {
+"es": "estar-online-no-es-suficiente",
+"en": "being-online-is-not-enough",
+"de": "online-sein-reicht-nicht",
+"nl": "online-zijn-is-niet-genoeg",
+"fr": "etre-en-ligne-ne-suffit-pas"
+}
 },
 "19": {
 "t": {
@@ -321,7 +440,14 @@
 "fr": "Votre entreprise n’est pas générique, votre technologie non plus."
 },
 "l": "en",
-"s": 10
+"s": 10,
+"u": {
+"es": "tecnologia-que-se-adapta-a-ti",
+"en": "technology-that-adapts-to-you",
+"de": "technik-die-sich-anpasst",
+"nl": "technologie-die-zich-aanpast",
+"fr": "une-technologie-qui-s-adapte"
+}
 },
 "20": {
 "t": {
@@ -339,7 +465,14 @@
 "fr": "Relances intelligentes et systèmes connectés pour convertir les demandes en clients."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "leads-no-es-igual-a-clientes",
+"en": "leads-are-not-clients",
+"de": "leads-sind-keine-kunden",
+"nl": "leads-zijn-geen-klanten",
+"fr": "un-lead-n-est-pas-un-client"
+}
 },
 "21": {
 "t": {
@@ -357,7 +490,14 @@
 "fr": "Grandir entouré des meilleurs : nouvelles perspectives, objectifs plus grands."
 },
 "l": "en",
-"s": 10
+"s": 10,
+"u": {
+"es": "formacion-en-miami",
+"en": "training-in-miami",
+"de": "weiterbildung-in-miami",
+"nl": "opleiding-in-miami",
+"fr": "formation-a-miami"
+}
 },
 "22": {
 "t": {
@@ -375,7 +515,14 @@
 "fr": "Rôle, contexte, tâche et format : le modèle de prompt qui fait vraiment travailler l’IA."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "estas-usando-mal-la-ia",
+"en": "you-are-using-ai-wrong",
+"de": "sie-nutzen-ki-falsch",
+"nl": "je-gebruikt-ai-verkeerd",
+"fr": "vous-utilisez-mal-l-ia"
+}
 },
 "23": {
 "t": {
@@ -393,7 +540,14 @@
 "fr": "Envoyez une capture à ChatGPT pour analyser votre bio, votre contenu et votre conversion."
 },
 "l": "es",
-"s": 8
+"s": 8,
+"u": {
+"es": "tu-instagram-no-te-trae-clientes",
+"en": "is-instagram-not-bringing-clients",
+"de": "bringt-instagram-keine-kunden",
+"nl": "levert-instagram-geen-klanten-op",
+"fr": "instagram-ne-vous-amene-pas-de-clients"
+}
 },
 "24": {
 "t": {
@@ -411,7 +565,14 @@
 "fr": "Tous les clients ne sont pas les vôtres : un positionnement haut de gamme pour ceux qui investissent."
 },
 "l": "en",
-"s": 10
+"s": 10,
+"u": {
+"es": "atrae-a-los-clientes-adecuados",
+"en": "attract-the-right-clients",
+"de": "die-richtigen-kunden-gewinnen",
+"nl": "trek-de-juiste-klanten-aan",
+"fr": "attirer-les-bons-clients"
+}
 },
 "25": {
 "t": {
@@ -429,7 +590,14 @@
 "fr": "Dictez tout en note vocale et demandez-lui des tâches, des priorités et un plan."
 },
 "l": "es",
-"s": 9
+"s": 9,
+"u": {
+"es": "organiza-tu-cabeza-con-chatgpt",
+"en": "organise-your-mind-with-chatgpt",
+"de": "gedanken-ordnen-mit-chatgpt",
+"nl": "orden-je-hoofd-met-chatgpt",
+"fr": "organisez-vos-idees-avec-chatgpt"
+}
 },
 "26": {
 "t": {
@@ -447,7 +615,14 @@
 "fr": "Comment une simple photo produit devient une campagne éditoriale de luxe grâce à l’IA."
 },
 "l": "en",
-"s": 8
+"s": 8,
+"u": {
+"es": "una-foto-una-campana-entera",
+"en": "one-photo-a-whole-campaign",
+"de": "ein-foto-eine-ganze-kampagne",
+"nl": "een-foto-een-hele-campagne",
+"fr": "une-photo-toute-une-campagne"
+}
 },
 "27": {
 "t": {
@@ -465,7 +640,14 @@
 "fr": "Processus automatisés et meilleure expérience client, sans tâches manuelles."
 },
 "l": "en",
-"s": 17
+"s": 17,
+"u": {
+"es": "la-ia-debe-trabajar-para-ti",
+"en": "ai-should-work-for-you",
+"de": "ki-soll-fuer-sie-arbeiten",
+"nl": "ai-moet-voor-jou-werken",
+"fr": "l-ia-doit-travailler-pour-vous"
+}
 },
 "28": {
 "t": {
@@ -483,7 +665,14 @@
 "fr": "Visibilité locale à Marbella quand les clients cherchent des services premium."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "si-no-te-encuentran-no-te-eligen",
+"en": "if-they-cannot-find-you-they-cannot-choose-you",
+"de": "wer-sie-nicht-findet-waehlt-sie-nicht",
+"nl": "niet-gevonden-niet-gekozen",
+"fr": "introuvable-donc-pas-choisi"
+}
 },
 "29": {
 "t": {
@@ -501,7 +690,14 @@
 "fr": "Des milliers de vues ne servent à rien sans demandes qualifiées, rendez-vous et clients fidèles."
 },
 "l": "en",
-"s": 13
+"s": 13,
+"u": {
+"es": "visibilidad-no-es-crecimiento",
+"en": "visibility-is-not-growth",
+"de": "sichtbarkeit-ist-kein-wachstum",
+"nl": "zichtbaarheid-is-geen-groei",
+"fr": "visibilite-n-est-pas-croissance"
+}
 },
 "30": {
 "t": {
@@ -519,7 +715,14 @@
 "fr": "La technologie gère le répétitif, vous vous concentrez sur la relation client."
 },
 "l": "en",
-"s": 10
+"s": 10,
+"u": {
+"es": "automatiza-el-proceso-no-la-relacion",
+"en": "automate-the-process-not-the-relationship",
+"de": "prozesse-automatisieren-nicht-beziehungen",
+"nl": "automatiseer-het-proces-niet-de-relatie",
+"fr": "automatiser-le-processus-pas-la-relation"
+}
 },
 "31": {
 "t": {
@@ -537,6 +740,13 @@
 "fr": "Servez chaque client dans sa langue, d’où qu’il vienne."
 },
 "l": "en",
-"s": 11
+"s": 11,
+"u": {
+"es": "tu-mercado-es-mas-grande-que-tu-idioma",
+"en": "your-market-is-bigger-than-your-language",
+"de": "ihr-markt-ist-groesser-als-ihre-sprache",
+"nl": "je-markt-is-groter-dan-je-taal",
+"fr": "votre-marche-depasse-votre-langue"
+}
 }
 }

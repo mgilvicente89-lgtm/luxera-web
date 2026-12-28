@@ -34,6 +34,7 @@ for l in IDI:
     for k in herr.ORD: pon(herr.HERR[k][0],l,lambda l,k=k:herr.herramienta(k,l))
     for s in pg.EX: pon(f'/servicios/{s}/',l,lambda l,s=s:pg.extra(s,l))
     pon('/videos/',l,media.videos)
+    for k in media.V: pon(media.V[k]['r'],l,lambda l,k=k:media.video(k,l))
     pon('/demo-asistente-ia/',l,media.demo)
     pon('/guia-gratis/',l,media.guia)
     pon('/blog/',l,blog.indice)

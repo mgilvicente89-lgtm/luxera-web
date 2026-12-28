@@ -16,6 +16,10 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 115. **Los subtítulos no se corrigen.** Dicen lo que dice la voz, aunque sea «LuXera». Para que diga «LuXera Digital» hay que grabar otra vez.
 116. **El asistente se cambia en una rama de prueba.** Se pasan las pruebas, se une y se repiten en el que ven las visitas. Sus instrucciones no se guardan en este repositorio, que es público.
 117. **Antes de publicar, `6b4401e` queda como punto de vuelta.** Nada del encargo es irreversible: los tres archivos borrados siguen en el historial.
+118. **Una página por vídeo, no más datos en la galería.** Google pide que el vídeo sea lo principal de su página. La galería deja de declarar los 30 vídeos y solo enlaza a sus páginas; así cada vídeo tiene una sola dirección por idioma.
+119. **Las direcciones de los vídeos están guardadas** (`u` en `_generador/contenido/videos.json`). Si cambia el título de un vídeo, su dirección no cambia y no se pierde lo que Google ya conozca.
+120. **El vídeo se enlaza sin número de versión** en su página, en los datos y en el mapa del sitio: los tres deben decir exactamente la misma dirección.
+121. **`js/paginas.js` lleva versión propia** (12.1) y las páginas de vídeo usan `js/video.js`, para no cambiar la versión de las demás páginas.
 
 ## 2026-12-27 · Vídeos con la identidad de ahora, retratos y fechas del mapa
 

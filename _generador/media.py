@@ -9,11 +9,13 @@ from sectores import tarjetas
 import herr
 V=json.load(open(AQUI+'/contenido/videos.json',encoding='utf-8')); G=json.load(open(AQUI+'/contenido/guia.json',encoding='utf-8'))
 for q in V: V[q].update(tema=VT[q][0],sv=VT[q][1],k=(VT[q]+('',))[2])
+for q in V:   # cada vídeo tiene su página: Google solo enseña un vídeo si es lo principal de la página
+    V[q]['r']=f'/videos/{V[q]["u"]["es"]}/'; ALT[V[q]['r']]={l:('' if l=='es' else '/'+l)+f'/videos/{V[q]["u"][l]}/' for l in IDI}; ESDE.update({p:V[q]['r'] for p in ALT[V[q]['r']].values()})
 NOM={'es':'Español','en':'English','de':'Deutsch','nl':'Nederlands','fr':'Français'}
 TEMAS=(('ia','v-ia1','asistentes'),('web','v-web','web'),('marca','v-marca','estrella'),('clientes','v-clientes','publicidad'))
 PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.1v13.8L19 12z"/></svg>'
 def m_(k,l): return M[k][ix(l)]
-def js_paginas(): return f'<script defer src="/js/paginas.js?v={base.V}"></script>'
+def js_paginas(): return f'<script defer src="/js/paginas.js?v={base.V}.1"></script>'
 def num(l,t,n): return m_(t,l).replace('{n}',str(n))
 def dura(s): return f'{s//60}:{s%60:02d}'
 def orden(l):
@@ -22,6 +24,28 @@ def orden(l):
     return ini[a]+ini['en' if a=='es' else 'es']
 def frases(k,l): return [[x[0],x[2+('es','en','de','nl','fr').index(l)]] for x in DICE[k]]
 def poster(k,ya=False): return f'<picture><source type="image/avif" srcset="/assets/v3/vid/{k}.avif"><img src="/assets/v3/vid/{k}.webp" width="600" height="1067" alt="" {"" if ya else "loading=lazy "}decoding="async"></picture>'
+def ficha(k,l,at='',dentro=''): return f'<li class="vc"{at}><a data-3d="6" href="{r(V[k]["r"],l)}"{dentro}>{poster(k)}<span class="vc-t"><span class="vc-d">{V[k]["l"].upper()} · {dura(V[k]["s"])}</span><span class="vc-p">{PLAY}</span><b>{e(V[k]["t"][l])}</b></span></a></li>'
+def tema_(k,l): return m_(dict((a,b) for a,b,_ in TEMAS)[V[k]['tema']],l)
+def sigue(k,l): return [ns(V[k]['sv'],l),rs(V[k]['sv'],l)] if V[k]['sv'] else [u('sobre',l),r('/sobre-nosotros/',l)]
+SUBIDO='2026-12-02T00:00:00+01:00'
+CSSV='<style>.vp h1{--fg:clamp(2.1rem,1.45rem + 2.5vw,4.3rem);--fm:clamp(1.25rem,1rem + 1.1vw,2rem);--fs:clamp(1.75rem,1.2rem + 2.2vw,3.3rem)}.vp-g{display:grid;grid-template-columns:minmax(0,1fr);gap:1.3rem}.vp-v{--al:min(54vh,36rem);--al:min(54svh,36rem)}.vp-v .sv{height:var(--al);width:calc(var(--al)*.5625);margin-inline:auto;overflow:hidden;border-radius:var(--r-g);background:var(--esp-n);box-shadow:0 50px 90px -45px rgba(74,50,38,.8)}.vp-v video{display:block;width:100%;height:100%}.vp-v video::cue{background:rgba(20,12,8,.86);color:#fff;font:600 1em var(--f-x)}.vp-t .vd{margin-top:1.5rem;padding:1.35rem 1.4rem 1.2rem}.vp-t .h3{font-size:clamp(1.2rem,1.1rem + .4vw,1.45rem);line-height:1.2}.vp-t .vt{margin:.7rem -.7rem 0}.vp-t .vd p{margin-top:.6rem}.vp-t .acc{margin-top:1.5rem}.vp-t .acc p{flex-basis:100%}@media(max-width:899px){.ph.vp{padding-top:98px}.vp .ph-t{padding-top:.4rem}.vp .ph-t .eb{display:none}.vp-g{gap:1.1rem}.vp .mig{margin-bottom:.4rem}.vp .mig li:last-child{display:none}.vp-t .en1{margin-top:.4rem}}.vp-t small{display:block;margin-top:.2rem;font:500 .94rem/1.4 var(--f-x);letter-spacing:0;color:var(--tx-2)}@media(min-width:700px){.vp~.s .vg{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:900px){.vp-t .vd{padding:1.6rem 1.8rem 1.4rem}.vp-g{grid-template:"h v" auto "t v" 1fr/minmax(0,1fr) auto;column-gap:clamp(2.5rem,6vw,6rem)}.vp-h{grid-area:h}.vp-t{grid-area:t}.vp-v{grid-area:v;--al:min(100vh - 11rem,42rem);--al:min(100svh - 11rem,42rem)}.vp-v .sv{position:sticky;top:6.5rem}}</style>'
+def video(k,l):
+    'la página de un vídeo: el vídeo a la vista nada más entrar, su texto y por dónde seguir'
+    v=V[k]; es=v['r']; url=r(es,l); h=v['t'][l]; m=camino(l,('/videos/',u('videos',l)),(None,h)); t=tit(f'{h} ({m_("v-mini",l)})'); d=f'{v["p"][l]} {num(l,"v-txt",v["s"])}'; d=d if len(d)<=160 else v['p'][l]
+    su=f'/assets/videos/subs/{k}-{l}.vtt?v={base.V}'; suyo=v['l']==l; F_=DICE[k]; n=ix(l)
+    rep=(f'<div class="vp-v"><div class="sv"><video controls playsinline preload="metadata" data-k="{k}" data-i="{v["l"]}" data-sub="{l}|{NOM[l]}|{su}|{int(suyo)}" poster="/assets/v3/vid/{k}.webp" width="720" height="1280" aria-label="{e(h)}"><source src="/assets/videos/v{k}.mp4" type="video/mp4"><track kind="{"captions" if suyo else "subtitles"}" srclang="{l}" label="{NOM[l]}" src="{su}" default></video></div></div>')
+    dice=''.join(f'<li><button type="button" data-t="{x[0]}"><i>{dura(int(x[0]))}</i><span>{e(x[2+n])}</span></button></li>' for x in F_)
+    pide=f'<div class="acc"><p>{e(m_("v-kp",l))}</p>{b(m_("v-kw",l).replace("{k}",v["k"]),wa(m_("v-wa",l).replace("{t}",h).replace("{k}",v["k"])),"g",ext=True,flecha=False)}</div>' if v['k'] else ''
+    sg=sigue(k,l); seg=f'<div class="vd"><h2 class="h3">{e(m_("v-rel",l))}</h2>{f"<p>{e(SERV[v['sv']][2][n])}</p>" if v["sv"] else ""}<p>{enl(*sg)}</p></div>'; tr='' if suyo else f'<small>{e(m_("v-de-"+v["l"],l))}</small>'
+    c=(f'<section class="ph sin vp" data-z="cabeza"><div class="w">{migas(l,m)}<div class="vp-g"><div class="ph-t vp-h"><p class="eb">{e(tema_(k,l))} · {v["l"].upper()} · {dura(v["s"])}</p><h1>{e(h)}</h1></div>{rep}'
+       f'<div class="vp-t"><p class="en1">{e(v["p"][l])}</p><div class="vd"><h2 class="h3">{e(m_("v-dice",l))}{tr}</h2><ol class="vt">{dice}</ol></div>{pide}{seg}<div class="acc">{bdiag(l)}</div><p class="av-ia">{e(m_("v-ia",l))}</p></div></div></div></section>')
+    T=[x for x in orden(l) if V[x]['tema']==v['tema']]; i=T.index(k); mas=[T[(i+j)%len(T)] for j in range(1,min(5,len(T)))]
+    c+=f'<section class="s a" data-z="galeria"><div class="w">{cab(m_("v-otros",l))}<ul class="vg">{"".join(ficha(x,l) for x in mas)}</ul><p class="vm">{b(num(l,"v-mas",len(V)),r("/videos/",l),"g")}</p></div></section>'+cierre(l,m_('v-c',l),m_('v-cp',l))
+    mini,mp4=f'{DOM}/assets/videos/v{k}.jpg',f'{DOM}/assets/videos/v{k}.mp4'
+    ld={'@type':'VideoObject','@id':DOM+url+'#video','name':h,'description':v['p'][l],'thumbnailUrl':[mini],'contentUrl':mp4,'uploadDate':SUBIDO,'duration':f'PT{v["s"]}S','width':720,'height':1280,'inLanguage':v['l'],'transcript':' '.join(x[2+IDI.index(v['l'])] for x in F_),'url':DOM+url,'mainEntityOfPage':{'@id':DOM+url+'#page'},'publisher':{'@id':DOM+'/#org'}}
+    VIDEOS[url]=dict(mini=mini,mp4=mp4,t=h,p=v['p'][l],s=v['s'],f=SUBIDO)
+    g=grafo(url,l,t,d,m,[ld]); g['@graph'][0]['mainEntity']={'@id':DOM+url+'#video'}
+    return pagina(es,l,t,d,c,ld=g,css=CSSV,js=f'<script defer src="/js/video.js?v={base.V}"></script>',cine=(108,141))
 def videos(l):
     if l=='es': subtitulos.escribe()
     es='/videos/'; url=r(es,l); m=camino(l,(None,u('videos',l))); t,d=tit(m_('v-t',l)),m_('v-d',l); O=orden(l)
@@ -29,15 +53,15 @@ def videos(l):
           '<ul class="bv-t">'+''.join(f'<li><button type="button" data-ir="{k}">{esfp(ic)}<span>{e(m_(n,l))}</span></button></li>' for k,n,ic in TEMAS)+'</ul></div>')
     cab_=cabeza(l,m,m_('v-h',l),e(m_('v-l',l)),acc=f'<button class="b" type="button" data-vid="{O[0]}">{e(m_("v-ver",l))}{F}</button>'+bdiag(l,cls='g'),mundo=bola,extra=f'<p class="av-ia">{e(m_("v-ia",l))}</p>')
     fil=lambda n,xs:f'<fieldset class="vf"><legend>{e(m_("v-tema" if n=="tema" else "v-idi",l))}</legend>'+''.join(f'<label class="op"><input type="radio" name="{n}" value="{k}"{" checked" if not k else ""}><span>{e(x)}</span></label>' for k,x in xs)+'</fieldset>'
-    tar=''.join(f'<li class="vc" data-tema="{V[k]["tema"]}" data-idi="{V[k]["l"]}"{" data-mas" if n>11 else ""}><a data-3d="6" href="/assets/videos/v{k}.mp4?v={base.V}" data-vid="{k}">{poster(k)}<span class="vc-t"><span class="vc-d">{V[k]["l"].upper()} · {dura(V[k]["s"])}</span><span class="vc-p">{PLAY}</span><b>{e(V[k]["t"][l])}</b></span></a></li>' for n,k in enumerate(O))
+    tar=''.join(ficha(k,l,f' data-tema="{V[k]["tema"]}" data-idi="{V[k]["l"]}"{" data-mas" if n>11 else ""}',f' data-vid="{k}"') for n,k in enumerate(O))
     gal=(f'<section class="s a" id="galeria" data-z="galeria"><div class="w">{cab(m_("v-g",l))}<form class="vfs" data-ap>{fil("tema",[("",m_("v-todos",l))]+[(k,m_(n,l)) for k,n,_ in TEMAS])}{fil("idi",[("",m_("v-todos",l)),("es",m_("v-es",l)),("en",m_("v-en",l))])}</form><p class="vcu" role="status" data-n="{e(m_("v-n",l))}" data-1="{e(m_("v-1",l))}" data-0="{e(m_("v-0",l))}"></p>'
          f'<ul class="vg">{tar}</ul><p class="vm"><button class="b g" type="button" data-todo>{e(num(l,"v-mas",len(O)))}</button></p></div></section>')
     # ventana del reproductor
     di=(f'<dialog class="vdl" aria-labelledby="vd-t"><div class="vdl-c"><div class="vdl-v"><div class="sv"><video controls playsinline preload="none" width="720" height="1280"></video></div></div><div class="vdl-t"><p class="eb" data-tm></p><h2 id="vd-t" tabindex="-1"></h2><p data-tx></p><h3>{e(m_("v-dice",l))}<small data-tr></small></h3><ol class="vt"></ol>'
-        f'<div class="vdl-k" hidden><p>{e(m_("v-kp",l))}</p><a class="b g" data-kw target="_blank" rel="noopener" href="{e(wa(u("wa-hola",l)))}">WhatsApp</a></div><p class="vdl-r">{e(m_("v-rel",l))}: <a class="en" data-sv href="{rs("video",l)}"><span>{e(ns("video",l))}</span>{F}</a></p>'
+        f'<div class="vdl-k" hidden><p>{e(m_("v-kp",l))}</p><a class="b g" data-kw target="_blank" rel="noopener" href="{e(wa(u("wa-hola",l)))}">WhatsApp</a></div><p class="vdl-r">{e(m_("v-rel",l))}: <a class="en" data-sv href="{rs("video",l)}"><span>{e(ns("video",l))}</span>{F}</a></p><p class="vdl-r"><a class="en" data-pg href="{r(V[O[0]]["r"],l)}"><span>{e(m_("v-pag",l))}</span>{F}</a></p>'
         f'<div class="vdl-n"><button class="b g peq" type="button" data-pa="-1">{e(m_("v-ant",l))}</button><button class="b peq" type="button" data-pa="1">{e(m_("v-sig",l))}</button></div></div><button class="vdl-x" type="button" aria-label="{e(m_("v-cerrar",l))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></dialog>')
-    da={'v':{k:{'t':V[k]['t'][l],'p':V[k]['p'][l],'l':V[k]['l'],'m':m_(dict((a,b) for a,b,_ in TEMAS)[V[k]['tema']],l),'s':[ns(V[k]['sv'],l),rs(V[k]['sv'],l)] if V[k]['sv'] else [u('sobre',l),r('/sobre-nosotros/',l)],'k':V[k]['k'],'c':frases(k,l)} for k in O},'n':NOM,'q':base.V,'de':{'en':m_('v-de-en',l),'es':m_('v-de-es',l)},'kw':m_('v-kw',l),'wa':m_('v-wa',l)}
-    ld=[{'@type':'ItemList','name':m_('v-h',l),'numberOfItems':len(O),'itemListElement':[{'@type':'ListItem','position':n+1,'item':{'@type':'VideoObject','name':V[k]['t'][l],'description':V[k]['p'][l],'thumbnailUrl':f'{DOM}/assets/videos/v{k}.jpg','contentUrl':f'{DOM}/assets/videos/v{k}.mp4','uploadDate':'2026-12-02','duration':f'PT{V[k]["s"]}S','inLanguage':V[k]['l'],'transcript':' '.join(x[2+('es','en').index(V[k]['l'])] for x in DICE[k]),'url':f'{DOM}{url}#v{k}','publisher':{'@id':DOM+'/#org'}}} for n,k in enumerate(O)]}]
+    da={'v':{k:{'t':V[k]['t'][l],'p':V[k]['p'][l],'l':V[k]['l'],'m':tema_(k,l),'s':sigue(k,l),'u':r(V[k]['r'],l),'k':V[k]['k'],'c':frases(k,l)} for k in O},'n':NOM,'q':base.V,'de':{'en':m_('v-de-en',l),'es':m_('v-de-es',l)},'kw':m_('v-kw',l),'wa':m_('v-wa',l)}
+    ld=[{'@type':'ItemList','name':m_('v-h',l),'numberOfItems':len(O),'itemListElement':[{'@type':'ListItem','position':n+1,'name':V[k]['t'][l],'url':DOM+r(V[k]['r'],l)} for n,k in enumerate(O)]}]
     ci=cierre(l,m_('v-c',l),m_('v-cp',l))
     c=cab_+gal+ci+di+f'<script type="application/json" id="d-vi">'+json.dumps(da,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,ld,tipo='CollectionPage'),js=js_paginas(),cine=(108,141))

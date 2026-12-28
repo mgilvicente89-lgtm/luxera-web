@@ -5,6 +5,19 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-28 · Una página para cada vídeo, y la ficha de Google
+
+- **Estado:** en directo desde el 28-12-2026.
+- **Pedido por:** María, 28-12-2026: «También pone que no se han indexado los vídeos» y «Cambiar mi ficha».
+- **Por qué:** Google solo enseña un vídeo en su buscador si es lo principal de la página. Los 30 estaban juntos en una galería y no contaba ninguno.
+- **Páginas nuevas:** una por vídeo, en los cinco idiomas: 150. La web pasa de 550 a 700 páginas. Cada una lleva el vídeo entero a la vista al entrar, subtítulos en el idioma de la página, el texto de lo que dice (al tocar una frase, el vídeo salta a ella), el servicio relacionado y otros vídeos del mismo tema.
+- **Datos para Google:** cada página dice qué vídeo contiene, y el mapa del sitio lleva los 30 vídeos en sus cinco idiomas.
+- **Galería de vídeos:** funciona igual. Desde la ventana de cada vídeo hay un enlace nuevo a su página, y sin JavaScript las fichas también llevan a ella.
+- **Ficha de Google:** descripción, los cinco servicios que estaban sin texto y la imagen de las 17 publicaciones programadas. No se ha tocado nada más: mismo nombre, mismos servicios, mismas fechas y mismos textos. Las imágenes están en `assets/gbp/`; no borrarlas.
+- **Comprobado:** 700 páginas sin títulos ni descripciones repetidos, enlaces sin roturas, el vídeo entero a la vista en 600 vistas (150 páginas en cuatro tamaños de pantalla), 0 avisos de accesibilidad en seis vistas y velocidad 98 de 100 en el móvil, medida en una página.
+- **Sin prometer:** que Google enseñe los vídeos lo decide Google y puede tardar semanas.
+- **Cómo se deshace:** volver a `82dde20` quita las páginas de los vídeos. De la ficha se guarda cómo estaba.
+
 ## 2026-12-28 · SEO local, limpieza de marca, fotos de María y asistente
 
 - **Estado:** en directo desde el 28-12-2026 (`980068c`; las fotos, `b1613a0` y, con más detalle, `e993f19`). Comprobado en la web publicada: los archivos cambiados son iguales a los de aquí.
