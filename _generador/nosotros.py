@@ -19,7 +19,7 @@ AG={'es':('una firma digital con sede','una agencia de marketing digital e intel
 ROL=(('equis',('marca','redes','video')),('asistentes',()),('web',('web','apps','tienda')),('cita',()),('video',('video','redes')),('seo',('seo','publicidad','auditoria')))
 def retrato(l):
     'el retrato, dentro de una esfera de cristal, con cuatro servicios en órbita'
-    return f'<span class="cua ret"><b><picture><source type="image/avif" srcset="/assets/v3/maria-esfera.avif"><img src="/assets/v3/maria-esfera.webp" width="760" height="760" alt="{e(n_("so-alt",l))}" fetchpriority="high" decoding="async"></picture></b>'+''.join(f'<i>{esfp(k)}</i>' for k in('redes','web','asistentes','seo'))+'</span>'
+    return f'<span class="cua ret"><b><picture><source type="image/avif" srcset="/assets/v3/maria-esfera-560.avif 560w,/assets/v3/maria-esfera-1116.avif 1116w" sizes="(max-width:899px) 54vw,31vw"><img src="/assets/v3/maria-esfera.webp" width="1116" height="1116" alt="{e(n_("so-alt",l))}" fetchpriority="high" decoding="async"></picture></b>'+''.join(f'<i>{esfp(k)}</i>' for k in('redes','web','asistentes','seo'))+'</span>'
 def sobre(l):
     es='/sobre-nosotros/'; url=r(es,l); B=[BS(b_.get('x') or '','lxml') for b_ in H[url]['b']]; W=B[1]; m=camino(l,(None,u('sobre',l))); t,d=tit(n_('so-t',l)),n_('so-d',l)
     ps=[tx(p) for p in W.find(class_='who-bio').find_all('p')]; assert AG[l][0] in ps[0],l; ps[0]=ps[0].replace(*AG[l]).replace("'",'’'); ps=[p.replace("'",'’') for p in ps]; ps[0]=re.split(r'(?<=\))\. ',ps[0],maxsplit=1)[1] # nombre y cargo ya van en el titular
