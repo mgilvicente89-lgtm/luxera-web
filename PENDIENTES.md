@@ -75,7 +75,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 62 | Vídeos 18 y 32: no están en la web. Hechos con lo nuevo para redes. | Se pueden añadir a la página de vídeos si María quiere |
 | 63 | Subtítulos de los vídeos: una sola vez y en el idioma de la página. | Hecho y en directo desde el 27-12-2026 (`6b4401e`). Para deshacerlo: `a4efc96` |
 | 64 | SEO local, limpieza de marca y fotos de María. | Hecho y en directo desde el 28-12-2026 (`980068c`, `b1613a0` y `e993f19`). Para deshacerlo: `6b4401e` |
-| 65 | Ficha de Google, reseñas, Bing, directorios y redes: lista con los textos para pegar. | Entregada el 28-12-2026 en una página privada. La descripción y los servicios ya están puestos en la ficha; lo demás lo va haciendo María |
+| 65 | Ficha de Google, reseñas, Bing, directorios y redes: lista con los textos para pegar. | Entregada el 28-12-2026 en una página privada y puesta al día ese mismo día. La va haciendo María |
 | 71 | Ficha de Google: imagen nueva en las 17 publicaciones programadas. | Hecho el 28-12-2026, con el sí de María |
 | 72 | Ficha de Google: 27 fotos y 6 vídeos con la imagen antigua. | Bloqueado: borrarlos no se puede deshacer; falta el sí de María |
 | 66 | Search Console cuenta dos páginas no encontradas (404). Desde el 2-12-2026 no se ha borrado ninguna página ni ha habido enlaces rotos: vienen de antes o de otra web. | Bloqueado: faltan las dos direcciones. Con ellas se redirigen |
@@ -84,6 +84,8 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 69 | Fotos de María: hechas desde la copia más grande que hay (1398 × 1404, con el retrato en una parte). | Se pueden mejorar si aparece el archivo original |
 | 70 | El asistente da el contacto de María, pero no la avisa. | Tal como está. Avisarla pediría otra herramienta y mandar datos fuera: lo decide María |
 | 73 | Vídeos en el buscador de Google: una página por vídeo, en cinco idiomas. | Hecho y en directo desde el 28-12-2026 (`2025de2`). Mirar a mediados de enero cuántos ha cogido Google. Para deshacerlo: `82dde20` |
+| 74 | Horario: la ficha de Google dice de 9:00 a 18:00 y la web, de 9:00 a 20:00. | [POR CONFIRMAR]: María dice cuál es el bueno y se pone igual en los dos sitios. En la web está en `HORAS` (`_generador/base.py`) y en los textos de Contacto |
+| 75 | Ficha de Google: en el último cambio, hecho desde otro sitio, faltan seis zonas, las categorías de branding y diseño y dos servicios. | Bloqueado: falta el sí de María para volver a ponerlos |
 | 58 | El mapa del sitio dice que todas las páginas cambiaron el 24-12-2026. Las que se han cambiado después deberían llevar su fecha, para que Google las revise antes. | Hecho y en directo desde el 27-12-2026 (`a4efc96`) |
 | 50 | El asistente atiende dos conversaciones a la vez. Con quince minutos, una ventana olvidada ocupa su sitio más rato que antes. | Vigilar: solo importa si crecen las visitas |
 | 51 | El nombre y el correo que alguien deje en el chat se quedan en ElevenLabs, sin aviso. Propuesta: que el asistente lleve al WhatsApp y al correo de LuXera en vez de pedirlos, y ajustar entonces la frase de la página de la prueba en los cinco idiomas. | Hecho el 26-12-2026, con el sí de María (`aaae77f`) |
