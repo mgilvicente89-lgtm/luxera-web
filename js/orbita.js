@@ -61,7 +61,7 @@ var escenas=quieto?[]:[].map.call(D.querySelectorAll('.ob'),function(S){
 
 /* ---------- raíl de órbita: dónde estás y a dónde puedes ir ---------- */
 var secs=[].slice.call(D.querySelectorAll('[data-n]')),rail,pts=[],luna;
-if(secs.length>3){rail=D.createElement('nav');rail.className='rail';rail.setAttribute('aria-label',D.body.dataset.rail||'LuXera');var ul=D.createElement('ul');
+if(secs.length>3){rail=D.createElement('nav');rail.className='rail';rail.setAttribute('aria-label',D.body.dataset.rail||'LuXera Digital');var ul=D.createElement('ul');
   secs.forEach(function(x,i){if(!x.id)x.id='z-'+(x.dataset.z||i);var l=D.createElement('li'),a=D.createElement('a'),b=D.createElement('span');a.href='#'+x.id;b.textContent=x.dataset.n;a.appendChild(b);l.appendChild(a);ul.appendChild(l);pts.push(a)});
   luna=D.createElement('i');rail.appendChild(ul);rail.appendChild(luna);D.body.appendChild(rail)}
 function railea(){if(!rail||!rail.LXw)return;var y=W.innerHeight*.45,k=0,fr=0;for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect();if(r.top<=y){k=i;fr=entre((y-r.top)/r.height,0,1)}}

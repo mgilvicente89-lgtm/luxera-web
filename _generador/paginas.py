@@ -96,7 +96,7 @@ def visibilidad(l):
        +faq(l,[(a,e(z)) for a,z in q])
        +f'<section class="s m m2" data-z="relacionados"><div class="w vel"><div data-ap><h2>{e(u("relac",l))}</h2></div><div>{pes([("seo",rs("seo",l),ns("seo",l)),("guia",r("/guia-gratis/",l),u("guia",l)),("asistentes",r("/agencia-ia-marbella/",l),u("agencia-ia",l))])}</div></div></section>'+cierre(l))
     return pagina(es,l,t,d['desc'],c,ld=grafo(url,l,t,d['desc'],m,[ld_serv(url,a_('vi-h1',l),d['desc'],('seo',),l,', '.join(nc(k,l) for k in SECT)),ld_faq(q)]),cine=(66,108),js=f'<script defer src="/js/paginas.js?v={V}"></script>')
-# ---------- la IA en LuXera ----------
+# ---------- la IA en LuXera Digital ----------
 def ia_luxera(l):
     es='/ia-en-luxera/'; url=r(es,l); m=camino(l,(None,u('ia-lux',l))); t,ds=tit(x_('lx-t',l)),x_('lx-d',l); ap=bq(url,'cols')['c'][0]; L_=proy(l)['lia']
     lk={1:r('/analizar/',l),3:r('/demo-asistente-ia/',l),4:r('/herramientas/',l),5:r('/videos/',l)}; ek=('estrella','equis','demo','calculo','video','globo'); ca=''

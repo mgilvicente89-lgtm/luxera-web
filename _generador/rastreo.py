@@ -17,20 +17,31 @@ def llms():
     z=' · '.join(f'[{n}]({DOM}/zonas/{k}/)' for k,n in ZONAS)
     t=f'''# LuXera Digital
 
-> Agencia de marketing, diseño web e inteligencia artificial en Marbella (Costa del Sol, España). Diseña webs, asistentes de IA para WhatsApp, web e Instagram, publicidad, redes sociales, SEO local y herramientas a medida, y lo conecta todo.
+> LuXera Digital es una agencia de marketing digital, diseño web e inteligencia artificial de Marbella (Costa del Sol, España). Hace diseño web, gestión de redes sociales, branding, publicidad en Google y Meta, SEO local e IA para negocios. Trabaja en Marbella, San Pedro Alcántara, Estepona y toda la costa, de Málaga a Sotogrande, y también por videollamada.
 
-LuXera Digital, a marketing, web design and artificial intelligence agency in Marbella (Costa del Sol, Spain).
+LuXera Digital is a digital marketing, web design and artificial intelligence agency in Marbella (Costa del Sol, Spain): web design, social media management, branding, Google and Meta ads, local SEO and AI for business.
 
 ## Datos
+- Nombre: LuXera Digital
 - Web: {DOM}/
 - Teléfono y WhatsApp: +34 711 29 71 28
 - Email: info@luxera-digital.es
+- Horario: de lunes a viernes, de 9:00 a 20:00
 - Instagram: {IG}
+- Ficha de Google: {RES_URL}
 - Idiomas en los que trabaja: español, inglés, alemán, neerlandés y francés
 - Fundadora y directora creativa: María Gil
-- Zona: Marbella y toda la Costa del Sol; también por videollamada
-- Cómo se empieza: diagnóstico gratuito. El precio se da después, cerrado y por escrito. La web no publica tarifas.
+- Zona: {", ".join(n for _,n in ZONAS)} y el resto de la Costa del Sol; también por videollamada
+- Cómo se empieza: con un diagnóstico gratuito. Después se prepara un presupuesto a medida, por escrito. La web no publica tarifas.
 - Compromiso: no promete posiciones en Google ni un número de clientes.
+
+## Qué buscas y dónde está explicado
+- [Agencia de marketing en Marbella]({DOM}/zonas/marbella/)
+- [Agencia de marketing en San Pedro Alcántara]({DOM}/zonas/san-pedro-alcantara/)
+- [Agencia de marketing en Estepona]({DOM}/zonas/estepona/)
+- [Agencia de marketing en la Costa del Sol]({DOM}/zonas/)
+- [IA para negocios en Marbella]({DOM}/agencia-ia-marbella/)
+- [Aparecer en ChatGPT y en los buscadores con IA]({DOM}/visibilidad-chatgpt-ia/)
 
 ## Servicios
 {s("es")}
@@ -51,7 +62,11 @@ LuXera Digital, a marketing, web design and artificial intelligence agency in Ma
 - [Blog]({DOM}/blog/)
 
 ## Cómo trabaja
-- [Método]({DOM}/como-trabajamos/) · [Proyectos]({DOM}/proyectos/) · [Sobre LuXera]({DOM}/sobre-nosotros/) · [Uso responsable de la IA]({DOM}/uso-responsable-ia/) · [Contacto]({DOM}/contacto/)
+- [Método]({DOM}/como-trabajamos/) · [Proyectos]({DOM}/proyectos/) · [Sobre LuXera Digital]({DOM}/sobre-nosotros/) · [Uso responsable de la IA]({DOM}/uso-responsable-ia/) · [Contacto]({DOM}/contacto/)
+
+## Areas in English
+- [Marketing agency in Marbella]({DOM}/en/areas/marbella/) · [San Pedro Alcántara]({DOM}/en/areas/san-pedro-alcantara/) · [Estepona]({DOM}/en/areas/estepona/) · [Costa del Sol]({DOM}/en/areas/)
+- [AI for business in Marbella]({DOM}{r("/agencia-ia-marbella/","en")})
 
 ## Services in English
 {s("en")}

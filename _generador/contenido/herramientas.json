@@ -203,7 +203,7 @@
     "Vas por buen camino",
     "Muy preparado"
    ],
-   "wa": "Hola LuXera, he hecho el test de preparación internacional",
+   "wa": "Hola LuXera Digital, he hecho el test de preparación internacional",
    "k": "Tu nivel de preparación internacional",
    "nota": "Resultado orientativo según tus respuestas. No sustituye a un análisis completo.",
    "pr": "Tus 3 prioridades",
@@ -304,7 +304,7 @@
     "Buena base, con margen",
     "Marca sólida"
    ],
-   "wa": "Hola LuXera, he hecho el evaluador de marca",
+   "wa": "Hola LuXera Digital, he hecho el evaluador de marca",
    "k": "Tu puntuación de posicionamiento",
    "nota": "Puntuación orientativa basada en tus respuestas, no en un análisis externo de tu marca.",
    "ah": "Por áreas",
@@ -342,7 +342,7 @@
    ],
    "abrir": "Abrir en",
    "met": "Metodología: consultas realizadas por ti el {d}, en las plataformas que elegiste. Las respuestas de ChatGPT, Gemini o Google cambian con el tiempo, la cuenta y la ubicación, así que esto es una foto del momento, no una puntuación universal.",
-   "wa": "Hola LuXera, he hecho el evaluador de visibilidad en IA",
+   "wa": "Hola LuXera Digital, he hecho el evaluador de visibilidad en IA",
    "op": [
     "Crea una página que responda cada consulta en la que no apareces.",
     "Consigue reseñas y menciones en directorios y medios locales que las IA consultan.",
@@ -602,7 +602,7 @@
     "You are on the right track",
     "Very well prepared"
    ],
-   "wa": "Hello LuXera, I have taken the international readiness test",
+   "wa": "Hello LuXera Digital, I have taken the international readiness test",
    "k": "Your international readiness",
    "nota": "An indicative result based on your answers. It does not replace a full analysis.",
    "pr": "Your 3 priorities",
@@ -703,7 +703,7 @@
     "Good base, room to grow",
     "Strong brand"
    ],
-   "wa": "Hello LuXera, I took the brand positioning test",
+   "wa": "Hello LuXera Digital, I took the brand positioning test",
    "k": "Your positioning score",
    "nota": "Indicative score based on your answers, not on an external analysis of your brand.",
    "ah": "By area",
@@ -741,7 +741,7 @@
    ],
    "abrir": "Open in",
    "met": "Methodology: queries run by you on {d}, on the platforms you chose. ChatGPT, Gemini and Google answers change with time, account and location, so this is a snapshot, not a universal score.",
-   "wa": "Hello LuXera, I used the AI visibility checker",
+   "wa": "Hello LuXera Digital, I used the AI visibility checker",
    "op": [
     "Create a page that answers each query where you do not appear.",
     "Get reviews and mentions on directories and local media that AI tools read.",
@@ -1001,7 +1001,7 @@
     "Sie sind auf gutem Weg",
     "Sehr gut vorbereitet"
    ],
-   "wa": "Hallo LuXera, ich habe den Test zur internationalen Bereitschaft gemacht",
+   "wa": "Hallo LuXera Digital, ich habe den Test zur internationalen Bereitschaft gemacht",
    "k": "Ihre internationale Bereitschaft",
    "nota": "Orientierungswert auf Basis Ihrer Antworten. Ersetzt keine vollständige Analyse.",
    "pr": "Ihre 3 Prioritäten",
@@ -1102,7 +1102,7 @@
     "Gute Basis mit Potenzial",
     "Starke Marke"
    ],
-   "wa": "Hallo LuXera, ich habe den Marken-Test gemacht",
+   "wa": "Hallo LuXera Digital, ich habe den Marken-Test gemacht",
    "k": "Ihre Positionierungsbewertung",
    "nota": "Orientierungswert auf Basis Ihrer Antworten, keine externe Analyse Ihrer Marke.",
    "ah": "Nach Bereichen",
@@ -1140,7 +1140,7 @@
    ],
    "abrir": "Öffnen in",
    "met": "Methodik: Abfragen von Ihnen am {d} auf den gewählten Plattformen durchgeführt. Antworten von ChatGPT, Gemini oder Google ändern sich mit Zeit, Konto und Standort – dies ist eine Momentaufnahme, keine universelle Bewertung.",
-   "wa": "Hallo LuXera, ich habe den KI-Sichtbarkeits-Check genutzt",
+   "wa": "Hallo LuXera Digital, ich habe den KI-Sichtbarkeits-Check genutzt",
    "op": [
     "Erstellen Sie eine Seite, die jede Abfrage beantwortet, in der Sie fehlen.",
     "Sammeln Sie Bewertungen und Erwähnungen in Verzeichnissen und lokalen Medien, die KI-Tools lesen.",
@@ -1400,7 +1400,7 @@
     "Je bent goed op weg",
     "Zeer goed voorbereid"
    ],
-   "wa": "Hallo LuXera, ik heb de test internationale gereedheid gedaan",
+   "wa": "Hallo LuXera Digital, ik heb de test internationale gereedheid gedaan",
    "k": "Je internationale gereedheid",
    "nota": "Indicatief resultaat op basis van je antwoorden. Vervangt geen volledige analyse.",
    "pr": "Je 3 prioriteiten",
@@ -1501,7 +1501,7 @@
     "Goede basis, met ruimte",
     "Sterk merk"
    ],
-   "wa": "Hallo LuXera, ik heb de merktest gedaan",
+   "wa": "Hallo LuXera Digital, ik heb de merktest gedaan",
    "k": "Je positioneringsscore",
    "nota": "Indicatieve score op basis van je antwoorden, geen externe analyse van je merk.",
    "ah": "Per gebied",
@@ -1539,7 +1539,7 @@
    ],
    "abrir": "Openen in",
    "met": "Methode: zoekvragen door jou uitgevoerd op {d}, op de gekozen platforms. Antwoorden van ChatGPT, Gemini of Google veranderen met tijd, account en locatie; dit is een momentopname, geen universele score.",
-   "wa": "Hallo LuXera, ik heb de AI-zichtbaarheidscheck gedaan",
+   "wa": "Hallo LuXera Digital, ik heb de AI-zichtbaarheidscheck gedaan",
    "op": [
     "Maak een pagina die elke zoekvraag beantwoordt waarin je ontbreekt.",
     "Verzamel reviews en vermeldingen in gidsen en lokale media die AI-tools lezen.",
@@ -1799,7 +1799,7 @@
     "Vous êtes sur la bonne voie",
     "Très bien préparé"
    ],
-   "wa": "Bonjour LuXera, j’ai fait le test de préparation internationale",
+   "wa": "Bonjour LuXera Digital, j’ai fait le test de préparation internationale",
    "k": "Votre préparation internationale",
    "nota": "Résultat indicatif selon vos réponses. Il ne remplace pas une analyse complète.",
    "pr": "Vos 3 priorités",
@@ -1900,7 +1900,7 @@
     "Bonne base, à développer",
     "Marque solide"
    ],
-   "wa": "Bonjour LuXera, j’ai fait le test de marque",
+   "wa": "Bonjour LuXera Digital, j’ai fait le test de marque",
    "k": "Votre score de positionnement",
    "nota": "Score indicatif basé sur vos réponses, pas sur une analyse externe de votre marque.",
    "ah": "Par axe",
@@ -1938,7 +1938,7 @@
    ],
    "abrir": "Ouvrir dans",
    "met": "Méthodologie : requêtes effectuées par vous le {d}, sur les plateformes choisies. Les réponses de ChatGPT, Gemini ou Google varient selon le moment, le compte et le lieu : c’est un instantané, pas un score universel.",
-   "wa": "Bonjour LuXera, j’ai utilisé le test de visibilité IA",
+   "wa": "Bonjour LuXera Digital, j’ai utilisé le test de visibilité IA",
    "op": [
     "Créez une page qui répond à chaque requête où vous n’apparaissez pas.",
     "Obtenez des avis et des mentions dans les annuaires et médias locaux que lisent les IA.",

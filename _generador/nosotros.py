@@ -1,4 +1,4 @@
-"""Sobre LuXera y Proyectos."""
+"""Sobre LuXera Digital y Proyectos."""
 from media_txt import M as MT
 NL={'es':'Español','en':'English','de':'Deutsch','nl':'Nederlands','fr':'Français'}
 from base import *
@@ -23,7 +23,7 @@ def retrato(l):
 def sobre(l):
     es='/sobre-nosotros/'; url=r(es,l); B=[BS(b_.get('x') or '','lxml') for b_ in H[url]['b']]; W=B[1]; m=camino(l,(None,u('sobre',l))); t,d=tit(n_('so-t',l)),n_('so-d',l)
     ps=[tx(p) for p in W.find(class_='who-bio').find_all('p')]; assert AG[l][0] in ps[0],l; ps[0]=ps[0].replace(*AG[l]).replace("'",'’'); ps=[p.replace("'",'’') for p in ps]; ps[0]=re.split(r'(?<=\))\. ',ps[0],maxsplit=1)[1] # nombre y cargo ya van en el titular
-    ro=[tx(z) for z in W.find(class_='who-team').find_all('li')]; rs_=''
+    ro=[tx(z) for z in W.find(class_='who-team').find_all('li')]; ro[3]=n_('so-pre',l); rs_=''
     for (k,sv),n in zip(ROL,ro):
         ch=chips([(rs(z,l),ns(z,l)) for z in sv]) if sv else ''.join(f'<li class="chip" lang="{z}">{z.upper()}</li>' for z in IDI) if k=='asistentes' else chips([(r('/contacto/',l),u('contacto',l)),(r('/planes/',l),u('planes',l))])
         rs_+=f'<li class="vd rol">{esfp(k)}<h3>{e(n)}</h3><ul class="chs">{ch}</ul></li>'
@@ -37,7 +37,7 @@ def sobre(l):
     c=(cabeza(l,m,n_('so-h',l),e(n_('so-l',l)),'',bdiag(l)+bwa(l,u('wa-hola',l).strip()),mundo=retrato(l))
        +f'<section class="s m" data-z="maria"><div class="w bio"><div data-ap><h2>{e(n_("so-yo",l))}</h2><p class="eb">{e(n_("so-ca",l))}</p></div><div class="tx" data-ap><p class="en1">{e(ps[0])}</p><p>{e(ps[1])}</p><p>{e(ps[3])}</p></div></div></section>'
        +f'<section class="s a" data-z="estandar"><div class="w std"><div data-ap><h2 class="eb">{e(tx(S.h2))}</h2><ul class="std-n">{"".join(f"<li>{e(z)}</li>" for z in no)}</ul></div><div><p class="eb" data-ap>{e(n_("so-si",l))}</p><ul class="std-s" style="--k:{ancho(" ".join(ye))+.15:.2f}">{"".join(f"<li data-ap style={chr(34)}--i:{i}{chr(34)}>{e(z)}</li>" for i,z in enumerate(ye))}</ul></div></div></section>'
-       +f'<section class="s" data-z="equipo"><div class="w">{cab(n_("so-eq",l),e(ps[2]),True)}<ul class="ent" data-ap>{rs_}</ul></div></section>'
+       +f'<section class="s" data-z="equipo"><div class="w">{cab(n_("so-eq",l),e(n_("so-dir",l)),True)}<ul class="ent" data-ap>{rs_}</ul></div></section>'
        +f'<section class="s m m2" data-z="formacion"><div class="w"><div class="cab dos" data-ap><h2>{e(tx(cr.h3))}</h2><p>{e(ci[0])}. {e(ci[1])}</p></div><ul class="gal" data-ap>{vi+"".join(ga)}</ul><div class="gal-p" data-ap><div><p>{e(cap)}</p><p class="nota">{e(MT["v-mi"][ix(l)])}</p></div>{lis([e(tx(cr.find(class_="cr-n"))),e(ci[2]),e(ci[3].rstrip("."))])}</div></div></section>'
        +f'<section class="s" data-z="areas"><div class="w fqg">{cab(n_("so-ar",l))}<div class="fqs" data-ap>{ac}</div></div></section>'
        +resenas(l,P[l],'s m')

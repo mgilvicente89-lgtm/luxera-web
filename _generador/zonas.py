@@ -41,7 +41,7 @@ def locales(k,l,z=''):
 QQ={'marbella':(1,2),'puerto-banus':(1,2),'malaga':(0,1)}
 TRAMO={'marbella':(108,141),'san-pedro-alcantara':(102,141),'puerto-banus':(114,141),'estepona':(96,141),'benahavis':(102,141),'mijas':(90,141),'fuengirola':(48,96),'benalmadena':(54,102),'malaga':(72,120),'sotogrande':(42,90)}
 def pagina_zona(k,l):
-    es=f'/zonas/{k}/'; url=r(es,l); d=H.get(url,{'b':[]}); n=NOM[k]; z=ZT[k]; _,le,qs,fr,(pq,pa)=zona(k,l); t=nombre(k,l); h=t+'. '+LOC.FR[k][ix(l)]; de=desc(k,l)
+    es=f'/zonas/{k}/'; url=r(es,l); d=H.get(url,{'b':[]}); n=NOM[k]; z=ZT[k]; _,le,qs,fr,(pq,pa)=zona(k,l); t=nombre(k,l); i=t.rindex(' ',0,t.rindex(n)-1); FIJOS[t]=t[:i]+'<|'+t[i+1:]; de=desc(k,l)   # «Agencia de marketing digital» en pequeño y «en Marbella» en grande
     m=[(r('/',l),u('inicio',l)),(r('/zonas/',l),u('zonas',l)),(None,n)]; ks=list(dict.fromkeys(s for q in qs for s in q[0]))
     ci=''
     if 'n' in z:
@@ -49,7 +49,7 @@ def pagina_zona(k,l):
     se=''.join(f'<li><a class="mn" href="{r(f"/sectores/{s}/",l)}">{mun(img(s),"(max-width:700px) 30vw, 12vw")}<h3>{e(nom(s,l))}</h3></a></li>' for s in z['sec'])
     qp=propias([q for b0 in d['b'] if b0['t']=='faq' for q in b0['q']],l); q=[qp[i] for i in QQ.get(k,()) if i<len(qp)]
     if k in LOC.LO: q=[tuple(x.replace('{z}',n) for x in p[ix(l)]) for p in (LOC.P1,LOC.P2)]+q
-    c=(cabeza(l,m,h,e(le),'',bdiag(l)+bwa(l,u('wa-hola',l)+n+'.'),mundo=mun('zone-'+k,'(max-width:899px) 72vw, 41vw',True))
+    c=(cabeza(l,m,t,f'<strong>{e(LOC.FR[k][ix(l)])}</strong> {e(le)}','',bdiag(l)+bwa(l,u('wa-hola',l)+n+'.'),mundo=mun('zone-'+k,'(max-width:899px) 72vw, 41vw',True))
        +quejas(l,qs,t_('dol',l))+ci
        +f'<section class="s" data-z="negocios"><div class="w">{cab(t_("neg",l,n),e(t_("neg-p",l)),True)}<ul class="mns pq" data-ap>{se}</ul></div></section>'
        +f'<section class="s n" data-z="mapa"><div class="w don"><div><h2>{e(pq)}</h2><p>{e(pa)}</p><div class="acc">{b(t_("cita",l),r("/contacto/",l)+"#cita","g","cta_reserva")}</div></div>{mapa(l,k,2)}</div></section>'

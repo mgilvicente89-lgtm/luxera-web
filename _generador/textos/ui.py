@@ -7,7 +7,7 @@ U={
 'sectores':('Sectores','Sectors','Branchen','Sectoren','Secteurs'),
 'proyectos':('Proyectos','Work','Projekte','Projecten','Projets'),
 'metodo':('Método','How we work','Arbeitsweise','Werkwijze','Méthode'),
-'sobre':('Sobre LuXera','About','Über LuXera','Over LuXera','À propos'),
+'sobre':('Sobre LuXera Digital','About','Über LuXera Digital','Over LuXera Digital','À propos'),
 'recursos':('Recursos','Resources','Ressourcen','Kennis','Ressources'),
 'contacto':('Contacto','Contact','Kontakt','Contact','Contact'),
 'zonas':('Zonas','Areas','Regionen','Regio’s','Zones'),
@@ -46,7 +46,7 @@ U={
 'wa-diag':('Hola LuXera Digital, quiero mi diagnóstico gratuito.','Hello LuXera Digital, I’d like my free audit.','Hallo LuXera Digital, ich möchte meine kostenlose Analyse.','Hallo LuXera Digital, ik wil graag mijn gratis analyse.','Bonjour LuXera Digital, je souhaite mon diagnostic gratuit.'),
 # --- cierre ---
 'fin-h':('Empecemos por lo que de verdad te frena.','Let’s start with what is really holding you back.','Beginnen wir mit dem, was Sie wirklich bremst.','Laten we beginnen bij wat je echt tegenhoudt.','Commençons par ce qui vous freine vraiment.'),
-'fin-p':('El diagnóstico es gratuito. Si después quieres seguir, recibes una propuesta por escrito con el alcance y un precio cerrado. Nunca al revés.','The audit is free. If you want to go further, you get a written proposal with the scope and a fixed price. Never the other way round.','Die Analyse ist kostenlos. Wenn Sie danach weitermachen möchten, erhalten Sie ein schriftliches Angebot mit Umfang und Festpreis. Nie umgekehrt.','De analyse is gratis. Wil je daarna verder, dan krijg je een schriftelijk voorstel met de inhoud en een vaste prijs. Nooit andersom.','Le diagnostic est gratuit. Si vous voulez continuer, vous recevez une proposition écrite avec le périmètre et un prix ferme. Jamais l’inverse.'),
+'fin-p':('El diagnóstico es gratuito. Si después quieres seguir, recibes un presupuesto a medida, por escrito, con el alcance y los plazos. Nunca al revés.','The audit is free. If you want to go further, you get a tailored quote in writing, with the scope and timings. Never the other way round.','Die Analyse ist kostenlos. Wenn Sie danach weitermachen möchten, erhalten Sie ein individuelles Angebot, schriftlich, mit Umfang und Terminen. Nie umgekehrt.','De analyse is gratis. Wil je daarna verder, dan krijg je een offerte op maat, op papier, met de inhoud en de planning. Nooit andersom.','Le diagnostic est gratuit. Si vous voulez continuer, vous recevez un devis sur mesure, par écrit, avec le périmètre et les délais. Jamais l’inverse.'),
 'via1':('Haz el diagnóstico online','Do the audit online','Analyse online machen','Doe de analyse online','Faire le diagnostic en ligne'),
 'via1-p':('Diez preguntas, tres minutos. Ves tus prioridades al terminar, sin dejar datos.','Ten questions, three minutes. You see your priorities at the end, no details required.','Zehn Fragen, drei Minuten. Am Ende sehen Sie Ihre Prioritäten, ohne Daten anzugeben.','Tien vragen, drie minuten. Aan het eind zie je je prioriteiten, zonder gegevens achter te laten.','Dix questions, trois minutes. Vous voyez vos priorités à la fin, sans laisser vos coordonnées.'),
 'via1-b':('Empezar ahora','Start now','Jetzt starten','Nu beginnen','Commencer'),
@@ -56,8 +56,8 @@ U={
 'via3-p':('Elige día y franja; te confirmamos la hora.','Pick a day and a time slot; we confirm the exact time.','Wählen Sie Tag und Zeitfenster; wir bestätigen die Uhrzeit.','Kies een dag en tijdvak; wij bevestigen het tijdstip.','Choisissez un jour et un créneau ; nous confirmons l’heure.'),
 'via3-b':('Elegir momento','Pick a time','Zeit wählen','Kies een moment','Choisir un moment'),
 # --- pie ---
-'uni':('El universo LuXera','The LuXera universe','Das LuXera-Universum','Het LuXera-universum','L’univers LuXera'),
-'uni-e':('Entra en el universo LuXera','Step into the LuXera universe','Ins LuXera-Universum eintreten','Stap in het LuXera-universum','Entrez dans l’univers LuXera'),
+'uni':('El universo LuXera Digital','The LuXera Digital universe','Das Universum von LuXera Digital','Het universum van LuXera Digital','L’univers LuXera Digital'),
+'uni-e':('Entra en el universo LuXera Digital','Step into the LuXera Digital universe','Ins Universum von LuXera Digital eintreten','Stap in het universum van LuXera Digital','Entrez dans l’univers LuXera Digital'),
 'ant':('Anterior','Previous','Zurück','Vorige','Précédent'),
 'sig':('Siguiente','Next','Weiter','Volgende','Suivant'),
 'n-dol':('Lo que te frena','What holds you back','Was Sie bremst','Wat je tegenhoudt','Ce qui vous freine'),

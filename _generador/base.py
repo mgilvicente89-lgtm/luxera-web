@@ -4,15 +4,17 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='11'; HOY=datetime.date(2026,12,28)
+DOM='https://luxera-digital.es'; V='12'; HOY=datetime.date(2026,12,28)
 VOG='3'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
-from seo_txt import TIT,DES,HER,CAMBIA
+from seo_txt import TIT,DES,HER,CAMBIA,IA_NEG
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
 for _a,_b in CAMBIA: _h=_h.replace(_a,_b)
 H=json.loads(_h)
 for _p,_d in HER.items(): H[_p].update(_d)
 WA='https://wa.me/34711297128'; RES_URL='https://maps.google.com/maps?cid=15179975795793820584'
 IG='https://www.instagram.com/luxera.digital.marketing/'
+PERFILES=[IG,'https://www.facebook.com/profile.php?id=61595652124054','https://www.linkedin.com/company/luxera-digital-marketing/',RES_URL]   # los mismos que la ficha de Google
+HORAS={'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday'],'opens':'09:00','closes':'20:00'}   # el horario de la ficha de Google
 def e(s): return html.escape(str(s),quote=True)
 def u(k,l): return U[k][IDI.index(l)]
 def ix(l): return IDI.index(l)
@@ -32,6 +34,8 @@ ALT['/']['ru']='/ru/'   # la portada en ruso, hermana de las otras cinco
 ALT[CONSUL]={'es':CONSUL,'en':'/en/sectors/premium-consultants/','de':'/de/branchen/premium-berater/','nl':'/nl/sectoren/premium-consultants/','fr':'/fr/secteurs/consultants-haut-de-gamme/'}
 MARCA='/servicios/branding-marbella/'
 ALT[MARCA]={'es':MARCA,'en':'/en/services/branding-marbella/','de':'/de/leistungen/branding-marbella/','nl':'/nl/diensten/branding-marbella/','fr':'/fr/services/branding-marbella/'}
+for _l in IDI:
+    _t,_h1,_d=IA_NEG[_l if _l!='es' else '/agencia-ia-marbella/']; H[ALT['/agencia-ia-marbella/'][_l]].update(title=_t,h1=_h1,desc=_d)
 SANP='/zonas/san-pedro-alcantara/'
 ALT[SANP]={'es':SANP,'en':'/en/areas/san-pedro-alcantara/','de':'/de/regionen/san-pedro-alcantara/','nl':'/nl/regios/san-pedro-alcantara/','fr':'/fr/zones/san-pedro-alcantara/'}
 def r(es,l):
@@ -162,7 +166,7 @@ def negocio(l='es'):
     return {'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','logo':{'@type':'ImageObject','url':DOM+'/assets/icons-site/icon-512.png','width':512,'height':512},
       'image':DOM+'/assets/og/luxera-digital.jpg','slogan':u('claim',l),'description':u('pie-p',l),'email':'info@luxera-digital.es','telephone':'+34711297128',
       'address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'},
-      'areaServed':[{'@type':'City','name':n} for _,n in ZONAS]+[{'@type':'AdministrativeArea','name':'Costa del Sol'}],'knowsLanguage':list(IDI),'sameAs':[IG,RES_URL],
+      'areaServed':[{'@type':'City' if k not in('puerto-banus','sotogrande','san-pedro-alcantara') else 'Place','name':n} for k,n in ZONAS]+[{'@type':'AdministrativeArea','name':'Costa del Sol'}],'knowsLanguage':list(IDI),'sameAs':PERFILES,'hasMap':RES_URL,'openingHoursSpecification':HORAS,
       'contactPoint':{'@type':'ContactPoint','contactType':'customer service','telephone':'+34711297128','email':'info@luxera-digital.es','availableLanguage':list(IDI)},
       'founder':{'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':('Fundadora y directora creativa','Founder and creative director','Gründerin und Kreativdirektorin','Oprichter en creatief directeur','Fondatrice et directrice de création')[i],'url':DOM+r('/sobre-nosotros/',l),'image':DOM+'/assets/v3/maria.webp','worksFor':{'@id':DOM+'/#org'}}}
 def catalogo(l): return {'@type':'OfferCatalog','name':u('servicios',l),'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':ns(k,l),'url':DOM+rs(k,l),'description':SERV[k][2][ix(l)]}} for f in FAM for k in f[2]]}
@@ -171,7 +175,7 @@ def grafo(url,l,titulo,desc,mig=None,extra=(),inicio=False,tipo='WebPage'):
     g=[{'@type':tipo,'@id':DOM+url+'#page','url':DOM+url,'name':titulo,'description':desc,'inLanguage':l,'isPartOf':{'@id':DOM+'/#web'},'about':{'@id':DOM+'/#org'}}]
     if inicio:
         n=negocio(l); n['hasOfferCatalog']=catalogo(l); g=[n,{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital','inLanguage':list(IDI),'publisher':{'@id':DOM+'/#org'}}]+g
-    else: g+=[{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital'}]; g.append({'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','telephone':'+34711297128','address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'}})
+    else: g+=[{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital'}]; g.append({'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','telephone':'+34711297128','image':DOM+'/assets/og/luxera-digital.jpg','address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'},'sameAs':PERFILES})
     if mig: g.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':t,**({'item':DOM+h} if h else {'item':DOM+url})} for n,(h,t) in enumerate(mig)]})
     return {'@context':'https://schema.org','@graph':g+list(extra)}
 def ld_faq(q): return {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':a,'acceptedAnswer':{'@type':'Answer','text':re.sub('<[^>]+>','',c)}} for a,c in q]}
@@ -266,7 +270,7 @@ def dos(h,l):
         v=lambda y:f'--k:{ancho(y,l)+.12:.2f};--t:{total(y):.1f}'
         def con(c,st=''):
             a=con_(at,c); return a+(f' style="{st}"' if st and 'style=' not in a else '')
-        z=ZONA.fullmatch(x) if n=='h2' else None
+        z=ZONA.fullmatch(x) if n=='h2' and x not in FIJOS else None
         if not z and ((len(x)<=24 and x not in FIJOS) or FIJOS.get(x)=='' or re.fullmatch('Was wir in '+LUGAR+' machen',x)): return f'<{n}{con("du",v(x))}>{t}</{n}>'
         p=(z.group(2),z.group(1),1) if z else parte(x,l)
         if not p: return f'<{n}{con("dm",v(x))}>{t}</{n}>'

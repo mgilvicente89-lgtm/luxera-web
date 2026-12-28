@@ -52,7 +52,7 @@ S={
  rel=['integraciones','formacion','asistentes']),
 'redes':dict(
  t='Gestión de redes sociales en Marbella | LuXera Digital',
- d='Gestión de redes sociales en Marbella: Instagram, Facebook y LinkedIn en español e inglés, con estrategia, calendario, diseño, reels y textos. Diagnóstico gratuito.',
+ d='Gestión de redes sociales en Marbella: Instagram, Facebook y LinkedIn en español e inglés, con calendario, diseño, reels y textos. Diagnóstico gratuito.',
  h='Gestión de redes sociales en Marbella, con un plan que apruebas antes',
  l='Estrategia, diseño, reels y textos en español e inglés para Instagram, Facebook y LinkedIn. Tú apruebas el mes entero y nosotros nos ocupamos del resto.',
  ph='Publicas cada semana y nadie sabría decir qué te hace distinto.',

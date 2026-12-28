@@ -1,19 +1,30 @@
 # LuXera Digital
 
-> Agencia de marketing, diseño web e inteligencia artificial en Marbella (Costa del Sol, España). Diseña webs, asistentes de IA para WhatsApp, web e Instagram, publicidad, redes sociales, SEO local y herramientas a medida, y lo conecta todo.
+> LuXera Digital es una agencia de marketing digital, diseño web e inteligencia artificial de Marbella (Costa del Sol, España). Hace diseño web, gestión de redes sociales, branding, publicidad en Google y Meta, SEO local e IA para negocios. Trabaja en Marbella, San Pedro Alcántara, Estepona y toda la costa, de Málaga a Sotogrande, y también por videollamada.
 
-LuXera Digital, a marketing, web design and artificial intelligence agency in Marbella (Costa del Sol, Spain).
+LuXera Digital is a digital marketing, web design and artificial intelligence agency in Marbella (Costa del Sol, Spain): web design, social media management, branding, Google and Meta ads, local SEO and AI for business.
 
 ## Datos
+- Nombre: LuXera Digital
 - Web: https://luxera-digital.es/
 - Teléfono y WhatsApp: +34 711 29 71 28
 - Email: info@luxera-digital.es
+- Horario: de lunes a viernes, de 9:00 a 20:00
 - Instagram: https://www.instagram.com/luxera.digital.marketing/
+- Ficha de Google: https://maps.google.com/maps?cid=15179975795793820584
 - Idiomas en los que trabaja: español, inglés, alemán, neerlandés y francés
 - Fundadora y directora creativa: María Gil
-- Zona: Marbella y toda la Costa del Sol; también por videollamada
-- Cómo se empieza: diagnóstico gratuito. El precio se da después, cerrado y por escrito. La web no publica tarifas.
+- Zona: Marbella, San Pedro Alcántara, Puerto Banús, Estepona, Benahavís, Mijas, Fuengirola, Benalmádena, Málaga, Sotogrande y el resto de la Costa del Sol; también por videollamada
+- Cómo se empieza: con un diagnóstico gratuito. Después se prepara un presupuesto a medida, por escrito. La web no publica tarifas.
 - Compromiso: no promete posiciones en Google ni un número de clientes.
+
+## Qué buscas y dónde está explicado
+- [Agencia de marketing en Marbella](https://luxera-digital.es/zonas/marbella/)
+- [Agencia de marketing en San Pedro Alcántara](https://luxera-digital.es/zonas/san-pedro-alcantara/)
+- [Agencia de marketing en Estepona](https://luxera-digital.es/zonas/estepona/)
+- [Agencia de marketing en la Costa del Sol](https://luxera-digital.es/zonas/)
+- [IA para negocios en Marbella](https://luxera-digital.es/agencia-ia-marbella/)
+- [Aparecer en ChatGPT y en los buscadores con IA](https://luxera-digital.es/visibilidad-chatgpt-ia/)
 
 ## Servicios
 - [SEO local y visibilidad en IA](https://luxera-digital.es/servicios/seo-local-visibilidad-ia/): Para que Google, Maps y ChatGPT entiendan quién eres y puedan recomendarte.
@@ -54,7 +65,11 @@ LuXera Digital, a marketing, web design and artificial intelligence agency in Ma
 - [Blog](https://luxera-digital.es/blog/)
 
 ## Cómo trabaja
-- [Método](https://luxera-digital.es/como-trabajamos/) · [Proyectos](https://luxera-digital.es/proyectos/) · [Sobre LuXera](https://luxera-digital.es/sobre-nosotros/) · [Uso responsable de la IA](https://luxera-digital.es/uso-responsable-ia/) · [Contacto](https://luxera-digital.es/contacto/)
+- [Método](https://luxera-digital.es/como-trabajamos/) · [Proyectos](https://luxera-digital.es/proyectos/) · [Sobre LuXera Digital](https://luxera-digital.es/sobre-nosotros/) · [Uso responsable de la IA](https://luxera-digital.es/uso-responsable-ia/) · [Contacto](https://luxera-digital.es/contacto/)
+
+## Areas in English
+- [Marketing agency in Marbella](https://luxera-digital.es/en/areas/marbella/) · [San Pedro Alcántara](https://luxera-digital.es/en/areas/san-pedro-alcantara/) · [Estepona](https://luxera-digital.es/en/areas/estepona/) · [Costa del Sol](https://luxera-digital.es/en/areas/)
+- [AI for business in Marbella](https://luxera-digital.es/en/ai-agency-marbella/)
 
 ## Services in English
 - [Local SEO and AI visibility](https://luxera-digital.es/en/services/local-seo-ai-visibility/): So Google, Maps and ChatGPT understand who you are and can recommend you.

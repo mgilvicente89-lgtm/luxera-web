@@ -80,3 +80,10 @@ DES={
 # la página neerlandesa de bienestar estaba en español
 HER={'/nl/sectoren/wellness-spas-retreats/':dict(h1='Digitale marketing voor wellness, spa’s en retreats in Marbella',lead='Websites en online boekingen voor spa’s, wellnesscentra, yoga en retreats in Marbella: inspirerende content, internationale campagnes en een assistent die dag en nacht antwoordt.')}
 CAMBIA=(('Web de flota con fichas, condiciones y reserva','Web de flota con la ficha de cada vehículo, condiciones y reserva'),('Produktionsfirmas','Produktionsfirmen'),('gestoires','gestorías'))
+# «IA para negocios» (28-12-2026): nombre, titular y descripción de la página de inteligencia artificial
+IA_NEG={
+'/agencia-ia-marbella/':('Agencia de IA para negocios en Marbella','Agencia de inteligencia artificial para negocios en Marbella','IA para negocios en Marbella: asistentes para WhatsApp, web y teléfono, automatizaciones y formación, con una persona siempre al mando. Diagnóstico gratuito.'),
+'en':('AI agency for businesses in Marbella','Artificial intelligence agency for businesses in Marbella','AI for business in Marbella: assistants for WhatsApp, website and phone, automations and training, always with a person in charge. Start with a free audit.'),
+'de':('KI-Agentur für Unternehmen in Marbella','Agentur für künstliche Intelligenz für Unternehmen in Marbella','KI für Unternehmen in Marbella: Assistenten für WhatsApp, Website und Telefon, Automatisierung und Schulungen, immer mit einem Menschen am Steuer.'),
+'nl':('AI-bureau voor bedrijven in Marbella','Bureau voor kunstmatige intelligentie voor bedrijven in Marbella','AI voor bedrijven in Marbella: assistenten voor WhatsApp, website en telefoon, automatisering en training, altijd met een mens aan het roer.'),
+'fr':('Agence IA pour les entreprises à Marbella','Agence d’intelligence artificielle pour les entreprises à Marbella','IA pour les entreprises à Marbella : assistants pour WhatsApp, le site et le téléphone, automatisations et formation, avec une personne aux commandes.')}
