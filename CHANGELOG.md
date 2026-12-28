@@ -5,6 +5,28 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-28 · SEO local, limpieza de marca, fotos de María y asistente
+
+- **Estado:** en directo desde el 28-12-2026 (`980068c`; las fotos, `b1613a0`). Comprobado en la web publicada: los archivos cambiados son iguales a los de aquí.
+- **Pedido por:** María, 28-12-2026: SEO para clientes locales de Marbella, San Pedro, Estepona y la Costa del Sol; fuera cualquier rastro de la marca anterior, de equipo inventado y de precios cerrados; lista de lo que falta fuera de la
+  web; y revisión del asistente. Y después: «la imagen esta mía de María en la presentación se ve con muy mala calidad».
+- **Páginas nuevas, en los cinco idiomas:** «Branding en Marbella» y «Agencia de marketing digital en San Pedro Alcántara». Son 550 páginas.
+- **Páginas con otra intención de búsqueda:** redes sociales pasa a «Gestión de redes sociales en Marbella»; la de IA, a «Agencia de IA para negocios en Marbella»; cada localidad, a «Agencia de marketing digital en…» con los seis servicios
+  y preguntas propias; y el índice de zonas, a «Agencia de marketing en la Costa del Sol».
+- **Datos del negocio local:** nombre, teléfono, correo, horario, zonas, perfiles y mapa, completos en la portada, Contacto, Sobre LuXera Digital, el índice de zonas y cada localidad. El horario se ve en Contacto: de lunes a viernes, de 9:00 a 20:00.
+- **llms.txt:** escrito de nuevo. Dice qué es LuXera Digital, dónde trabaja, cómo se empieza y qué página responde a cada búsqueda.
+- **Precio:** «precio cerrado» sale de toda la web y entra «presupuesto a medida, por escrito», siempre después del diagnóstico gratuito.
+- **Marca:** «LuXera Digital» completo en todos los textos. Los subtítulos de los vídeos repiten lo que dice la voz, que a veces dice «LuXera».
+- **Equipo:** fuera las frases que hablaban de un equipo sin nombres. Queda María Gil, fundadora, que dirige cada proyecto.
+- **Archivos borrados, con restos de la marca anterior y sin uso:** `script.js`, `styles.css` y `assets/backgrounds/desk-atelier.webp`. En el generador se han vaciado diez textos heredados que ya no salían en ninguna página.
+- **Fotos de María:** el doble de resolución en la portada y en Sobre LuXera Digital. Misma cara, misma luz y mismo color. Salen de la única copia que hay; si aparece el original, se pueden mejorar más.
+- **Asistente (LuXy):** habla como LuXera Digital, ofrece el diagnóstico gratuito, no da precios ni horquillas, y presupuestos, reuniones, quejas, facturas y colaboraciones los pasa a María con su WhatsApp y su correo. Probado antes de
+  publicarlo y otra vez después.
+- **Fuera de la web:** lista paso a paso para la ficha de Google, reseñas, Bing, directorios gratuitos y redes, con cada texto listo para pegar. María la tiene en una página privada.
+- **Comprobado:** 550 páginas sin títulos ni descripciones repetidos o largos, un solo `h1`, todas las imágenes con texto alternativo, idiomas y canónicas bien, datos estructurados sin errores, enlaces sin roturas, 0 avisos de accesibilidad
+  en diez páginas y ningún desbordamiento en 150 vistas.
+- **Cómo se deshace:** volver a `6b4401e` quita todo lo de la web; volver a `980068c`, solo las fotos. La versión anterior del asistente está guardada en ElevenLabs.
+
 ## 2026-12-27 · Subtítulos de los vídeos: una sola vez y en el idioma de la página
 
 - **Estado:** en directo desde el 27-12-2026 (`6b4401e`). Encargo de María: «Permito todo». Comprobado en la web publicada: los 729 archivos son iguales a los de aquí y hay un solo subtítulo en los cinco idiomas.

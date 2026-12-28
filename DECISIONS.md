@@ -5,6 +5,18 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-28 · SEO local y limpieza de marca
+
+111. **Una página por servicio y una por localidad, cada una con su búsqueda.** El servicio responde a «servicio + Marbella» y la localidad a «agencia de marketing + lugar». Se enlazan entre sí y no repiten títulos ni preguntas. Solo hay página
+     de una localidad si se puede decir algo propio de ella.
+112. **Los datos completos del negocio van solo donde se busca el negocio:** portada, Contacto, Sobre LuXera Digital, índice de zonas y localidades. Las demás páginas apuntan a la misma ficha por su identificador. Salen de `PERFILES` y `HORAS`, en
+     `_generador/base.py`: si cambia el horario o un perfil, se cambia ahí y en la ficha de Google a la vez.
+113. **Ni valoraciones ni número de reseñas en los datos estructurados.** Google no enseña estrellas por las reseñas que una empresa marca sobre sí misma en su propia web.
+114. **«Presupuesto a medida, por escrito» sustituye a «precio cerrado».** Regla de María. Vale para la web, el asistente y los textos para otros sitios.
+115. **Los subtítulos no se corrigen.** Dicen lo que dice la voz, aunque sea «LuXera». Para que diga «LuXera Digital» hay que grabar otra vez.
+116. **El asistente se cambia en una rama de prueba.** Se pasan las pruebas, se une y se repiten en el que ven las visitas. Sus instrucciones no se guardan en este repositorio, que es público.
+117. **Antes de publicar, `6b4401e` queda como punto de vuelta.** Nada del encargo es irreversible: los tres archivos borrados siguen en el historial.
+
 ## 2026-12-27 · Vídeos con la identidad de ahora, retratos y fechas del mapa
 
 102. **Los vídeos se rehacen con un motor propio, no con un editor.** `_generador/videos/`: `recetas.js` dice qué sale en cada vídeo y cuándo, `motor.html` lo dibuja con las letras y el logo de la web, y `pinta.js` graba fotograma
