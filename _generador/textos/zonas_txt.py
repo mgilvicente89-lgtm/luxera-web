@@ -66,3 +66,5 @@ def cifra(z,l):
     if 'n' not in d: return ''
     if d.get('pc'): s=str(d['n']); return {'en':s+'%','nl':s.replace('.',',')+'%'}.get(l,s.replace('.',',')+' %')
     return f'{d["n"]:,}'.replace(',',{'en':',','fr':' '}.get(l,'.'))
+from zonas_loc import SP as _SP
+ZT['san-pedro-alcantara']=_SP

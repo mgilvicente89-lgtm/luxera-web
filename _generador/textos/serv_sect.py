@@ -115,3 +115,5 @@ if __name__=='__main__':
         assert list(v)==['villas','inmo','clinicas','rest','reformas','solar','consul'],k
         for s,x in v.items(): assert len(x)==5,(k,s,len(x))
     print('ok',sum(len(x) for v in SS.values() for x in v.values()))
+from marca_txt import SE as _M
+SS['marca']={k:v.split('|') for k,v in _M.items()}

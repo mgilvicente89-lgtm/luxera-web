@@ -28,7 +28,7 @@ U={
 'rapido':('Contacto rápido','Quick contact','Schnellkontakt','Snel contact','Contact rapide'),
 'principal':('Principal','Main','Hauptnavigation','Hoofdmenu','Navigation principale'),
 'idioma':('Cambiar idioma','Change language','Sprache wechseln','Taal wijzigen','Changer de langue'),
-'todos-serv':('Ver los doce servicios','See all twelve services','Alle zwölf Leistungen','Alle twaalf diensten','Voir les douze services'),
+'todos-serv':('Ver todos los servicios','See all services','Alle Leistungen ansehen','Alle diensten bekijken','Voir tous les services'),
 'todos-sect':('Ver todos los sectores','See every sector','Alle Branchen ansehen','Alle sectoren bekijken','Voir tous les secteurs'),
 'mega-serv':('¿No sabes por dónde empezar? El diagnóstico te lo dice.','Not sure where to start? The audit will tell you.','Sie wissen nicht, wo Sie anfangen sollen? Die Analyse zeigt es.','Weet je niet waar je moet beginnen? De analyse laat het zien.','Vous ne savez pas par où commencer ? Le diagnostic vous le dira.'),
 # --- llamadas ---

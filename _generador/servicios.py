@@ -1,4 +1,4 @@
-"""Las doce páginas de servicio y su índice."""
+"""Las páginas de servicio y su índice."""
 from base import *
 from serv_es import S as SES
 from serv_en import S as SEN
@@ -25,18 +25,18 @@ L={
 'mide-b':('Medir mi web en Google','Test my site on Google','Meine Website bei Google messen','Mijn site meten bij Google','Mesurer mon site sur Google'),
 'mide-b2':('Medir la de LuXera','Test LuXera’s','Die von LuXera messen','Die van LuXera meten','Mesurer celui de LuXera'),
 'i-t':('Servicios de marketing, web e IA en Marbella | LuXera Digital','Marketing, web & AI services in Marbella | LuXera Digital','Marketing, Web und KI in Marbella | LuXera Digital','Marketing, web en AI in Marbella | LuXera Digital','Services marketing, web et IA à Marbella | LuXera Digital'),
-'i-d':('Doce servicios agrupados por lo que resuelven: que te encuentren, que te elijan, responder a tiempo y trabajar con menos esfuerzo. Diagnóstico gratuito.','Twelve services grouped by what they solve: getting found, getting chosen, replying in time and working with less effort. Start with a free audit.','Zwölf Leistungen, geordnet nach dem, was sie lösen: gefunden werden, ausgewählt werden, rechtzeitig antworten, einfacher arbeiten. Kostenlose Analyse.','Twaalf diensten, geordend naar wat ze oplossen: gevonden worden, gekozen worden, op tijd antwoorden en makkelijker werken. Begin met een gratis analyse.','Douze services classés selon ce qu’ils règlent : être trouvé, être choisi, répondre à temps et travailler plus simplement. Diagnostic gratuit.'),
-'i-h':('Doce servicios. Empieza por el que te está frenando.','Twelve services. Start with the one holding you back.','Zwölf Leistungen. Beginnen Sie mit der, die Sie gerade bremst.','Twaalf diensten. Begin met wat je nu tegenhoudt.','Douze services. Commencez par celui qui vous freine.'),
+'i-d':('Diseño web, redes sociales, branding, publicidad, SEO local e inteligencia artificial en Marbella y la Costa del Sol. Empieza con un diagnóstico gratuito.','Web design, social media, branding, advertising, local SEO and artificial intelligence in Marbella and the Costa del Sol. Start with a free audit.','Zwölf Leistungen, geordnet nach dem, was sie lösen: gefunden werden, ausgewählt werden, rechtzeitig antworten, einfacher arbeiten. Kostenlose Analyse.','Twaalf diensten, geordend naar wat ze oplossen: gevonden worden, gekozen worden, op tijd antwoorden en makkelijker werken. Begin met een gratis analyse.','Douze services classés selon ce qu’ils règlent : être trouvé, être choisi, répondre à temps et travailler plus simplement. Diagnostic gratuit.'),
+'i-h':('Servicios de marketing, web e IA en Marbella. Empieza por el que te está frenando.','Marketing, web and AI services in Marbella. Start with the one holding you back.','Marketing, Web und KI in Marbella. Beginnen Sie mit dem, was Sie gerade bremst.','Marketing, web en AI in Marbella. Begin met wat je nu tegenhoudt.','Services marketing, web et IA à Marbella. Commencez par celui qui vous freine.'),
 'i-l':('No hace falta contratarlos todos. Lo normal es arreglar primero una cosa, comprobar que funciona y decidir después si merece la pena seguir.','You don’t need all of them. The usual way is to fix one thing first, check that it works and then decide whether to go on.','Sie brauchen nicht alle. Üblich ist, zuerst eine Sache zu lösen, zu prüfen, ob sie wirkt, und dann über den nächsten Schritt zu entscheiden.','Je hebt ze niet allemaal nodig. Meestal pakken we eerst één ding aan, kijken of het werkt en beslissen dan of je verder wilt.','Vous n’avez pas besoin de tous. En général, on règle d’abord une chose, on vérifie que cela marche, puis on décide de la suite.'),
 'i-q':('¿No sabes cuál es el tuyo?','Not sure which one is yours?','Sie wissen nicht, welche passt?','Weet je niet welke bij je past?','Vous ne savez pas lequel choisir ?'),
 'i-qp':('Contesta diez preguntas y te ordenamos tres prioridades. Lo ves en pantalla, sin dejar tus datos.','Answer ten questions and we put three priorities in order. You see them on screen, without leaving your details.','Beantworten Sie zehn Fragen, und wir ordnen drei Prioritäten. Sie sehen sie am Bildschirm, ohne Ihre Daten anzugeben.','Beantwoord tien vragen en we zetten drie prioriteiten op een rij. Je ziet ze op het scherm, zonder je gegevens achter te laten.','Répondez à dix questions et nous classons trois priorités. Vous les voyez à l’écran, sans laisser vos coordonnées.'),
 }
 def t_(k,l): return L[k][ix(l)]
 # servicio -> (proyecto, vídeo que lo demuestra)
-PRU={'web':[('panueva','pjv-pa1'),('paev','pjv-stand')],'redes':[('sys','pjv-sys1'),('r404',None)],'video':[('sys','pjv-sys3')],'apps':[('lia','pjv-lia')],'integraciones':[('lia','pjv-lia')],'tienda':[('panueva','pjv-pa2')]}
+PRU={'web':[('panueva','pjv-pa1'),('paev','pjv-stand')],'redes':[('sys','pjv-sys1'),('e404',None)],'marca':[('r404',None),('e404',None)],'video':[('sys','pjv-sys3')],'apps':[('lia','pjv-lia')],'integraciones':[('lia','pjv-lia')],'tienda':[('panueva','pjv-pa2')]}
 REL={k:v['rel'] for k,v in SES.items()}
 # tramo del viaje de cada servicio: la IA con el cerebro, la voz con las ondas, las webs con las láminas de cristal, el SEO con el globo y Marbella encendida, los anuncios con los pilares que suben...
-CINE={'asistentes':(24,72),'voz':(36,84),'formacion':(12,60),'integraciones':(48,96),'apps':(60,108),'seo':(72,120),'publicidad':(90,141),'tienda':(66,114),'redes':(102,141),'video':(108,141),'web':(54,102),'auditoria':(78,126)}
+CINE={'asistentes':(24,72),'voz':(36,84),'formacion':(12,60),'integraciones':(48,96),'apps':(60,108),'seo':(72,120),'publicidad':(90,141),'tienda':(66,114),'redes':(102,141),'marca':(84,132),'video':(108,141),'web':(54,102),'auditoria':(78,126)}
 def prueba(l,k):
     if k in('asistentes','voz'):
         return (f'<section class="s m" data-z="prueba"><div class="w demo2"><div data-ap><h2>{e(t_("demo-h",l))}</h2><p class="g1">{e(t_("demo-p",l))}</p><div class="acc">{b(u("demo",l),r("/demo-asistente-ia/",l))}</div></div>{visual("lia","pjv-lia",sizes="(max-width:900px) 92vw, 46vw")}</div></section>')
@@ -71,6 +71,7 @@ def pasos(l,ps): return f'<ol class="fas{" cor" if sum(1 for _,c in ps if c)*2<l
 def textos(k,l):
     if l=='es': return SES[k]
     if l=='en': return {**SEN[k],'rel':REL[k]}
+    if isinstance(O[k][l],dict): x=dict(O[k][l]); x['inc']=[(y,'') for y in x['inc']]; x['pas']=[(y,'') for y in x['pas']]; x['rel']=REL[k]; return x   # escrita entera en marca_txt
     t,d,h,lead,ph=O[k][l]; B=H[rs(k,l)]['b']; c=[x for x in B if x['t']=='cols'][0]['c']; q=[x for x in B if x['t']=='faq'][0]['q']
     inc=list(c[0].get('l') or [])
     if k=='video': inc[3:3]=[FOTO[l]['inc'],RETR[l]['inc']]

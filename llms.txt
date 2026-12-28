@@ -18,8 +18,9 @@ LuXera Digital, a marketing, web design and artificial intelligence agency in Ma
 ## Servicios
 - [SEO local y visibilidad en IA](https://luxera-digital.es/servicios/seo-local-visibilidad-ia/): Para que Google, Maps y ChatGPT entiendan quién eres y puedan recomendarte.
 - [Publicidad en Meta y Google](https://luxera-digital.es/servicios/publicidad-meta-google-ads/): Anuncios que llevan a una página preparada, con cada contacto medido.
-- [Redes sociales y branding](https://luxera-digital.es/servicios/gestion-redes-sociales/): Una marca que se reconoce en cada publicación, no solo un perfil con fotos.
+- [Gestión de redes sociales](https://luxera-digital.es/servicios/gestion-redes-sociales/): Un perfil vivo y reconocible, con un plan que apruebas antes de publicar.
 - [Diseño web](https://luxera-digital.es/servicios/diseno-web-marbella/): Una web que se entiende en cinco segundos y deja claro el siguiente paso.
+- [Branding e identidad de marca](https://luxera-digital.es/servicios/branding-marbella/): Un logotipo, unos colores y una voz que se reconocen sin leer el nombre.
 - [Vídeo, foto y avatares con IA](https://luxera-digital.es/servicios/videos-avatares-ia/): Vídeo con tu imagen y tu voz, retratos y fotos de campaña a partir de fotos normales.
 - [Tiendas online](https://luxera-digital.es/servicios/tiendas-online/): Comprar sin dudas: fichas claras, pagos seguros y envíos configurados.
 - [Asistentes de IA 24/7](https://luxera-digital.es/servicios/asistentes-ia-whatsapp/): WhatsApp, web e Instagram contestados al momento, también de madrugada.
@@ -40,7 +41,7 @@ LuXera Digital, a marketing, web design and artificial intelligence agency in Ma
 - [Todos los sectores](https://luxera-digital.es/sectores/)
 
 ## Zonas
-- [Marbella](https://luxera-digital.es/zonas/marbella/) · [Puerto Banús](https://luxera-digital.es/zonas/puerto-banus/) · [Estepona](https://luxera-digital.es/zonas/estepona/) · [Benahavís](https://luxera-digital.es/zonas/benahavis/) · [Mijas](https://luxera-digital.es/zonas/mijas/) · [Fuengirola](https://luxera-digital.es/zonas/fuengirola/) · [Benalmádena](https://luxera-digital.es/zonas/benalmadena/) · [Málaga](https://luxera-digital.es/zonas/malaga/) · [Sotogrande](https://luxera-digital.es/zonas/sotogrande/)
+- [Marbella](https://luxera-digital.es/zonas/marbella/) · [San Pedro Alcántara](https://luxera-digital.es/zonas/san-pedro-alcantara/) · [Puerto Banús](https://luxera-digital.es/zonas/puerto-banus/) · [Estepona](https://luxera-digital.es/zonas/estepona/) · [Benahavís](https://luxera-digital.es/zonas/benahavis/) · [Mijas](https://luxera-digital.es/zonas/mijas/) · [Fuengirola](https://luxera-digital.es/zonas/fuengirola/) · [Benalmádena](https://luxera-digital.es/zonas/benalmadena/) · [Málaga](https://luxera-digital.es/zonas/malaga/) · [Sotogrande](https://luxera-digital.es/zonas/sotogrande/)
 
 ## Gratis y sin registro
 - [Diagnóstico en diez preguntas](https://luxera-digital.es/analizar/)
@@ -58,8 +59,9 @@ LuXera Digital, a marketing, web design and artificial intelligence agency in Ma
 ## Services in English
 - [Local SEO and AI visibility](https://luxera-digital.es/en/services/local-seo-ai-visibility/): So Google, Maps and ChatGPT understand who you are and can recommend you.
 - [Meta and Google Ads](https://luxera-digital.es/en/services/meta-google-ads/): Ads that lead to a page built for them, with every enquiry measured.
-- [Social media and branding](https://luxera-digital.es/en/services/social-media-management/): A brand people recognise in every post, not just a feed of photos.
+- [Social media management](https://luxera-digital.es/en/services/social-media-management/): A profile that’s active and recognisable, with a plan you approve before it goes out.
 - [Web design](https://luxera-digital.es/en/services/web-design-marbella/): A website people understand in five seconds, with an obvious next step.
+- [Branding and brand identity](https://luxera-digital.es/en/services/branding-marbella/): A logo, colours and a voice people recognise without reading the name.
 - [AI video, photos and avatars](https://luxera-digital.es/en/services/ai-videos-avatars/): Video with your face and your voice, plus portraits and campaign photos from ordinary ones.
 - [Online shops](https://luxera-digital.es/en/services/online-shops/): Buying without doubts: clear product pages, secure payments, shipping set up.
 - [24/7 AI assistants](https://luxera-digital.es/en/services/ai-assistants-whatsapp/): WhatsApp, website and Instagram answered straight away, even at 3 am.

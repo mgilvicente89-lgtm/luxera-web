@@ -16,7 +16,7 @@ def tx(n): return n.get_text(' ',strip=True)
 MIA_AL=('certificado-miami','taller-miami-1','ponencia-miami','vilma-ai-miami','aula-miami','taller-miami-2')   # orden de los textos alternativos heredados
 MIA=(('certificado-miami',825,1100,''),('ponencia-miami',750,1000,''),('vilma-ai-miami',750,1000,'esp'),('taller-miami-2',750,1000,''),('aula-miami',1200,900,'anc'))   # taller-miami-1 fuera: en el portátil se ve el logo antiguo
 AG={'es':('una firma digital con sede','una agencia de marketing digital e inteligencia artificial con sede'),'en':('a digital firm based','a digital marketing and AI agency based'),'de':('einer digitalen Firma mit Sitz','einer Agentur für digitales Marketing und KI mit Sitz'),'nl':('een digitaal bureau gevestigd','een bureau voor digitale marketing en AI, gevestigd'),'fr':('une maison digitale basée','une agence de marketing digital et d’IA basée')}
-ROL=(('equis',('redes','video')),('asistentes',()),('web',('web','apps','tienda')),('cita',()),('video',('video','redes')),('seo',('seo','publicidad','auditoria')))
+ROL=(('equis',('marca','redes','video')),('asistentes',()),('web',('web','apps','tienda')),('cita',()),('video',('video','redes')),('seo',('seo','publicidad','auditoria')))
 def retrato(l):
     'el retrato, dentro de una esfera de cristal, con cuatro servicios en órbita'
     return f'<span class="cua ret"><b><picture><source type="image/avif" srcset="/assets/v3/maria-esfera.avif"><img src="/assets/v3/maria-esfera.webp" width="760" height="760" alt="{e(n_("so-alt",l))}" fetchpriority="high" decoding="async"></picture></b>'+''.join(f'<i>{esfp(k)}</i>' for k in('redes','web','asistentes','seo'))+'</span>'
@@ -46,7 +46,7 @@ def sobre(l):
     pe={'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':n_('so-ca',l),'image':DOM+'/assets/v3/maria-esfera.webp','worksFor':{'@id':DOM+'/#org'},'knowsLanguage':['es']}
     return pagina(es,l,t,d,c,ld=grafo(url,l,t,d,m,[pe,ld_faq(q)],tipo='AboutPage'),cine=(108,141))
 # ---------- proyectos ----------
-PJ=(('panueva',('web','tienda'),'https://pulsoarguto.com','pr-web'),('r404',('redes',),'',''),('paev',('web',),'',''),('sys',('redes','video'),'',''),('paweb',('web',),'',''),('e404',('redes',),'',''))
+PJ=(('panueva',('web','tienda'),'https://pulsoarguto.com','pr-web'),('r404',('marca',),'',''),('paev',('web',),'',''),('sys',('redes','video'),'',''),('paweb',('web',),'',''),('e404',('marca','redes'),'',''))
 OWN=(('lia',('apps','voz'),'',''),('alma',('apps','asistentes'),'https://almateayuda.com','pr-app'))
 def pieza(l,k,ks,h,ht):
     p=proy(l)[k]; n=len(p['v'])

@@ -28,7 +28,7 @@ def abre(l,p,der='',ancho=False):
     return f'<section class="s a" data-z="problema"><div class="w prb">{iz}{f"<div class={chr(34)}vd vb{chr(34)} data-ap>{der}</div>" if der else ""}</div></section>'
 # ---------- soluciones ----------
 SOL={'atraer-clientes':(('seo','publicidad','web','asistentes'),('reformas',1),('clinicas',4),('rest',2),('solar',1),(90,126)),
-     'marca-premium':(('redes','web','video','seo'),('inmo',4),('villas',3),('clinicas',3),('reformas',2),(100,141)),
+     'marca-premium':(('marca','web','video','redes'),('inmo',4),('villas',3),('clinicas',3),('reformas',2),(100,141)),
      'reservas-y-ventas':(('web','asistentes','publicidad','tienda'),('villas',0),('rest',4),('clinicas',1),('solar',0),(54,100)),
      'automatizar-con-ia':(('asistentes','voz','apps','formacion'),('clinicas',0),('villas',4),('reformas',3),('inmo',3),(18,60)),
      'clientes-internacionales':(('web','seo','publicidad','asistentes'),('inmo',2),('reformas',4),('villas',2),('rest',2),(54,96))}

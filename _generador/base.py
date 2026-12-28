@@ -4,7 +4,7 @@ AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(AQUI); sys
 from comun import IDI,SERV,FAM,SECT,NOMBRE_IDI
 from ui import U
 from dolores import DOL
-DOM='https://luxera-digital.es'; V='11'; HOY=datetime.date(2026,12,27)
+DOM='https://luxera-digital.es'; V='11'; HOY=datetime.date(2026,12,28)
 VOG='3'   # imágenes para compartir: súbelo cuando cambien, para que WhatsApp, Facebook y LinkedIn no enseñen la de antes
 from seo_txt import TIT,DES,HER,CAMBIA
 _h=open(AQUI+'/contenido/heredado.json',encoding='utf-8').read()
@@ -30,6 +30,10 @@ for p,d in H.items():
 CONSUL='/sectores/consultores-premium/'
 ALT['/']['ru']='/ru/'   # la portada en ruso, hermana de las otras cinco
 ALT[CONSUL]={'es':CONSUL,'en':'/en/sectors/premium-consultants/','de':'/de/branchen/premium-berater/','nl':'/nl/sectoren/premium-consultants/','fr':'/fr/secteurs/consultants-haut-de-gamme/'}
+MARCA='/servicios/branding-marbella/'
+ALT[MARCA]={'es':MARCA,'en':'/en/services/branding-marbella/','de':'/de/leistungen/branding-marbella/','nl':'/nl/diensten/branding-marbella/','fr':'/fr/services/branding-marbella/'}
+SANP='/zonas/san-pedro-alcantara/'
+ALT[SANP]={'es':SANP,'en':'/en/areas/san-pedro-alcantara/','de':'/de/regionen/san-pedro-alcantara/','nl':'/nl/regios/san-pedro-alcantara/','fr':'/fr/zones/san-pedro-alcantara/'}
 def r(es,l):
     a=ALT.get(es)
     if not a: raise KeyError(es)
@@ -57,7 +61,7 @@ def propias(q,l):
     return [(a,c) for a,c in q if VECES.get((l,a),0)<4]
 # servicios fuera de la lista de 12: siguen accesibles, fuera de menús y del índice de Google hasta que María confirme
 EXTRA={'conserjeria-ia-hospitality','crm-gestion-clientes','optimizacion-conversion','reputacion-digital'}
-ZONAS=[('marbella','Marbella'),('puerto-banus','Puerto Banús'),('estepona','Estepona'),('benahavis','Benahavís'),('mijas','Mijas'),('fuengirola','Fuengirola'),('benalmadena','Benalmádena'),('malaga','Málaga'),('sotogrande','Sotogrande')]
+ZONAS=[('marbella','Marbella'),('san-pedro-alcantara','San Pedro Alcántara'),('puerto-banus','Puerto Banús'),('estepona','Estepona'),('benahavis','Benahavís'),('mijas','Mijas'),('fuengirola','Fuengirola'),('benalmadena','Benalmádena'),('malaga','Málaga'),('sotogrande','Sotogrande')]
 # ---------- iconos ----------
 F='<svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 CH='<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>'
@@ -217,7 +221,7 @@ PARTE={l:[set(x.lower().split()) for x in v] for l,v in PARTE.items()}
 FIJOS=json.load(open(AQUI+'/contenido/titulares.json',encoding='utf-8'))   # los que van a mano: «uno|dos», «uno<|dos» si el grande es el segundo, «» si va entero en grande y null si va entero en mediano
 JUNTO=re.compile(r'(?:con|with|mit|avec|met) (?:l’)?(?:IA|AI|KI)\b',re.I)   # «vídeos con IA» es una sola cosa
 CANAL=re.compile(r'(?:en|on|in|at|auf|bei|sur|dans|op|bij|to) (?:Google|Instagram|ChatGPT|WhatsApp|Meta|IA|AI|KI)\b')
-LUGAR=r'(?:Marbella|Mijas|Sotogrande|Puerto Banús|Estepona|Benahavís|Fuengirola|Benalmádena|Málaga)'
+LUGAR=r'(?:Marbella|San Pedro Alcántara|Mijas|Sotogrande|Puerto Banús|Estepona|Benahavís|Fuengirola|Benalmádena|Málaga)'
 ZONA=re.compile(r'(.{6,34}) ((?:en|in|à) '+LUGAR+r'(?: ?\?)?)')        # «Lo que hacemos» en pequeño y «en Mijas» en grande
 HORA=re.compile(r'(Son las \S+|It’s \S+ pm|Es ist \S+ Uhr,|Het is \S+ uur|Il est \d+ h \d+) (.+)')
 def total(t): return sum(310 if c==' ' else ANCHO.get(c,700) for c in t)/1000-.035*len(t)

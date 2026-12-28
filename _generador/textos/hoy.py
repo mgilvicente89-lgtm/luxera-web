@@ -62,3 +62,5 @@ HAZ={
  'Controleer drie dingen van je website: wie de inlog van het domein heeft, wanneer de laatste back-up is gemaakt en of het contactformulier echt bij je aankomt.',
  'Vérifiez trois choses sur votre site : qui détient l’accès au domaine, de quand date la dernière sauvegarde et si le formulaire de contact vous parvient vraiment.'),
 }
+from marca_txt import HOY as _M
+HAZ['marca']=_M

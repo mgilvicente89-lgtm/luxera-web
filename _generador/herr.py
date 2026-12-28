@@ -59,7 +59,7 @@ def calculadora(k,l):
 SEC7=('rest','inmo','clinicas','villas','tienda','consul','')
 SRV={'web':'web','seo':'seo','redes':'redes','ads':'publicidad','asis':'asistentes','shop':'tienda','form':'formacion'}
 INTL=('web','web','seo','asistentes','asistentes','publicidad','seo','auditoria')
-MARC=('redes','redes','web','redes','video','web','web','web')
+MARC=('marca','marca','web','marca','video','web','web','web')
 def entrada(k,l,h1,lead):
     ic=HERR[k][1]
     return (f'<section class="an he-q" data-z="herramienta"><div class="w">{migas(l,cab_h(k,l))}<div class="an-g"><div class="an-c"><h1>{e(h1)}</h1><p class="an-l">{e(lead)}</p>'
