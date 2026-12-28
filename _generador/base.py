@@ -170,11 +170,15 @@ def negocio(l='es'):
       'contactPoint':{'@type':'ContactPoint','contactType':'customer service','telephone':'+34711297128','email':'info@luxera-digital.es','availableLanguage':list(IDI)},
       'founder':{'@type':'Person','@id':DOM+'/#maria-gil','name':'María Gil','jobTitle':('Fundadora y directora creativa','Founder and creative director','Gründerin und Kreativdirektorin','Oprichter en creatief directeur','Fondatrice et directrice de création')[i],'url':DOM+r('/sobre-nosotros/',l),'image':DOM+'/assets/v3/maria.webp','worksFor':{'@id':DOM+'/#org'}}}
 def catalogo(l): return {'@type':'OfferCatalog','name':u('servicios',l),'itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':ns(k,l),'url':DOM+rs(k,l),'description':SERV[k][2][ix(l)]}} for f in FAM for k in f[2]]}
+_LL=set()
+def locales_ld():
+    if not _LL: _LL.update(r(x,l) for l in IDI for x in ('/contacto/','/zonas/','/sobre-nosotros/',*(f'/zonas/{k}/' for k,_ in ZONAS)))
+    return _LL
 def grafo(url,l,titulo,desc,mig=None,extra=(),inicio=False,tipo='WebPage'):
     titulo=tit(TIT[url]) if url in TIT else titulo; desc=DES.get(url,desc)
     g=[{'@type':tipo,'@id':DOM+url+'#page','url':DOM+url,'name':titulo,'description':desc,'inLanguage':l,'isPartOf':{'@id':DOM+'/#web'},'about':{'@id':DOM+'/#org'}}]
-    if inicio:
-        n=negocio(l); n['hasOfferCatalog']=catalogo(l); g=[n,{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital','inLanguage':list(IDI),'publisher':{'@id':DOM+'/#org'}}]+g
+    if inicio or url in locales_ld():   # la portada, Contacto y las páginas de zona llevan los datos completos del negocio
+        n=negocio(l); n.update({'hasOfferCatalog':catalogo(l)} if inicio else {}); g=[n,{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital','inLanguage':list(IDI),'publisher':{'@id':DOM+'/#org'}}]+g
     else: g+=[{'@type':'WebSite','@id':DOM+'/#web','url':DOM+'/','name':'LuXera Digital'}]; g.append({'@type':['Organization','ProfessionalService'],'@id':DOM+'/#org','name':'LuXera Digital','url':DOM+'/','telephone':'+34711297128','image':DOM+'/assets/og/luxera-digital.jpg','address':{'@type':'PostalAddress','addressLocality':'Marbella','addressRegion':'Málaga','addressCountry':'ES'},'sameAs':PERFILES})
     if mig: g.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':t,**({'item':DOM+h} if h else {'item':DOM+url})} for n,(h,t) in enumerate(mig)]})
     return {'@context':'https://schema.org','@graph':g+list(extra)}
