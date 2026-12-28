@@ -83,7 +83,7 @@ María tiene estas preguntas, con opciones para responder, en su página privada
 | 68 | La voz de algunos vídeos dice «LuXera» y no «LuXera Digital». | [POR CONFIRMAR]. Pide grabar otra vez |
 | 69 | Fotos de María: hechas desde la copia más grande que hay (1398 × 1404, con el retrato en una parte). | Se pueden mejorar si aparece el archivo original |
 | 70 | El asistente da el contacto de María, pero no la avisa. | Tal como está. Avisarla pediría otra herramienta y mandar datos fuera: lo decide María |
-| 73 | Vídeos en el buscador de Google: una página por vídeo, en cinco idiomas. | Hecho el 28-12-2026. Mirar a mediados de enero cuántos ha cogido Google. Para deshacerlo: `82dde20` |
+| 73 | Vídeos en el buscador de Google: una página por vídeo, en cinco idiomas. | Hecho y en directo desde el 28-12-2026 (`2025de2`). Mirar a mediados de enero cuántos ha cogido Google. Para deshacerlo: `82dde20` |
 | 58 | El mapa del sitio dice que todas las páginas cambiaron el 24-12-2026. Las que se han cambiado después deberían llevar su fecha, para que Google las revise antes. | Hecho y en directo desde el 27-12-2026 (`a4efc96`) |
 | 50 | El asistente atiende dos conversaciones a la vez. Con quince minutos, una ventana olvidada ocupa su sitio más rato que antes. | Vigilar: solo importa si crecen las visitas |
 | 51 | El nombre y el correo que alguien deje en el chat se quedan en ElevenLabs, sin aviso. Propuesta: que el asistente lleve al WhatsApp y al correo de LuXera en vez de pedirlos, y ajustar entonces la frase de la página de la prueba en los cinco idiomas. | Hecho el 26-12-2026, con el sí de María (`aaae77f`) |

@@ -7,7 +7,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-28 · Una página para cada vídeo, y la ficha de Google
 
-- **Estado:** en directo desde el 28-12-2026.
+- **Estado:** en directo desde el 28-12-2026 (`2025de2`). Comprobado en la web publicada: los 267 archivos cambiados son iguales a los de aquí. Google ha leído el mapa del sitio nuevo sin errores.
 - **Pedido por:** María, 28-12-2026: «También pone que no se han indexado los vídeos» y «Cambiar mi ficha».
 - **Por qué:** Google solo enseña un vídeo en su buscador si es lo principal de la página. Los 30 estaban juntos en una galería y no contaba ninguno.
 - **Páginas nuevas:** una por vídeo, en los cinco idiomas: 150. La web pasa de 550 a 700 páginas. Cada una lleva el vídeo entero a la vista al entrar, subtítulos en el idioma de la página, el texto de lo que dice (al tocar una frase, el vídeo salta a ella), el servicio relacionado y otros vídeos del mismo tema.
