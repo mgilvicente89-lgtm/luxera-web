@@ -62,6 +62,7 @@ LuXera Digital is a digital marketing, web design and artificial intelligence ag
 - [Configurador de proyecto](https://luxera-digital.es/herramientas/configurador/)
 - [Guía: aparecer en ChatGPT y Google Maps](https://luxera-digital.es/guia-gratis/)
 - [Prueba de un asistente con IA](https://luxera-digital.es/demo-asistente-ia/)
+- [Treinta vídeos cortos, cada uno con su texto](https://luxera-digital.es/videos/)
 - [Blog](https://luxera-digital.es/blog/)
 
 ## Cómo trabaja

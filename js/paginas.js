@@ -32,7 +32,7 @@ if(V&&dl&&dl.showModal){
     $('[data-tr]',dl).textContent=otro?V.de[l]:'';
     guion.textContent='';v.c.forEach(function(c){var li=d.createElement('li'),b=d.createElement('button'),i=d.createElement('i'),s=Math.floor(c[0]);b.type='button';b.dataset.t=c[0];i.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);b.appendChild(i);b.appendChild(d.createElement('span')).textContent=c[1];li.appendChild(b);guion.appendChild(li)});
     var kw=$('.vdl-k',dl);kw.hidden=!v.k;if(v.k){var a=$('[data-kw]',dl);a.textContent=V.kw.replace('{k}',v.k);a.href=LX.wa(V.wa.replace('{t}',v.t).replace('{k}',v.k))}
-    var sv=$('[data-sv]',dl);sv.href=v.s[1];$('span',sv).textContent=v.s[0];
+    var sv=$('[data-sv]',dl);sv.href=v.s[1];$('span',sv).textContent=v.s[0];$('[data-pg]',dl).href=v.u;
     vi.poster='/assets/v3/vid/'+k+'.webp';
     sub({l:L,n:V.n[L],s:'/assets/videos/subs/'+k+'-'+L+'.vtt?v='+V.q,c:!otro});
     vi.src='/assets/videos/v'+k+'.mp4?v='+V.q;vi.load();$('.vdl-t',dl).scrollTop=0;$('.vdl-c',dl).scrollTop=0;
@@ -51,7 +51,7 @@ if(V&&dl&&dl.showModal){
   // al pasar el ratón, la ficha se mueve sin sonido
   if(!quieto&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!(navigator.connection&&navigator.connection.saveData))
     $$('.vc a').forEach(function(a){var es,v;
-      a.addEventListener('pointerenter',function(){es=setTimeout(function(){v=d.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.src=a.getAttribute('href');v.setAttribute('aria-hidden','true');v.addEventListener('playing',function(){v.classList.add('ve')});a.insertBefore(v,$('.vc-t',a));var p=v.play();if(p&&p.catch)p.catch(function(){})},260)});
+      a.addEventListener('pointerenter',function(){es=setTimeout(function(){v=d.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.src='/assets/videos/v'+a.dataset.vid+'.mp4?v='+V.q;v.setAttribute('aria-hidden','true');v.addEventListener('playing',function(){v.classList.add('ve')});a.insertBefore(v,$('.vc-t',a));var p=v.play();if(p&&p.catch)p.catch(function(){})},260)});
       a.addEventListener('pointerleave',function(){clearTimeout(es);if(v){v.pause();v.removeAttribute('src');v.load();v.remove();v=null}})});
 }
 
