@@ -5,6 +5,19 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-29 · Fuera los archivos de los diseños anteriores
+
+- **Estado:** EN_DIRECTO
+- **Aprobado por:** María, 29-12-2026: «Borrar archivos viejos», a la pregunta «¿Borro de tu web los archivos antiguos que ya no usa ninguna página?».
+- **Qué se quita:** 2.153 archivos que no usaba ninguna página, 120 MB. La web pasa de 238 a 118 MB. Son los fotogramas de los dos fondos anteriores (`assets/cine` y `assets/v3/cine`), los
+  objetos, iconos, texturas y fondos del primer diseño, sus tipografías y trece archivos sueltos de código y estilos. Muchas imágenes llevaban el logo antiguo.
+- **Qué no cambia:** ninguna página. No carga más rápido ni cambia nada en Google: solo deja de haber restos del estilo antiguo.
+- **Qué se aparta al taller:** quince archivos, en `_generador/material/`. Diez fondos y el logo, que hacen falta para fabricar las imágenes de compartir, y tres imágenes de trabajos reales que ahora no salen en ninguna página.
+- **Qué se queda en `assets/lx/`:** 46 imágenes de sectores y trabajos que usa el taller para los vídeos.
+- **Comprobado:** las 700 páginas se vuelven a fabricar sin una sola diferencia; todas las direcciones propias que aparecen en la web existen; en el navegador, 107 páginas de todas las secciones e idiomas, en ordenador y en móvil,
+  sin ningún archivo que falte ni errores; tres imágenes de compartir, rehechas con el material nuevo, salen iguales.
+- **Para recuperar algo:** está en el historial (`5f28de6`) y en la copia de seguridad de María del 26-12-2026.
+
 ## 2026-12-28 · Una página para cada vídeo, y la ficha de Google
 
 - **Estado:** en directo desde el 28-12-2026 (`2025de2`). Comprobado en la web publicada: los 267 archivos cambiados son iguales a los de aquí. Google ha leído el mapa del sitio nuevo sin errores.
@@ -16,7 +29,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 - **Ficha de Google:** descripción, los cinco servicios que estaban sin texto y la imagen de las 17 publicaciones programadas. No se ha tocado nada más: mismo nombre, mismos servicios, mismas fechas y mismos textos. Las imágenes están en `assets/gbp/`; no borrarlas. Más tarde, el mismo día, la ficha se cambió desde otro sitio (nombre, descripción, horario, zonas y categorías). Con el sí de María («Completar mi ficha») se han vuelto a poner las seis zonas que faltaban, las categorías de branding y diseño, los dos servicios de diseño y el horario de 9:00 a 20:00, igual que en la web. El nombre y la descripción se quedan como estaban.
 - **Comprobado:** 700 páginas sin títulos ni descripciones repetidos, enlaces sin roturas, el vídeo entero a la vista en 600 vistas (150 páginas en cuatro tamaños de pantalla), 0 avisos de accesibilidad en seis vistas y velocidad 98 de 100 en el móvil, medida en una página.
 - **Fotos de la ficha de Google:** quitadas 27 fotos y 6 vídeos con el logo, las letras o el estilo antiguos (una de las fotos se veía al revés y otra estaba repetida). Quedan la portada, el logo y cuatro fotos reales. Con el sí de María: «Quitar fotos antiguas». Cada una se comparó antes con la copia que ella había visto. En Google no se pueden recuperar; María tiene la copia.
-- **Fotos nuevas en la ficha de Google:** cuatro, con el sí de María: «Subir cuatro fotos». Dos suyas en el taller de Miami y dos de la web de Pulso Arguto; las cuatro ya estaban en la web. Una se recortó por abajo: sobre la mesa había una hoja del curso con los datos de acceso, sin ninguna contraseña legible. Google las recoge de `assets/gbp/ficha-*.jpg`; no cambia ninguna página.
+- **Fotos nuevas en la ficha de Google:** cuatro, con el sí de María: «Subir cuatro fotos». Dos suyas en el taller de Miami y dos de la web de Pulso Arguto; las cuatro ya estaban en la web. Una se recortó por abajo para que no saliera un papel que había en la mesa. Google las recoge de `assets/gbp/ficha-*.jpg`; no cambia ninguna página.
 - **Vídeos nuevos para la ficha:** seis, preparados para que los suba María. Google no deja subir vídeos desde la conexión que uso, solo fotos.
 - **Sin prometer:** que Google enseñe los vídeos lo decide Google y puede tardar semanas.
 - **Cómo se deshace:** volver a `82dde20` quita las páginas de los vídeos. De la ficha se guarda cómo estaba.

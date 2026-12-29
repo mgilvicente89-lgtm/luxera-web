@@ -5,6 +5,11 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-29 · Material del taller, fuera de la web
+
+122. **Lo que solo necesita el taller vive en `_generador/material/`,** no en `assets/`. Así todo lo que hay en `assets/` lo usa alguna página, menos 46 imágenes de `assets/lx/` que usan los vídeos. Antes de borrar un archivo se comprueba por
+     su ruta completa y en el navegador: hay nombres que se montan con trozos en el código (`assets/v3/esf`, `mun`, `uni`, `vid`, `assets/videos/subs`) y no se encuentran buscando el texto.
+
 ## 2026-12-28 · SEO local y limpieza de marca
 
 111. **Una página por servicio y una por localidad, cada una con su búsqueda.** El servicio responde a «servicio + Marbella» y la localidad a «agencia de marketing + lugar». Se enlazan entre sí y no repiten títulos ni preguntas. Solo hay página

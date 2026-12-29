@@ -15,7 +15,7 @@ const suma=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7);
 /* esfera de diámetro D y logo de ancho A, los dos centrados. Las medidas son las del dibujo, sin el aire que traen los archivos:
    la esfera ocupa el 72,2 % de su imagen; el logo, de 2 a 1051 y de 11 a 310 en un PNG de 1274×320 */
 const esfera=(k,d,cy,D)=>{const w=D/.722;return `<img style="left:${600-w/2}px;top:${cy-w/2}px;width:${w}px" src="/assets/v3/${d}/${k}${d==='esf'?'-720':'-960'}.avif">`};
-const logo=(cy,A)=>{const s=A/1049;return `<img style="left:${600-A/2-2*s}px;top:${cy-160.5*s}px;width:${1274*s}px" src="/assets/hero/logo-header-brown.png">`};
+const logo=(cy,A)=>{const s=A/1049;return `<img style="left:${600-A/2-2*s}px;top:${cy-160.5*s}px;width:${1274*s}px" src="/_generador/material/logo-header-brown.png">`};
 (async()=>{fs.mkdirSync(S,{recursive:true});const b=await chromium.launch(),c=await b.newContext({viewport:{width:1200,height:630}});
 await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='og.local')return r.abort();if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html>'});const f=R+u.pathname;return r.fulfill({contentType:T[path.extname(f)],body:fs.readFileSync(f)})});
 const cola=[...claves('esf'),...claves('mun')].filter(([k])=>!Q||Q.includes(k));let n=0;
@@ -25,7 +25,7 @@ const uno=async()=>{const p=await c.newPage();await p.goto('http://og.local/');
   const luz=marca?'radial-gradient(ellipse 470px 300px at 50% 50%,rgba(233,219,208,.93),rgba(231,216,205,.76) 50%,rgba(222,205,193,.12) 100%)'
    :'radial-gradient(ellipse 420px 190px at 50% 80%,rgba(233,219,208,.93),rgba(231,216,205,.62) 55%,rgba(222,205,193,0) 100%),radial-gradient(ellipse 560px 460px at 50% 46%,rgba(226,210,198,.42),rgba(222,205,193,.14) 100%)';
   await p.setContent(`<style>body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:#d8c7bb}div,img{position:absolute}
-  .f{inset:0;background:url(/assets/v3/cine/g-${f}.avif) center/cover;filter:saturate(.74) hue-rotate(-4deg) brightness(1.05) contrast(1.1)}.v{inset:0;background:${luz}}</style>
+  .f{inset:0;background:url(/_generador/material/g-${f}.avif) center/cover;filter:saturate(.74) hue-rotate(-4deg) brightness(1.05) contrast(1.1)}.v{inset:0;background:${luz}}</style>
   <div class="f"></div><div class="v"></div>${marca?logo(315,510):esfera(k,d,214,352)+logo(501,470)}`,{waitUntil:'load'});
   await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));await p.screenshot({path:`${S}/${k}.png`});n++}await p.close()};
 await Promise.all([uno(),uno(),uno()]);await b.close();console.log(n+' imágenes')})();
