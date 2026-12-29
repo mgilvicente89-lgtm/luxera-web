@@ -5,6 +5,19 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ---
 
+## 2026-12-29 · Copia de seguridad nueva
+
+- **Estado:** hecha el 29-12-2026. La web no cambia: sigue en `742639f`.
+- **Aprobada por:** María, 29-12-2026: «Hacer copia nueva», a la pregunta «¿Hago una copia de seguridad nueva de todo en tu Drive?».
+- **Qué guarda:** la web publicada, el taller, las dos páginas privadas de María, los textos y ajustes del asistente, las esferas originales, los ajustes del dominio, el contenido de redes de 2027, la ficha de Google
+  (datos, fotos, vídeos y lo que se quitó) y el historial desde el 26-12-2026. Está fuera de este repositorio, en una cuenta privada de María, con un documento que explica cómo recuperarla.
+- **La copia del 26-12-2026 hay que conservarla:** el historial nuevo es la continuación del de aquella y por sí solo no se abre.
+- **Qué no guarda:** contraseñas, las conversaciones de los visitantes con el asistente (se borran a los 90 días, como dice la página de privacidad) ni lo que está en otras cuentas.
+- **Comprobado:** los 19 paquetes de la web se bajaron otra vez y con ellos se montó de nuevo: 1.626 archivos iguales a los publicados. Con el taller, también bajado, las 700 páginas se vuelven a fabricar sin ninguna diferencia.
+  El historial completo se recupera siguiendo las instrucciones. De las demás carpetas se bajó y comparó una muestra, y todos los archivos tienen el mismo tamaño que el original.
+- **Asistente de prueba:** un texto de reserva de su ventana decía «IA de LuXera» y ahora dice «IA de LuXera Digital». En la web no se veía, porque cada página lleva sus propios textos.
+- **Archivos:** ninguno de la web. Decisión 123.
+
 ## 2026-12-29 · Fuera los archivos de los diseños anteriores
 
 - **Estado:** en directo desde el 29-12-2026 (`742639f`). Comprobado en la web publicada: los 924 archivos en uso y las 699 páginas responden, y los archivos quitados ya no abren.

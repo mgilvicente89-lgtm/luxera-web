@@ -5,6 +5,11 @@ Las decisiones de marca, tono, diseño o contenido las toma María.
 
 ---
 
+## 2026-12-29 · Copias de seguridad por partes
+
+123. **La copia nueva no repite el historial entero:** trae solo lo posterior al 26-12-2026, y para abrirlo hace falta el de la copia de esa fecha. Por eso se conservan las dos. Los archivos de más de 7 MB van en trozos, con una nota al lado que
+     explica cómo unirlos. Antes de darla por buena se baja otra vez la web, se monta con lo bajado y se compara archivo por archivo con la publicada.
+
 ## 2026-12-29 · Material del taller, fuera de la web
 
 122. **Lo que solo necesita el taller vive en `_generador/material/`,** no en `assets/`. Así todo lo que hay en `assets/` lo usa alguna página, menos 46 imágenes de `assets/lx/` que usan los vídeos. Antes de borrar un archivo se comprueba por
