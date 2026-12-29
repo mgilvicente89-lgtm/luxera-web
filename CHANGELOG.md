@@ -7,7 +7,7 @@ Formato: fecha · qué cambia · por qué · quién lo aprobó.
 
 ## 2026-12-29 · Fuera los archivos de los diseños anteriores
 
-- **Estado:** EN_DIRECTO
+- **Estado:** en directo desde el 29-12-2026 (`742639f`). Comprobado en la web publicada: los 924 archivos en uso y las 699 páginas responden, y los archivos quitados ya no abren.
 - **Aprobado por:** María, 29-12-2026: «Borrar archivos viejos», a la pregunta «¿Borro de tu web los archivos antiguos que ya no usa ninguna página?».
 - **Qué se quita:** 2.153 archivos que no usaba ninguna página, 120 MB. La web pasa de 238 a 118 MB. Son los fotogramas de los dos fondos anteriores (`assets/cine` y `assets/v3/cine`), los
   objetos, iconos, texturas y fondos del primer diseño, sus tipografías y trece archivos sueltos de código y estilos. Muchas imágenes llevaban el logo antiguo.
